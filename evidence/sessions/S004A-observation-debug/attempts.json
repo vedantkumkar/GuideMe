@@ -1,0 +1,47 @@
+[
+  {
+    "original": "private attempt 1",
+    "sha256": "9c4e2ca0f107680d43d9b36af69d0f68c59592c60bd6207cd083ecf4eaea64aa",
+    "qpc_frequency": 10000000,
+    "begin": 6744824718,
+    "end": 6751988359,
+    "elapsed_ms": 716.3641,
+    "state": "unknown",
+    "reason": "observation-unavailable",
+    "candidates": 0,
+    "survey": null,
+    "decision": "pause",
+    "worker_exited": true,
+    "outline_shown": false
+  },
+  {
+    "original": "private attempt 2",
+    "sha256": "a307817f4a41e8f5310c7c33c83c87f0d4be3c1fa339e2f553dc360c705ec8c8",
+    "qpc_frequency": 10000000,
+    "begin": 4517343453,
+    "end": 4524435103,
+    "elapsed_ms": 709.165,
+    "state": "unknown",
+    "reason": "observation-unavailable",
+    "candidates": 0,
+    "survey": null,
+    "decision": "pause",
+    "worker_exited": true,
+    "outline_shown": false
+  },
+  {
+    "original": "private attempt 3",
+    "sha256": "b5922d4407cd63ed314c01da2f0e5e9d33a208466d3388cbe38ffb8fbe259b96",
+    "qpc_frequency": 10000000,
+    "begin": 6358308778,
+    "end": 6365042016,
+    "elapsed_ms": 673.3238,
+    "state": "unknown",
+    "reason": "observation-unavailable",
+    "candidates": 0,
+    "survey": null,
+    "decision": "pause",
+    "worker_exited": true,
+    "outline_shown": false
+  }
+]

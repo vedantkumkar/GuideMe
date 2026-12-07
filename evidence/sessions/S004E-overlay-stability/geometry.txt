@@ -1,0 +1,12 @@
+test_degenerate_reference (test_measure.MeasurementTest.test_degenerate_reference) ... ok
+test_edge_limit_despite_high_iou (test_measure.MeasurementTest.test_edge_limit_despite_high_iou) ... ok
+test_equal_threshold_is_inclusive (test_measure.MeasurementTest.test_equal_threshold_is_inclusive) ... ok
+test_iou_limit_despite_small_edge_error (test_measure.MeasurementTest.test_iou_limit_despite_small_edge_error) ... ok
+test_negative_origin_and_crop (test_measure.MeasurementTest.test_negative_origin_and_crop) ... ok
+test_tolerance_cap (test_measure.MeasurementTest.test_tolerance_cap) ... ok
+test_unlabeled_is_unscorable (test_measure.MeasurementTest.test_unlabeled_is_unscorable) ... ok
+
+----------------------------------------------------------------------
+Ran 7 tests in 0.001s
+
+OK

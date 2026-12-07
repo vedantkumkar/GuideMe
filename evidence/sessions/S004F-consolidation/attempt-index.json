@@ -1,0 +1,167 @@
+[
+  {
+    "file": "private attempt 1",
+    "sha256": "5c665ad77a8bfea3b035c39e30abac18ad226965721a4a995b4c773490eb30d4",
+    "events": {
+      "ready": 1,
+      "consent": 1,
+      "sample": 1,
+      "stopped": 1
+    },
+    "hide_reasons": {},
+    "decisions": {
+      "pause": 1
+    },
+    "stop": "unknown-state"
+  },
+  {
+    "file": "private attempt 2",
+    "sha256": "1415f3d505519256728fbaae31c50f3c65fade90dd52d0ebc641fa98295ed66f",
+    "events": {
+      "ready": 1,
+      "consent": 1,
+      "paint-call-returned": 1,
+      "sample": 8,
+      "target-check": 41,
+      "geometry-rejected": 1,
+      "stopped": 1
+    },
+    "hide_reasons": {},
+    "decisions": {
+      "offer": 8
+    },
+    "stop": "occluded"
+  },
+  {
+    "file": "private attempt 3",
+    "sha256": "218cc9e10fba3154f84cc6c8b589cd88e886948ffcad5a5024f415cdfb37ba90",
+    "events": {
+      "ready": 1,
+      "consent": 1,
+      "paint-call-returned": 2,
+      "sample": 10,
+      "hide-call": 1,
+      "target-check": 23,
+      "geometry-rejected": 1,
+      "stopped": 1
+    },
+    "hide_reasons": {
+      "lease-expired": 1
+    },
+    "decisions": {
+      "offer": 10
+    },
+    "stop": "occluded"
+  },
+  {
+    "file": "private attempt 4",
+    "sha256": "d958049777fff0f01cf3215f97ffad14c1da329574c29f1fdfdbee6fec2271c5",
+    "events": {
+      "ready": 1,
+      "consent": 1,
+      "paint-call-returned": 2,
+      "sample": 38,
+      "hide-call": 1,
+      "target-check": 105,
+      "stopped": 1
+    },
+    "hide_reasons": {
+      "lease-expired": 1
+    },
+    "decisions": {
+      "offer": 38
+    },
+    "stop": "lost-foreground"
+  },
+  {
+    "file": "private attempt 5",
+    "sha256": "b8febd27d74fc44ef9726a94744f5c4e35be00185b76694303af066cc0e1aebd",
+    "events": {
+      "ready": 1,
+      "consent": 1,
+      "paint-call-returned": 2,
+      "sample": 9,
+      "hide-call": 2,
+      "target-check": 18,
+      "stopped": 1
+    },
+    "hide_reasons": {
+      "lease-expired": 2
+    },
+    "decisions": {
+      "offer": 8,
+      "pause": 1
+    },
+    "stop": "unknown-state"
+  },
+  {
+    "file": "private attempt 6",
+    "sha256": "3fd6bf016aa6026a5ffd36dc1100a87a343c06f8bd92fa762f4ac95688e490c3",
+    "events": {
+      "ready": 1,
+      "consent": 1,
+      "sample": 1,
+      "stopped": 1
+    },
+    "hide_reasons": {},
+    "decisions": {
+      "pause": 1
+    },
+    "stop": "unknown-state"
+  },
+  {
+    "file": "private attempt 7",
+    "sha256": "f157eaf7d7b7c16a6f2e663ba1b85c17207a383500c29a8307e45dd08129cdb1",
+    "events": {
+      "ready": 1,
+      "consent": 1,
+      "paint-call-returned": 2,
+      "sample": 14,
+      "hide-call": 1,
+      "target-check": 62,
+      "stopped": 1
+    },
+    "hide_reasons": {
+      "lease-expired": 1
+    },
+    "decisions": {
+      "offer": 14
+    },
+    "stop": "lost-foreground"
+  },
+  {
+    "file": "private attempt 8",
+    "sha256": "b4b07bf851de76f8ce654dc37f002e680e403018c08b2f3cdc02c5fdd7b878df",
+    "events": {
+      "ready": 1,
+      "consent": 1,
+      "sample": 1,
+      "stopped": 1
+    },
+    "hide_reasons": {},
+    "decisions": {
+      "pause": 1
+    },
+    "stop": "unknown-state"
+  },
+  {
+    "file": "private attempt 9",
+    "sha256": "d5a513f6b553d10333c58a2132e4d5b8d1f7dbc8aa43468860c7e813059d69c6",
+    "events": {
+      "ready": 1,
+      "consent": 1,
+      "paint-call-returned": 2,
+      "sample": 7,
+      "hide-call": 1,
+      "target-check": 29,
+      "stopped": 1
+    },
+    "hide_reasons": {
+      "lease-expired": 1
+    },
+    "decisions": {
+      "offer": 7
+    },
+    "stop": "lost-foreground"
+  }
+]

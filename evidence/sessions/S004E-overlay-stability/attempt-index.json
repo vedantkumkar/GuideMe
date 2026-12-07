@@ -1,0 +1,97 @@
+[
+  {
+    "file": "private attempt 1",
+    "sha256": "3d3fc068a6c0a01ccfba3f78467672a878776009497d03fba07f5fe0bf7e4a89",
+    "operator": "human",
+    "timings_ms": [
+      524.2761,
+      222.5217,
+      201.4103,
+      201.7254,
+      212.2906,
+      213.1562,
+      206.6106,
+      201.4231
+    ],
+    "offers": 8,
+    "paint_call_returns": 8,
+    "lease_expirations": 7,
+    "stop": "occluded",
+    "last_geometry": "validated",
+    "last_overlap_class": null
+  },
+  {
+    "file": "private attempt 2",
+    "sha256": "c9ec02eb09721d95b5e3e352c171f5bc316eed469b9e1bac990a2ba51d09968a",
+    "operator": "human",
+    "timings_ms": [
+      881.6391,
+      445.587,
+      437.2505,
+      438.6283
+    ],
+    "offers": 3,
+    "paint_call_returns": 3,
+    "lease_expirations": 3,
+    "stop": "stale",
+    "last_geometry": "hit-foreign",
+    "last_overlap_class": null
+  },
+  {
+    "file": "private attempt 3",
+    "sha256": "daf9de0d1d02217034805cb37bce4b1b003e98aa72c3c4c41f48ec4c7e17a066",
+    "operator": "human",
+    "timings_ms": [
+      1121.2655,
+      453.9922,
+      492.0625,
+      423.0396,
+      433.7221,
+      456.8946,
+      537.1513,
+      514.6594,
+      544.6415,
+      501.9483,
+      449.0263,
+      429.8305,
+      436.2229,
+      511.8634,
+      463.0405,
+      436.0377
+    ],
+    "offers": 16,
+    "paint_call_returns": 16,
+    "lease_expirations": 15,
+    "stop": "occluded",
+    "last_geometry": "validated",
+    "last_overlap_class": null
+  },
+  {
+    "file": "private attempt 4",
+    "sha256": "f78e318859aa7abe01066298b2b5ccfb559c54e27c0939e75ab14fad960b34fb",
+    "operator": "human",
+    "timings_ms": [
+      1067.3531
+    ],
+    "offers": 0,
+    "paint_call_returns": 0,
+    "lease_expirations": 0,
+    "stop": "preflight-match",
+    "last_geometry": "validated",
+    "last_overlap_class": null
+  },
+  {
+    "file": "private attempt 5",
+    "sha256": "00ae523d05c5dfe7b3eb464b8899382b51ff978ff0f8e624347b500fe53e882c",
+    "operator": "human",
+    "timings_ms": [
+      687.4755
+    ],
+    "offers": 0,
+    "paint_call_returns": 0,
+    "lease_expirations": 0,
+    "stop": "preflight-match",
+    "last_geometry": "validated",
+    "last_overlap_class": null
+  }
+]

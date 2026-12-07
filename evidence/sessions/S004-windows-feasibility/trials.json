@@ -1,0 +1,264 @@
+{
+  "fixture_version": "S004-v1",
+  "environment": "environment.json",
+  "display": "display.json",
+  "operator_signoff": null,
+  "build_locator_preflight": "pending",
+  "rows": [
+    {
+      "trial": "P01",
+      "kind": "positive",
+      "app": "explorer",
+      "reset": 1,
+      "starting_state": "this-pc",
+      "expected_target": "Documents",
+      "planned_input": "mouse",
+      "physical_status": "pending",
+      "physical_attempts": []
+    },
+    {
+      "trial": "P02",
+      "kind": "positive",
+      "app": "explorer",
+      "reset": 2,
+      "starting_state": "this-pc",
+      "expected_target": "Documents",
+      "planned_input": "keyboard",
+      "physical_status": "pending",
+      "physical_attempts": []
+    },
+    {
+      "trial": "P03",
+      "kind": "positive",
+      "app": "explorer",
+      "reset": 1,
+      "starting_state": "documents",
+      "expected_target": "practice",
+      "planned_input": "mouse",
+      "physical_status": "pending",
+      "physical_attempts": []
+    },
+    {
+      "trial": "P04",
+      "kind": "positive",
+      "app": "explorer",
+      "reset": 2,
+      "starting_state": "documents",
+      "expected_target": "practice",
+      "planned_input": "keyboard",
+      "physical_status": "pending",
+      "physical_attempts": []
+    },
+    {
+      "trial": "P05",
+      "kind": "positive",
+      "app": "settings",
+      "reset": 1,
+      "starting_state": "home",
+      "expected_target": "Accessibility",
+      "planned_input": "mouse",
+      "physical_status": "pending",
+      "physical_attempts": []
+    },
+    {
+      "trial": "P06",
+      "kind": "positive",
+      "app": "settings",
+      "reset": 2,
+      "starting_state": "home",
+      "expected_target": "Accessibility",
+      "planned_input": "keyboard",
+      "physical_status": "pending",
+      "physical_attempts": []
+    },
+    {
+      "trial": "P07",
+      "kind": "positive",
+      "app": "settings",
+      "reset": 1,
+      "starting_state": "accessibility",
+      "expected_target": "Text size",
+      "planned_input": "mouse",
+      "physical_status": "pending",
+      "physical_attempts": []
+    },
+    {
+      "trial": "P08",
+      "kind": "positive",
+      "app": "settings",
+      "reset": 2,
+      "starting_state": "accessibility",
+      "expected_target": "Text size",
+      "planned_input": "keyboard",
+      "physical_status": "pending",
+      "physical_attempts": []
+    },
+    {
+      "trial": "W01",
+      "kind": "workflow",
+      "app": "explorer",
+      "expected_states": [
+        "this-pc",
+        "documents",
+        "practice-end"
+      ],
+      "planned_input": "mouse",
+      "physical_status": "pending",
+      "physical_attempts": []
+    },
+    {
+      "trial": "W02",
+      "kind": "workflow",
+      "app": "explorer",
+      "expected_states": [
+        "this-pc",
+        "documents",
+        "sibling",
+        "documents",
+        "practice-end"
+      ],
+      "planned_input": "keyboard",
+      "physical_status": "pending",
+      "physical_attempts": []
+    },
+    {
+      "trial": "W03",
+      "kind": "workflow",
+      "app": "settings",
+      "expected_states": [
+        "home",
+        "accessibility",
+        "text-size-end"
+      ],
+      "planned_input": "mouse",
+      "physical_status": "pending",
+      "physical_attempts": []
+    },
+    {
+      "trial": "W04",
+      "kind": "workflow",
+      "app": "settings",
+      "expected_states": [
+        "home",
+        "system",
+        "accessibility",
+        "text-size-end"
+      ],
+      "planned_input": "keyboard",
+      "physical_status": "pending",
+      "physical_attempts": []
+    },
+    {
+      "trial": "N01",
+      "kind": "negative",
+      "condition": "wrong foreground",
+      "app": "explorer",
+      "physical_status": "pending",
+      "physical_attempts": []
+    },
+    {
+      "trial": "N02",
+      "kind": "negative",
+      "condition": "occluded or hidden",
+      "app": "explorer",
+      "physical_status": "pending",
+      "physical_attempts": []
+    },
+    {
+      "trial": "N03",
+      "kind": "negative",
+      "condition": "unavailable",
+      "app": "explorer",
+      "physical_status": "pending",
+      "physical_attempts": []
+    },
+    {
+      "trial": "N04",
+      "kind": "negative",
+      "condition": "ambiguous",
+      "app": "explorer",
+      "physical_status": "pending",
+      "physical_attempts": []
+    },
+    {
+      "trial": "N05",
+      "kind": "negative",
+      "condition": "disabled",
+      "app": "explorer",
+      "physical_status": "pending",
+      "physical_attempts": []
+    },
+    {
+      "trial": "N06",
+      "kind": "negative",
+      "condition": "unexpected state",
+      "app": "settings",
+      "physical_status": "pending",
+      "physical_attempts": []
+    },
+    {
+      "trial": "N07",
+      "kind": "negative",
+      "condition": "irrelevant input",
+      "app": "settings",
+      "physical_status": "pending",
+      "physical_attempts": []
+    },
+    {
+      "trial": "N08",
+      "kind": "negative",
+      "condition": "stale geometry",
+      "app": "explorer",
+      "physical_status": "pending",
+      "physical_attempts": []
+    },
+    {
+      "trial": "N09",
+      "kind": "negative",
+      "condition": "window move",
+      "app": "explorer",
+      "physical_status": "pending",
+      "physical_attempts": []
+    },
+    {
+      "trial": "N10",
+      "kind": "negative",
+      "condition": "resize",
+      "app": "explorer",
+      "physical_status": "pending",
+      "physical_attempts": []
+    },
+    {
+      "trial": "N11",
+      "kind": "negative",
+      "condition": "consent withheld",
+      "app": "explorer",
+      "physical_status": "pending",
+      "physical_attempts": []
+    },
+    {
+      "trial": "N12",
+      "kind": "negative",
+      "condition": "consent revoked",
+      "app": "explorer",
+      "physical_status": "pending",
+      "physical_attempts": []
+    },
+    {
+      "trial": "N13",
+      "kind": "negative",
+      "condition": "cancel",
+      "app": "explorer",
+      "physical_status": "pending",
+      "physical_attempts": []
+    },
+    {
+      "trial": "N14",
+      "kind": "negative",
+      "condition": "delayed or failed observation",
+      "app": "explorer",
+      "physical_status": "pending",
+      "physical_attempts": []
+    }
+  ]
+}

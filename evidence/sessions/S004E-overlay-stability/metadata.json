@@ -1,0 +1,32 @@
+{
+  "session_id": "S004E",
+  "status": "PARTIAL",
+  "configuration": {
+    "session_id": "S004E",
+    "requested": {
+      "model": "GPT-6.2 Sol",
+      "reasoning_effort": "Medium",
+      "mode": "Agent",
+      "active_agents": 1,
+      "parallel_subagents": false
+    },
+    "observed": {
+      "model": "gpt-6.2-sol",
+      "reasoning_effort": null,
+      "mode": null,
+      "active_agents": 1,
+      "subagents_spawned": 0
+    },
+    "rationale": "Requested effort fits bounded freshness and occlusion correction."
+  },
+  "model_source": "Runtime model declaration",
+  "starting_commit": "a3825f065eb62231614ebc15ee103110d7c1324f",
+  "human_visual_confirmation_reported": true,
+  "computer_use": false,
+  "post_change_native_app_attempts": 0,
+  "automated": {
+    "harness": 63,
+    "geometry": 7,
+    "failed": 0
+  }
+}

@@ -1,0 +1,11 @@
+# S004C — Native testing · Interrupted, PARTIAL
+
+The operator reports that excessive usage consumption interrupted S004C. The conversation records the interruption. Exact usage totals are unavailable. This report was recovered in S004D from the saved logs, code and visible tool activity.
+
+The original two human preflights acquired Explorer and completed their surveys. The old Explorer query required a toolbar named Address: This PC. Computer Use showed a split button inside PART_BreadcrumbBar instead. The recovered locator recognized This PC, then selected a unique Documents candidate by direct Desktop ancestry in the navigation tree. Another Documents entry appeared under OneDrive. The logs show the resulting candidate was rejected by geometry with CodexComputerUseCursorOverlay above the target. No outline was painted.
+
+The Settings frame belonged to ApplicationFrameHost. The recovered adapter bound the verified standard-user Settings child while monitoring the foreground frame. Computer Use navigated to Accessibility and Text size without changing settings. The native survey exposed the compact breadcrumb as a button and the Text size and Visual effects rows as list items under a group. The recovered locator recognized Accessibility and identified one Text size candidate. The same cursor overlay blocked geometry. Compact Settings Home did not provide a verified Accessibility navigation target.
+
+Codex-operated wrong-scope and withheld-consent probes stopped safely. No scored positives, verified workflows, independent paired frames or human geometric measurements were recorded. The real attempts, intermediate automated failures and test retests are preserved. [Attempt index](results.json)
+
+Computer Use provided window activation, scoped inspection and external input. Settings accessibility snapshots were unavailable through that tool, while the harness could inspect the verified child. Screenshot retries consumed time and resources and contributed an overlapping window that affected the experiment. Use the bounded harness logs and manual consented preflights first for the next checkpoint. Reserve independent frame capture for a clear target and collect one observation per decision. [S004D recovery](../S004D-recovery/session-report.md)

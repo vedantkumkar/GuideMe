@@ -1,0 +1,18 @@
+{
+  "sha256": {
+    "experiments/windows-feasibility/build.ps1": "7e134d43497f28594003b501d00d8cbf677843e69bc6ddcd100918bea3b3be19",
+    "experiments/windows-feasibility/Checks.cs": "71f10a729cc05f04da50a0d647d765c4bae01ecccba3465d82788a77736a54a9",
+    "experiments/windows-feasibility/Controller.cs": "91e54b1b04005345b9a231974f9cf9749f93ca36dc9cd06fb7b58eb0a56e9d26",
+    "experiments/windows-feasibility/human-record.json": "bc823839f82c187ac592f7564e4b66f9fa0c643133794b1371add2903485dc67",
+    "experiments/windows-feasibility/measure.py": "43f67e0cf9b188a8e305e537cd72c6dd8afbd7816115da10823fe6a0739feded",
+    "experiments/windows-feasibility/Native.cs": "5dcfcf5730f1c0bf9a82413ed307a4078c44ca2370fe2970e3c3596fb2823f99",
+    "experiments/windows-feasibility/Observation.cs": "75997a429f368e53ca31647297be2affef0f58138acadcf586d2e83ab2553812",
+    "experiments/windows-feasibility/prepare.ps1": "7f194f81883f3c806475666954eb2e148388c8f40f518671a511d85532564964",
+    "experiments/windows-feasibility/Program.cs": "ffc32b83e124dd7b0867332a3d1176944b9d6ce1ca23da36036c9aacc8eefc01",
+    "experiments/windows-feasibility/README.md": "c1108a5cacbad627811b2f31ea5c803d4efe08fa6a10caed56ce82edf6662d2b",
+    "experiments/windows-feasibility/test_measure.py": "cb7e294aa48ae78149c2a0d21e5fabd2963c29023a2fbf4c209b5d3cc852d851",
+    "experiments/windows-feasibility/Trial.cs": "fa3c55f014b3716b46b12e8c8bbecb5e86e85720a19e12b90a171b9f2492b88c",
+    "experiments/windows-feasibility/WorkerJob.cs": "ee880840964db2208c60b2a37de950b5ddae5c8b1c8edcecd43243bc2c92ceb5",
+    "docs/tickets/TICKET-001-WINDOWS-FEASIBILITY.md": "8cc68eac3dc3226fd0cc29a0d311cdddbf99ad78c8306ba084db364d91ac722e"
+  }
+}

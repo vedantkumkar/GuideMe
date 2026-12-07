@@ -1,0 +1,18 @@
+{
+  "session_id": "S004G",
+  "status": "PARTIAL",
+  "configuration": {
+    "session_id": "S004G",
+    "requested": {
+      "active_agents": 1
+    },
+    "observed": {
+      "active_agents": 1,
+      "subagents_spawned": 0,
+      "computer_use": false
+    }
+  },
+  "operator_gate_approval": true,
+  "ticket_002_release_gate": true,
+  "next_ticket": "004"
+}

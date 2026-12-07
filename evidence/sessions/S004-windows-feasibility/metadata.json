@@ -1,0 +1,51 @@
+{
+  "session_id": "S004",
+  "stages": [
+    "Build",
+    "Test"
+  ],
+  "local_date_context": "2026-12-07",
+  "status": "PARTIAL",
+  "human_review": "pending",
+  "starting_commit": "a3825f065eb62231614ebc15ee103110d7c1324f",
+  "starting_branch": "master",
+  "starting_worktree": "clean",
+  "remotes": [],
+  "commit_range": {
+    "start": null,
+    "end": null
+  },
+  "prompt_sha256": null,
+  "configuration": {
+    "session_id": "S004",
+    "requested": {
+      "model": "GPT-6.2 Astra",
+      "reasoning_effort": "High",
+      "mode": "Agent",
+      "active_agents": 1,
+      "parallel_subagents": false
+    },
+    "observed": {
+      "model": "gpt-6.2-astra",
+      "reasoning_effort": "high",
+      "mode": null,
+      "active_agents": 1,
+      "subagents_spawned": 0,
+      "platform_session_id": null,
+      "token_usage": null
+    },
+    "rationale": "Native UIA thread ownership, process cancellation, physical geometry and independently checked navigation justify the requested effort."
+  },
+  "metadata_source": "Allowlisted model and effort from the current local turn_context record and matching current chat ID. Final usage and explicit mode metadata unavailable in the fields checked.",
+  "capabilities_used": [
+    "PowerShell and existing Python for read-only inventory, local file changes and verification",
+    "Git inspection",
+    "Local C# compilation and native Windows API tests",
+    "Microsoft Learn reference lookup",
+    "Codex running summary"
+  ],
+  "physical_trials_performed": 0,
+  "fixture_prepared": true,
+  "results": "session-report.md",
+  "pending": "Human consent to a specific real-app window, installed-build fixture preflight, physical labels, actions and review."
+}

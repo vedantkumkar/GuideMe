@@ -1,0 +1,22 @@
+{
+  "original": "private attempt 1",
+  "sha256": "1d6ac0003b52dc04a224bc5415c8495823a5d6b11f312aa6abd49289c773185c",
+  "trial": "check-P01",
+  "starting_view": "Explorer Home",
+  "starting_view_source": "Operator reported screenshot showed Explorer Home",
+  "elapsed_ms": 637.0083,
+  "diagnostic": {
+    "Phase": "survey",
+    "Operation": "survey-parent-role",
+    "Category": "exception",
+    "ExceptionType": "NullReferenceException",
+    "HResult": "80004003",
+    "RootAcquired": true,
+    "SurveyMatches": 5,
+    "SurveyEntries": 4,
+    "LastQueryMatches": null
+  },
+  "decision": "pause",
+  "worker_exited": true,
+  "outline_shown": false
+}

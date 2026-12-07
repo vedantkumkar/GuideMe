@@ -26,13 +26,29 @@
       },
       {
         "name": "Build",
-        "status": "pending",
-        "evidence_sessions": []
+        "status": "in_progress",
+        "evidence_sessions": [
+          "S004",
+          "S004A",
+          "S004B",
+          "S004C",
+          "S004D",
+          "S004E",
+          "S004F"
+        ]
       },
       {
         "name": "Test",
-        "status": "pending",
-        "evidence_sessions": []
+        "status": "in_progress",
+        "evidence_sessions": [
+          "S004",
+          "S004A",
+          "S004B",
+          "S004C",
+          "S004D",
+          "S004E",
+          "S004F"
+        ]
       },
       {
         "name": "Review",
@@ -108,6 +124,118 @@
       "metadata": "evidence/sessions/S003B-persist/metadata.json",
       "report": "evidence/sessions/S003B-persist/session-report.md",
       "prompt": "evidence/sessions/S003B-persist/prompt.md",
+      "commit_range": {
+        "start": null,
+        "end": null
+      }
+    },
+    {
+      "session_id": "S004",
+      "stage": "Build",
+      "prepares_stage": "Test",
+      "status": "PARTIAL",
+      "human_review": "pending",
+      "metadata": "evidence/sessions/S004-windows-feasibility/metadata.json",
+      "report": "evidence/sessions/S004-windows-feasibility/session-report.md",
+      "prompt": "evidence/sessions/S004-windows-feasibility/prompt.md",
+      "commit_range": {
+        "start": null,
+        "end": null
+      }
+    },
+    {
+      "session_id": "S004A",
+      "stage": "Build",
+      "prepares_stage": "Test",
+      "status": "PARTIAL",
+      "human_review": "pending",
+      "metadata": "evidence/sessions/S004A-observation-debug/metadata.json",
+      "report": "evidence/sessions/S004A-observation-debug/session-report.md",
+      "prompt": "evidence/sessions/S004A-observation-debug/prompt.md",
+      "commit_range": {
+        "start": null,
+        "end": null
+      }
+    },
+    {
+      "session_id": "S004B",
+      "stage": "Build",
+      "prepares_stage": "Test",
+      "status": "PARTIAL",
+      "human_review": "pending",
+      "metadata": "evidence/sessions/S004B-explorer-parent-role/metadata.json",
+      "report": "evidence/sessions/S004B-explorer-parent-role/session-report.md",
+      "prompt": "evidence/sessions/S004B-explorer-parent-role/prompt.md",
+      "commit_range": {
+        "start": null,
+        "end": null
+      }
+    },
+    {
+      "session_id": "S004C",
+      "stage": "Build",
+      "prepares_stage": "Test",
+      "status": "PARTIAL",
+      "human_review": "pending",
+      "metadata": "evidence/sessions/S004C-native-testing/metadata.json",
+      "report": "evidence/sessions/S004C-native-testing/session-report.md",
+      "prompt": "evidence/sessions/S004C-native-testing/prompt.md",
+      "commit_range": {
+        "start": null,
+        "end": null
+      }
+    },
+    {
+      "session_id": "S004D",
+      "stage": "Build",
+      "prepares_stage": "Test",
+      "status": "PARTIAL",
+      "human_review": "pending",
+      "metadata": "evidence/sessions/S004D-recovery/metadata.json",
+      "report": "evidence/sessions/S004D-recovery/session-report.md",
+      "prompt": "evidence/sessions/S004D-recovery/prompt.md",
+      "commit_range": {
+        "start": null,
+        "end": null
+      }
+    },
+    {
+      "session_id": "S004E",
+      "stage": "Build",
+      "prepares_stage": "Test",
+      "status": "PARTIAL",
+      "human_review": "pending",
+      "metadata": "evidence/sessions/S004E-overlay-stability/metadata.json",
+      "report": "evidence/sessions/S004E-overlay-stability/session-report.md",
+      "prompt": "evidence/sessions/S004E-overlay-stability/prompt.md",
+      "commit_range": {
+        "start": null,
+        "end": null
+      }
+    },
+    {
+      "session_id": "S004F",
+      "stage": "Build",
+      "prepares_stage": "Test",
+      "status": "PARTIAL",
+      "human_review": "pending",
+      "metadata": "evidence/sessions/S004F-consolidation/metadata.json",
+      "report": "evidence/sessions/S004F-consolidation/session-report.md",
+      "prompt": "evidence/sessions/S004F-consolidation/prompt.md",
+      "commit_range": {
+        "start": null,
+        "end": null
+      }
+    },
+    {
+      "session_id": "S004G",
+      "stage": "Build",
+      "prepares_stage": null,
+      "status": "PARTIAL",
+      "human_review": "approved",
+      "metadata": "evidence/sessions/S004G-checkpoint/metadata.json",
+      "report": "evidence/sessions/S004G-checkpoint/session-report.md",
+      "prompt": "evidence/sessions/S004G-checkpoint/prompt.md",
       "commit_range": {
         "start": null,
         "end": null

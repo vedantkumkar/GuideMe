@@ -1,0 +1,27 @@
+{
+  "session_id": "S004C",
+  "status": "PARTIAL",
+  "configuration": {
+    "session_id": "S004C",
+    "requested": {
+      "model": "GPT-6.2 Astra",
+      "reasoning_effort": "High",
+      "mode": "Agent",
+      "active_agents": 1,
+      "parallel_subagents": false
+    },
+    "observed": {
+      "model": "gpt-6.2-astra",
+      "reasoning_effort": null,
+      "mode": null,
+      "active_agents": 1,
+      "subagents_spawned": 0,
+      "token_usage": null
+    },
+    "rationale": "Native scope, UIA and desktop debugging"
+  },
+  "model_source": "Runtime model declaration",
+  "starting_commit": "a3825f065eb62231614ebc15ee103110d7c1324f",
+  "computer_use": true,
+  "physical_smoke_trials_scored": 0
+}

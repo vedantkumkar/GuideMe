@@ -1,0 +1,46 @@
+[
+  {
+    "component": "csc.exe",
+    "file_version": "4.8.9221.0 built by: NET481REL1LAST_25H2"
+  },
+  {
+    "component": "mscorlib.dll",
+    "file_version": "4.8.9364.0 built by: NET481REL1LAST_25H2_C"
+  },
+  {
+    "component": "System.dll",
+    "file_version": "4.8.9340.0 built by: NET481REL1LAST_25H2_B"
+  },
+  {
+    "component": "System.Core.dll",
+    "file_version": "4.8.9363.0 built by: NET481REL1LAST_25H2_B"
+  },
+  {
+    "component": "System.Windows.Forms.dll",
+    "file_version": "4.8.9325.0 built by: NET481REL1LAST_25H2_C"
+  },
+  {
+    "component": "System.Drawing.dll",
+    "file_version": "4.8.9221.0 built by: NET481REL1LAST_25H2"
+  },
+  {
+    "component": "System.Web.Extensions.dll",
+    "file_version": "4.8.9344.0"
+  },
+  {
+    "component": "WindowsBase.dll",
+    "file_version": "4.8.9363.0 built by: NET481REL1LAST_25H2_B"
+  },
+  {
+    "component": "UIAutomationClient.dll",
+    "file_version": "4.8.9363.0 built by: NET481REL1LAST_25H2_B"
+  },
+  {
+    "component": "UIAutomationTypes.dll",
+    "file_version": "4.8.9363.0 built by: NET481REL1LAST_25H2_B"
+  },
+  {
+    "component": "UIAutomationClientsideProviders.dll",
+    "file_version": "4.8.9363.0 built by: NET481REL1LAST_25H2_B"
+  }
+]

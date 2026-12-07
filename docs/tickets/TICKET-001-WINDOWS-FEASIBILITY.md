@@ -1,6 +1,18 @@
 # TICKET-001 — S004 Windows feasibility smoke test
 
-Start in a separate human-authorized Agent chat after S003B. Use one agent with GPT-6.2 Astra and High effort requested for coupled UIA, geometry and focus reasoning. Record observed configuration separately. Qualify the physical smoke scenarios first. A later ticket owns the full matrix. Record unavailable hardware as missing coverage. No trial has been run.
+Start in a separate human-authorized Agent chat after S003B. Use one agent with GPT-6.2 Astra and High effort requested for coupled UIA, geometry and focus reasoning. Record observed configuration separately. Qualify the physical smoke scenarios first. A later ticket owns the full matrix. Record unavailable hardware as missing coverage. S004 is **PARTIAL** at the human verification gate. The [session report](../../evidence/sessions/S004-windows-feasibility/session-report.md) records native fixture and synthetic checks. The [operator guide](../../experiments/windows-feasibility/README.md) covers pending real-app preflight and physical trials.
+
+S004A remains **PARTIAL**. Three real Explorer preflights paused before a survey was returned. The next step is a consented Explorer preflight on the instrumented build. [Debugging report](../../evidence/sessions/S004A-observation-debug/session-report.md)
+
+S004B handled the optional survey parent role that aborted a preflight on Explorer Home. Synthetic regressions passed. Repeat the failing view on the rebuilt harness before proceeding to the declared This PC preflight. [S004B report](../../evidence/sessions/S004B-explorer-parent-role/session-report.md)
+
+S004D remains **PARTIAL**. The recovered Explorer and Settings preflights each found one candidate in S004C and abstained on occlusion. The bounded compact Settings correction passes the automated suite and awaits manual real-app preflight. [Recovery record](../../evidence/sessions/S004D-recovery/session-report.md)
+
+S004E remains **PARTIAL**. Operator preflights matched for P01 and P07. The operator saw the Text size outline and the logs show repeated lease loss. The lease correction passed automated checks and awaits physical retest. [S004E evidence](../../evidence/sessions/S004E-overlay-stability/session-report.md)
+
+S004F remains **PARTIAL**. The operator visually confirmed both outlines. Independent placement, sustained highlighting and verified workflows remain pending under the [qualification follow-up](TICKET-002-NATIVE-QUALIFICATION.md).
+
+S004G records operator approval to start Ticket 004. Core feasibility has been demonstrated and the status remains **PARTIAL**. Ticket 002 is mandatory before release.
 
 **Question:** On one declared Windows configuration, can GuideMe identify a real supported control, visually mark it without intercepting input, and independently observe the learner reaching the expected state?
 

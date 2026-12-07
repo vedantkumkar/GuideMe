@@ -1,0 +1,42 @@
+{
+  "visible_memory_KiB": 33174724,
+  "tools_not_on_path": [
+    "dotnet",
+    "msbuild",
+    "cl"
+  ],
+  "interactive": true,
+  "python": [
+    "Python 3.10.11",
+    "Python 3.11.9"
+  ],
+  "logical_processors": 12,
+  "framework_release": 533509,
+  "git": "git version 2.52.0.windows.1",
+  "language": "en-US",
+  "settings": "10.0.26100.10075 (WinBuild.160101.0800)",
+  "build": "26200.10075",
+  "settings_package": "10.0.8.1000",
+  "release": "25H2",
+  "version": "10.0.26200",
+  "framework_version": "4.8.09221",
+  "os": "Microsoft Windows 11 Home Single Language",
+  "session": 1,
+  "architecture": "64-bit",
+  "powershell": "7.7.0",
+  "free_memory_KiB": 16846740,
+  "elevated": false,
+  "windows_powershell": "5.1.26100.10068",
+  "graphics": [
+    {
+      "Name": "Intel(R) UHD Graphics",
+      "DriverVersion": "32.0.101.7088"
+    },
+    {
+      "Name": "NVIDIA GeForce RTX 2050",
+      "DriverVersion": "32.0.15.9191"
+    }
+  ],
+  "processor": "13th Gen Intel(R) Core(TM) i5-13420H",
+  "explorer": "10.0.26100.10068 (WinBuild.160101.0800)"
+}

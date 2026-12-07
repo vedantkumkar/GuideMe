@@ -1,5 +1,13 @@
 # GuideMe decisions
 
+## S004G approved development gate
+
+The operator approved Ticket 004 from S004 PARTIAL evidence. Native observation and visual guidance have been demonstrated in Explorer and Settings. Independent placement, stability and workflow qualification are still required. Ticket 002 remains mandatory before release alongside the declared support matrix in Ticket 021. [Checkpoint](../evidence/sessions/S004G-checkpoint/session-report.md)
+
+## S004 experiment decisions pending review
+
+Use the installed .NET Framework C# compiler, UIA client and Win32 window primitives for this isolated probe. A separate MTA worker process permits termination during a synchronous provider call. The [operator procedure](../experiments/windows-feasibility/README.md) fixes English semantic candidates and the available single-monitor 125% baseline. Build-specific controls and independent visual results await human verification. Product framework selection and baseline support remain open. [S004 evidence](../evidence/sessions/S004-windows-feasibility/session-report.md)
+
 ## Approved through S003B
 
 - Keep reviewed offline workflows and independently validated Gemini adaptive steps for supported requests beyond the bundled catalog. Qualify offline, distinct live states and a previously non-hardcoded supported task separately. The three initial verified lessons include Bluetooth settings.

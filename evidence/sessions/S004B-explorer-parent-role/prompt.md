@@ -1,0 +1,3 @@
+# S004B operator request summary
+
+The operator requested a small correction for the instrumented Explorer Home preflight that failed at survey-parent-role with NullReferenceException and HRESULT 80004003 after four of five survey entries. Preserve the original log and actual starting view, handle missing or unavailable parent metadata, and preserve consent, read-only scoped access, cancellation, and target validation. Add regressions and rerun all checks. Record results and a physical retest command. GPT-6.2 Sol, Medium, Agent requested with one active agent and zero subagents. Keep S004 PARTIAL pending physical verification and stop with no commit, push or S005 work.

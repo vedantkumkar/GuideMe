@@ -1,6 +1,6 @@
 # GuideMe Codex Evidence Pack
 
-GuideMe is a proposed screen-aware digital tutor that lets users perform each guided action themselves. This index records discovery and repository initialization. S002 rechecked the official stage order in the [organizer submission form](https://docs.google.com/forms/d/e/1FAIpQLScmhNGybHj5MBDIqfYy_u_bZWBR7xec9_VbiInaSVbRYESVjg/viewform).
+GuideMe is a proposed screen-aware digital tutor that lets users perform each guided action themselves. This index covers discovery, planning and the first Windows experiment. S002 rechecked the official stage order in the [organizer submission form](https://docs.google.com/forms/d/e/1FAIpQLScmhNGybHj5MBDIqfYy_u_bZWBR7xec9_VbiInaSVbRYESVjg/viewform).
 
 ## Session S001 — Understand
 
@@ -32,14 +32,46 @@ The operator subsequently confirmed S001/S002 review, approved S003A with amendm
 
 Review the originals for local workspace details before publication. Raw session logs stay private.
 
+## S004 — Native Windows feasibility · PARTIAL
+
+At local baseline a3825f065eb62231614ebc15ee103110d7c1324f the isolated harness compiled and exercised a native fixture on one 125% display. Operator consent and physical evidence are outstanding for all eight positives, four workflows and real-app negatives.
+
+- [Original prompt](evidence/sessions/S004-windows-feasibility/prompt.md), [metadata](evidence/sessions/S004-windows-feasibility/metadata.json) and [report](evidence/sessions/S004-windows-feasibility/session-report.md)
+- [Native and synthetic checks](evidence/sessions/S004-windows-feasibility/verified-checks.jsonl), [measurement tests](evidence/sessions/S004-windows-feasibility/measurement-tests.txt) and [pending trials](evidence/sessions/S004-windows-feasibility/trials.json)
+- [Build and human verification guide](experiments/windows-feasibility/README.md)
+
+## S004A — Explorer preflight debugging · PARTIAL
+
+Three original Explorer attempts reached the observer and paused without painting. S004A adds bounded diagnostics and verifies them on an isolated fixture. The real-window cause awaits a consented diagnostic rerun. [Report](evidence/sessions/S004A-observation-debug/session-report.md) · [Attempt timings](evidence/sessions/S004A-observation-debug/attempts.json) · [Regression results](evidence/sessions/S004A-observation-debug/harness-checks.jsonl)
+
+## S004B — Explorer survey parent role · PARTIAL
+
+An instrumented Explorer Home preflight failed before semantic discovery while reading optional UIA parent-role metadata. The bounded correction passed its regressions. A consented real-app retest remains pending. [Session report](evidence/sessions/S004B-explorer-parent-role/session-report.md) · [Attempt metadata](evidence/sessions/S004B-explorer-parent-role/attempt.json)
+
+## S004C and S004D — Native testing and recovery · PARTIAL
+
+S004C was interrupted after the operator reported excessive usage. Explorer found a unique Documents candidate after switching to breadcrumb and Desktop ancestry checks. Settings identified Text size in the compact Accessibility overview. The Computer Use cursor overlay triggered occlusion rejection in both apps. S004D recovered those changes, tightened compact Settings state verification, and passed 56 harness checks and seven geometry tests. Use the consented preflight logs before capturing more desktop observations. [S004C evidence](evidence/sessions/S004C-native-testing/session-report.md) · [S004D recovery](evidence/sessions/S004D-recovery/session-report.md)
+
+## S004E — Outline stability · PARTIAL
+
+Both native preflights matched. Three operator trials logged paint acknowledgments and lease expirations. The operator saw a correct pink outline on Text size. Occlusion attribution remains open. Intermediate target checks now renew the short lease during semantic discovery. Native stability and independent placement await retest. [Report](evidence/sessions/S004E-overlay-stability/session-report.md) · [Original attempt index](evidence/sessions/S004E-overlay-stability/attempt-index.json)
+
+## S004F — Feasibility consolidation · PARTIAL
+
+The operator visually confirmed local Documents and Text size outlines and clarified the earlier Explorer report. The logs still show lease expirations and no verified endpoint. [Report](evidence/sessions/S004F-consolidation/session-report.md) · [Preserved attempts](evidence/sessions/S004F-consolidation/attempt-index.json)
+
+## S004G — Approved foundation gate · PARTIAL
+
+The operator approved Ticket 004 to begin from the demonstrated core feasibility. Ticket 002 remains mandatory before release. This checkpoint retains sanitized summaries and keeps original private logs local. [Checkpoint record](evidence/sessions/S004G-checkpoint/session-report.md)
+
 ## Lifecycle evidence
 
 | Stage | Status | Evidence |
 |---|---|---|
 | Understand | Complete and subsequently reviewed | [Session report](evidence/sessions/S001-understand/session-report.md) |
 | Plan | Complete in S003A/S003B | Approved architecture, amended roadmap and S004 smoke ticket. |
-| Build | Pending | No application source or artifacts. |
-| Test | Pending | S001 verified documentation and repository scope. Product tests remain pending. |
+| Build | In progress | S004 experimental Windows harness compiled. |
+| Test | In progress | S004 fixture and deterministic checks executed. Physical smoke gate pending. |
 | Review | Pending | Independent implementation review has yet to occur. |
 | Document | Pending | Discovery documents support Understand. The dedicated product documentation stage remains pending. |
 | Ship | Pending | No published release or hosted product demo. |
@@ -52,7 +84,7 @@ Review the originals for local workspace details before publication. Raw session
 | Lifecycle coverage | Understand artifacts and verification above. |
 | Codex capability fit | Workspace inspection, primary-source lookup, documentation editing and repeatable checks for evidence integrity. |
 | Model and effort discipline | S001/S002 requested Sol with High/Medium respectively. S003A requested Astra High and S003B requested Sol Medium. Runtime models are documented for S003A/B and per-request effort remains unconfirmed. |
-| Working result and engineering craft | Product results, tests, benchmarks and release evidence are pending. |
+| Working result and engineering craft | Native fixture and measurement checks are recorded in S004. Real-app qualification is pending. |
 | Problem and originality | Primary survey context and source corrections, and public competitor/prior-art research. User and comparative outcome measurements are pending. |
 
 Commit references and release information will be added when they exist and can be verified. [Competition audit and source links](docs/COMPETITION.md)

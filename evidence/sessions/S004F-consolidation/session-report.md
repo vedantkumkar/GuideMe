@@ -1,0 +1,9 @@
+# S004F — Feasibility consolidation · PARTIAL
+
+The operator confirmed correct pink outlines by eye for local Documents in Explorer from This PC and Text size in Settings from Accessibility. The earlier Explorer report missed the outline in the left navigation pane. These are operator observations. The operator did not assign them to individual JSONL files.
+
+Nine preserved later attempts contain 11 paint-call acknowledgments across six attempts. Three stopped with unknown-state without a paint acknowledgment. Six lease-expired hides show that continuity still needs qualification. Two runs rejected hit-foreign with Shell_ScreenshotOverlay, three stopped on foreground loss, and a fourth unknown-state stop followed earlier painting. No sample recorded a verified endpoint. Painting acknowledgments establish harness output. Independent paired frame measurements and verification of the user's actions remain pending. [Attempt index](attempt-index.json)
+
+S004E passed 63 harness checks and seven geometry tests. S004F reviewed evidence without rerunning tests. S004C used Computer Use and the operator reported an interruption from excessive usage. The tool's cursor overlay also triggered genuine occlusion rejection. Start future diagnosis from scoped logs and budget live desktop observations for unresolved questions. Keep capture UI out of scored frames. [S004C](../S004C-native-testing/session-report.md) · [S004E](../S004E-overlay-stability/session-report.md)
+
+Propose starting Ticket 004 after operator approval for typed contracts, reducer seams, cancellable worker isolation and packaging skeleton. Keep Ticket 001 PARTIAL and require Ticket 002's remaining baseline qualification and the existing Ticket 021 matrix for release support claims. No implementation was begun. [Qualification ticket](../../../docs/tickets/TICKET-002-NATIVE-QUALIFICATION.md)

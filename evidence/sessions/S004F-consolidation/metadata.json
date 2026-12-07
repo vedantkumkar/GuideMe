@@ -1,0 +1,31 @@
+{
+  "session_id": "S004F",
+  "status": "PARTIAL",
+  "configuration": {
+    "session_id": "S004F",
+    "requested": {
+      "model": "GPT-6.2 Sol",
+      "reasoning_effort": "Low",
+      "mode": "Agent",
+      "active_agents": 1
+    },
+    "observed": {
+      "model": null,
+      "reasoning_effort": null,
+      "mode": null,
+      "active_agents": 1,
+      "subagents_spawned": 0,
+      "computer_use": false
+    }
+  },
+  "operator_visual_confirmations": [
+    "Local Documents from This PC",
+    "Text size from Accessibility"
+  ],
+  "automated_checks_carried_forward": 70,
+  "automated_checks_executed": 0,
+  "independent_geometry_verified": false,
+  "endpoint_verified": false,
+  "original_attempts": 9,
+  "proposed_next_ticket": "004"
+}
