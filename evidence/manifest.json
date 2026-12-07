@@ -18,8 +18,11 @@
       },
       {
         "name": "Plan",
-        "status": "pending",
-        "evidence_sessions": []
+        "status": "complete",
+        "evidence_sessions": [
+          "S003A",
+          "S003B"
+        ]
       },
       {
         "name": "Build",
@@ -59,7 +62,7 @@
       "stage": "Understand",
       "prepares_stage": null,
       "status": "PASS",
-      "human_review": "pending",
+      "human_review": "approved",
       "metadata": "evidence/sessions/S001-understand/metadata.json",
       "report": "evidence/sessions/S001-understand/session-report.md",
       "prompt": "evidence/sessions/S001-understand/prompt.md",
@@ -73,10 +76,38 @@
       "stage": null,
       "prepares_stage": "Plan",
       "status": "PASS",
-      "human_review": "pending",
+      "human_review": "approved",
       "metadata": "evidence/sessions/S002-init/metadata.json",
       "report": "evidence/sessions/S002-init/session-report.md",
       "prompt": "evidence/sessions/S002-init/prompt.md",
+      "commit_range": {
+        "start": null,
+        "end": null
+      }
+    },
+    {
+      "session_id": "S003A",
+      "stage": "Plan",
+      "prepares_stage": null,
+      "status": "PASS",
+      "human_review": "approved",
+      "metadata": "evidence/sessions/S003A-plan/metadata.json",
+      "report": "evidence/sessions/S003A-plan/session-report.md",
+      "prompt": "evidence/sessions/S003A-plan/prompt.md",
+      "commit_range": {
+        "start": null,
+        "end": null
+      }
+    },
+    {
+      "session_id": "S003B",
+      "stage": "Plan",
+      "prepares_stage": null,
+      "status": "PASS",
+      "human_review": "pending",
+      "metadata": "evidence/sessions/S003B-persist/metadata.json",
+      "report": "evidence/sessions/S003B-persist/session-report.md",
+      "prompt": "evidence/sessions/S003B-persist/prompt.md",
       "commit_range": {
         "start": null,
         "end": null

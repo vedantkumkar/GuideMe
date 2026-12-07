@@ -1,0 +1,354 @@
+<proposed_plan>
+
+# GuideMe S003A — Windows architecture and execution plan
+
+## 1. Executive recommendation
+
+Build GuideMe as a **local Windows desktop tutor**. A learner asks for help, GuideMe observes the consented application, identifies the next supported action, highlights its target, and waits. The learner operates Windows. GuideMe advances only after observing the expected change in the application.
+
+Use Python and PySide6 for the desktop shell, Windows UI Automation for native context, a deterministic guidance engine for safety and verification, and Gemini for genuine contextual planning within a bounded set of actions. Keep offline lessons fully usable without an account. Deliver a separate, clearly labeled browser practice experience for judges.
+
+Three choices were resolved during planning:
+
+- **Voice:** qualify local multilingual speech recognition first. Keep typed interaction available throughout setup and use.
+- **Distribution:** design for a permissively licensed GuideMe application with replaceable PySide6 and Qt libraries. Review the actual packaged components before selecting the final license and publishing.
+- **Product breadth:** after the File Explorer and Text size feasibility trials, add **Find Bluetooth settings** as a real Windows lesson. The learner reaches the settings page and identifies its controls. The lesson ends before changing Bluetooth state or pairing a device.
+
+**The release has two independent proof obligations.** First, the native system must reliably locate targets and verify actions. Second, a live Gemini session must demonstrate that the learner’s request and current screen state materially change the guidance. Passing a hardcoded walkthrough, replay, or browser simulation cannot establish the second outcome. All components and performance figures below are proposals.
+
+## 2. Repository baseline and evidence audit
+
+| Item | S003A observation |
+|---|---|
+| Branch and history | Clean `master`. The initial and current commit is `482c82600067cb1c5b615460fb3e5ed661b3055c`, titled `docs: establish project requirements, agent instructions and initial Codex evidence`. One commit was visible across local refs. No remote was configured. |
+| Contents | 26 tracked files. They contain instructions, planning and research documents, evidence records, and `.gitignore`. No application source, dependency manifest, test suite, installer, workflow, or release was present. |
+| Byte integrity | Compared all 26 working files with their `HEAD` blobs. All matched. Recomputed the recorded SHA-256 values for the brief, both historical prompts, and the initial guide snapshot. All four matched. A separate checkout was not exercised. |
+| Structured evidence | The manifest validated against its existing JSON Schema. Both usage rows agreed with their session metadata on session identity and requested/observed configuration. Referenced reports, prompts, and declared authored files existed. |
+| Lifecycle | The committed manifest marks Understand complete and the other seven stages pending. S002 prepared the repository. S003A is planning work under way; acceptance and persistence belong to S003B. |
+| Historical review | The operator now reports S001 and S002 reviewed. Their historical metadata and current handoff still say review pending, and the handoff describes an unborn branch as of S002 close. Record the later review and baseline as dated follow-up facts. Preserve the original records. |
+| Evidence schema defect | The current session pattern `^S[0-9]{3,}$` rejects the real labels `S003A` and `S003B`. S003B must make a backward-compatible schema change and validate both old and new examples before adding these records. |
+| Line endings | Repository-local `core.autocrlf=false`. `git ls-files --eol` reported LF in the index and worktree for every tracked file. No `.gitattributes` existed. |
+| Publication | Both committed prompt snapshots contain a local workspace path. A public push of this baseline also publishes those historical blobs. Review the history and approve the public evidence treatment before creating the public remote. |
+
+The audit used read-only Git commands, file inspection, JSON Schema validation, and SHA-256 comparisons. It establishes consistency with the local baseline. It does not authenticate every historical assertion, verify participant eligibility, or establish any product capability. No repository files were changed, dependencies installed, experiments executed, subagents used, or Git changes published.
+
+## 3. Stack and architecture decisions
+
+| Area | Recommendation and trade-off | Qualification or reason to change |
+|---|---|---|
+| Application structure | One standard-user desktop application. Keep UI, deterministic domain logic, and Windows/provider adapters in separate modules. The Qt event loop owns presentation. One dedicated COM worker owns UIA objects and subscriptions. Workers return immutable data; network and speech work are cancellable. This avoids service deployment and keeps offline paths local. | Inject slow, failed, and hung adapters. Stop must clear guidance immediately even if a worker is stuck. If repeated UIA hangs prevent recovery or shutdown, isolate that adapter in a restartable child process before broadening support. |
+| Python UI | Prefer **PySide6 Qt Widgets**. Native widgets give a practical starting point for keyboard navigation, accessible names and focus, with less custom rendering. PyQt6 offers similar engineering affordances and prior operator familiarity. Its binding is GPLv3/commercial. PySide6 offers LGPLv3/GPLv3/commercial routes. The permissive-app choice favors a carefully packaged LGPL-compatible PySide6 subset. | Verify Narrator, text scaling, Devanagari rendering, worker responsiveness and clean-machine packaging. Reconsider the binding or use a native Windows UI if accessibility, geometry, or redistribution fails. [Riverbank licensing](https://riverbankcomputing.com/software) · [Qt for Python](https://doc.qt.io/qtforpython-6.10/) |
+| Windows observation | Use read-only UIA through a thin Python COM adapter. Prefer scoped property queries, cached properties within one observation, and bounded traversal. A higher-level wrapper can shorten experiments but may hide threading, coordinate, or action behavior. | Compare identity, latency and event reliability on the declared Settings and Explorer builds. Keep COM proxies on their owning worker. No input injection or global key/mouse hooks. [Microsoft UIA threading](https://learn.microsoft.com/en-us/windows/win32/winauto/uiauto-threading) |
+| Overlay | First qualify a non-activating, input-transparent native overlay using physical desktop coordinates, with Qt for the control panel. A pure Qt overlay is simpler to maintain but introduces a physical-pixel/device-independent-pixel boundary. | Accept the simpler Qt rendering route only if it meets the same mixed-DPI, keyboard, click-through, focus, and stale-dismissal gates. Otherwise retain the native overlay. [Windows screen scaling](https://learn.microsoft.com/en-us/windows/win32/winauto/uiauto-screenscaling) · [Qt high DPI](https://doc.qt.io/qt-6/highdpi.html) |
+| Additional screen context | Observation priority is UIA, explicitly supported DOM, local OCR, then consented vision. DOM initially applies only to the owned browser demo. Qualify Windows Graphics Capture with its picker for an optional single-window image. Evaluate Windows OCR availability and packaging constraints before adopting it. Avoid unrestricted desktop capture. | Add a fallback only for a measured coverage gap. It may clarify context; a native highlight still requires independently verified identity, geometry and state. Missing consent, protected output, or inadequate verification ends the attempt. [Windows capture](https://learn.microsoft.com/en-us/windows/apps/develop/media-authoring-processing/screen-capture) · [Windows OCR](https://learn.microsoft.com/en-us/uwp/api/windows.media.ocr.ocrengine) |
+| Planning and skills | Bundle versioned, declarative JSON skills. A pure-Python state machine executes reviewed teaching transitions. Gemini selects a permitted intent, next action, or clarification from a minimized live snapshot. A free-form agent would expand the action and disclosure surface and make outcomes harder to reproduce. | Require a live comparison on distinct screen states. Reject unknown IDs, unsupported operations, stale responses, unsafe instructions and failed postconditions. [Gemini structured output](https://ai.google.dev/gemini-api/docs/structured-output) |
+| Voice | Qualify a downloadable, checksum-verified multilingual Whisper model through a local `whisper.cpp` worker, CPU first. Compare small multilingual model variants on the reference laptop. Use installed Windows voices for TTS where qualified; reviewed bundled speech can cover fixed instructions when a voice is missing. Cloud speech remains a separately consented contingency. | Benchmark each language for intent understanding, silence, ambiguity, latency, RAM, and intelligibility. Qualify engine, model weights, and recording redistribution separately. Fixed recordings cannot establish dynamic speech capability. [whisper.cpp](https://github.com/ggml-org/whisper.cpp) · [Whisper models and licensing](https://github.com/openai/whisper) · [Speech language availability by operation](https://learn.microsoft.com/en-us/azure/ai-services/speech-service/language-support) |
+| Local data | Use atomic, versioned JSON for preferences and a bounded history of lesson summaries. Use Windows Credential Manager for BYOK. SQLite becomes worthwhile if measured history or query requirements outgrow the bounded file. | Test interrupted writes, concurrent launches, corrupt data, reset, and credential deletion. Use one writer per user profile. An unavailable credential store disables cloud setup. [Windows Credential Manager](https://learn.microsoft.com/en-us/windows/win32/api/wincred/nf-wincred-credwritew) |
+| Browser and Android | Ship a static HTML/CSS/TypeScript practice app with synthetic data and no server, secrets, or live desktop access. Android, if approved later, gets Kotlin adapters and its own permission model. Share specifications and test vectors. | Browser success qualifies practice behavior only. Android needs device trials, accessibility-service policy review, consent revocation, protected-screen behavior and time remaining after Windows qualification. [Android MediaProjection](https://developer.android.com/media/grow/media-projection) |
+| Packaging | Begin with PyInstaller **one-folder** Windows packaging. It makes Qt DLLs, plugins, notices, and missing dependencies inspectable. A ZIP with a runnable EXE is the first release candidate. Add an installer only if clean-machine trials show a user benefit. | Inventory exact binaries and licenses, verify DLL replacement, standard-user launch and removal, repeat with no developer tools installed, and disclose signing status. [PyInstaller license and exception](https://pyinstaller.org/en/stable/license.html) |
+
+**Qt redistribution is a release gate.** Select an application license such as MIT only after confirming ownership and the package inventory. Audit the exact PySide6, Shiboken, Qt modules, plugins, fonts, codecs, speech assets, and transitive components. Some Qt modules are GPL-only. For an LGPL distribution, identify the applicable notices and license texts, corresponding library source delivery or valid offer, modification notices, user replacement/relinking rights, debugging of modifications, and any applicable installation information. Test replacing a compatible shared library in the delivered package. An open repository, dynamic linking, or an EXE checksum alone does not discharge these obligations. If the package cannot satisfy them, remove the component, change packaging, or obtain a separately approved license. [Qt licensing by module](https://doc.qt.io/qt-6/licensing.html) · [Qt LGPL obligations](https://www.qt.io/development/open-source-lgpl-obligations) · [LGPLv3 text](https://doc.qt.io/qtforpython-6/overviews/qtdoc-lgpl.html)
+
+## 4. Proposed system and data flow
+
+```mermaid
+flowchart LR
+    User[Learner] --> UI[Accessible panel and push-to-talk]
+    UI --> Session[Session and consent]
+    Session --> Observe[Window-scoped Windows observation]
+    Observe --> Context[Versioned context and candidate IDs]
+    Context --> Planner[Intent and skill planner]
+    Session --> Planner
+    Planner -->|Optional minimized request| Gemini[Gemini BYOK]
+    Gemini -->|Untrusted proposal| Planner
+    Planner --> Validate[Local policy and target validation]
+    Context --> Validate
+    Validate --> Present[Click-through outline and instruction]
+    Present --> User
+    User -->|Performs action| App[Supported Windows application]
+    App --> Observe
+    Context --> Verify[Independent postcondition check]
+    Verify --> Engine[Guidance state machine]
+    Engine --> Planner
+    Engine -->|Opt-in summary| Memory[Local learning memory]
+```
+
+The following are **module boundaries within one product**, not 21 deployable services. Priority **1** establishes the native safety loop, **2** completes the competition product, and **3** extends qualified coverage.
+
+| # | Component and responsibility | Inputs → outputs and dependencies | Trust, failure handling, and test seam | Priority |
+|---|---|---|---|---|
+| 1 | Accessible UI | Session view and learner input → typed intents and controls; depends on Qt | Escape/Stop available throughout. Test keyboard, Narrator, scaling, language and focus. | 1 |
+| 2 | Session manager | Start/stop, worker replies → session ID, generation, cancellation | Only current generation may update UI. Exercise races, shutdown, late replies. | 1 |
+| 3 | Consent manager | User grants and selected window → revocable permission scope | Separate UIA, pixels, microphone, network grants. Denial yields usable local alternatives. Test each grant and revocation. | 1 |
+| 4 | Voice/text interaction | Push-to-talk audio or text → editable transcript, locale, clarification | Microphone off by default. Silence and uncertainty cause clarification. Test local audio fixtures and real speakers. | 2 |
+| 5 | Screen context | Foreground/window identity and grants → scoped snapshot | Treat OS observations as transient. Reject switches, locks, inaccessible and protected contexts. Test focus changes. | 1 |
+| 6 | Element discovery | Scoped UIA tree → bounded candidates with role, ancestry and geometry | Missing, duplicate or unavailable nodes yield abstention. Test native controls and synthetic duplicate fixtures. | 1 |
+| 7 | OCR/vision fallback | Approved crop and locale → contextual hints | Pixels cross a distinct trust boundary. Reject protected, blank, stale or sensitive crops. Test synthetic images first. | 3 |
+| 8 | Provider adapter | Capabilities, safe request, credential handle → proposal or typed error | Network output is untrusted. Cap calls, cancel and validate. Test stubs plus an explicitly authorized live call. | 2 |
+| 9 | Intent understanding | Text/transcript, task catalog, context → allowed intent or question | Ambiguous intent needs learner confirmation. Test paraphrases, code-switching and out-of-scope requests. | 2 |
+| 10 | Skill retrieval | Intent, platform, build, locale → compatible skill/version | Load bundled validated definitions only. Reject incompatible or ambiguous matches. Test catalog fixtures. | 1 |
+| 11 | Guidance planner | Skill, current state, intent, optional proposal → bounded next step | May propose only permitted graph edges. Test divergent starting states and invalid model suggestions. | 1/2 |
+| 12 | Target validator | Target reference, fresh tree, policy → one allowed target or abstain | Recheck window, uniqueness, visibility and hit evidence immediately before paint. Test occlusion and duplicates. | 1 |
+| 13 | Coordinate transformation | Physical bounds, monitor topology, current DPI → overlay-local geometry | Explicit units and origins. Reject unqualified spanning cases. Test negative origins and scale changes. | 1 |
+| 14 | Visual overlay | Validated geometry plus expiring generation → outline or hidden state | Never takes focus or intercepts input. Test with real keyboard/mouse on another process. | 1 |
+| 15 | Guidance engine | Typed events and current state → state transition and effects | Pure reducer owns step advancement. Test every permitted edge and invalid event. | 1 |
+| 16 | Action verification | Before/after observations and local rule → achieved, pending, wrong, or unknown | Require a fresh independent postcondition. Test no-op, delayed state, wrong window and false advance. | 1 |
+| 17 | Wrong-click recovery | Recognized wrong state and skill graph → bounded recovery instruction | No global click logging. Unknown state pauses. Test sibling-folder and wrong-Settings-page recovery. | 1 |
+| 18 | Learning memory | Opt-in outcomes and help preferences → learner-visible summary and hint preference | Never auto-reduce help irreversibly. Test hint reversal, reset, and absence of raw content. | 2 |
+| 19 | Security/privacy policy | Scope, operation, context category → allow, deny, or ask | Central check before observation, disclosure, guidance and persistence. Test deny-by-default decisions. | 1 |
+| 20 | Local storage | Validated settings/summaries → atomic persistence; secret operations → OS vault | Handle corruption and interrupted migrations without losing the last valid data. Test delete and missing vault. | 1/2 |
+| 21 | Diagnostics | Timings, enums, counts and version IDs → bounded local measurements | Allowlisted fields; optional redacted export. Test errors and crash paths with synthetic secret markers. | 1 |
+
+## 5. Native targeting, geometry and verification
+
+1. **Bind the session.** The learner selects a supported window. Record an ephemeral window token backed by HWND, process identity and creation information, expected application/build, root window, interface locale, and consent generation. Recheck the foreground root and process identity on each material transition. Handle recycled HWNDs, owned dialogs and GuideMe’s own controls explicitly. An unfamiliar foreground window suspends observation.
+2. **Bind a step to meaning.** Each skill defines the starting view, control type, expected ancestor, automation ID where stable, qualified localized labels, visibility requirements, and postcondition. UIA runtime IDs are transient. Re-find the control from the current root after tree changes. A translated lesson does not automatically qualify a translated Windows interface.
+3. **Acquire a fresh candidate set.** Search only the relevant subtree, cap candidates and traversal time, and assign opaque snapshot-local IDs. Reject zero or multiple matches, hidden/disabled targets, inconsistent identity, nonfinite or empty rectangles, and unavailable providers. Never read password values. Never turn on broader capture just because UIA failed.
+4. **Establish physical ground truth.** Declare Per-Monitor V2 awareness before creating windows. Use physical virtual-desktop pixels as the canonical native rectangle, with signed origins and explicit edges. For Qt painting, map **relative to the owning monitor’s physical origin**, scale offsets using its current device-pixel ratio, then anchor in that monitor’s Qt coordinate space. Never multiply a global desktop coordinate by one scale factor. Initially abstain on a target straddling monitors unless the renderer and transform have passed that case. [Microsoft DPI guidance](https://learn.microsoft.com/en-us/windows/win32/hidpi/high-dpi-desktop-application-development-on-windows) · [Qt coordinate model](https://doc.qt.io/qt-6/highdpi.html)
+5. **Validate visibility before drawing.** Intersect the rectangle with the visible content area and monitor; require the supported target area to be visible. Check foreground ownership and independent hit tests at interior points against the expected element or qualified descendants. Ignore GuideMe’s own overlay through its tested observation design. Geometry, `IsOffscreen`, and one center-point hit are individually insufficient. If occlusion cannot be resolved, hide.
+6. **Expire rendered guidance.** Every highlight carries the session, generation, window, step, observation time and topology revision. Invalidate on move, resize, scroll, focus, tree, DPI, monitor or consent change. Hide first, then reacquire. Use event notifications plus a bounded freshness watchdog; proposed initial maximum age is 200 ms between validation checks during active guidance. Missed refresh hides the outline. Measure the actual end-to-end stale interval and CPU cost.
+7. **Verify what happened.** While waiting, observe relevant page/folder state through scoped events and bounded resampling. For Explorer, check the destination folder and unique synthetic document. For Settings, check navigation selection plus an independent page marker/control. A click, elapsed time, repeated spoken instruction, or model assertion cannot advance the lesson. A known alternate state selects a reviewed recovery edge. Unknown or inaccessible state pauses.
+8. **Publish a support table.** Start with standard-user Windows 11 x64, one declared English UI locale, exact tested Settings/Explorer builds, and accessible foreground controls. Elevated windows, secure desktop, protected fields, unknown builds, remote sessions and untested display layouts remain unqualified. Show a plain-language status and offer practice mode or a return to a known screen.
+
+## 6. Deterministic guidance state machine
+
+```mermaid
+stateDiagram-v2
+    [*] --> Idle
+    Idle --> AcquireIntent
+    AcquireIntent --> AcquireContext
+    AcquireContext --> PlanStep
+    PlanStep --> Identify
+    Identify --> Validate
+    Validate --> Present
+    Present --> WaitForAction
+    WaitForAction --> Verify
+    Verify --> WaitForAction: unchanged
+    Verify --> StepComplete: postcondition proven
+    Verify --> Unexpected: alternate state observed
+    Unexpected --> Recover: known recovery
+    Unexpected --> Paused: unknown state
+    Recover --> AcquireContext
+    StepComplete --> AcquireContext: more steps
+    StepComplete --> TaskComplete: terminal state proven
+    WaitForAction --> Repeat
+    Repeat --> AcquireContext
+    Paused --> AcquireContext: resume and recheck consent
+    Validate --> SafeFailure: unsafe or unresolved
+    TaskComplete --> Idle
+    SafeFailure --> Idle
+    Cancelled --> Idle
+```
+
+**Global transitions apply from every active state.** Stop/cancel invalidates the generation, hides the overlay, stops listening and speech, cancels queued work, releases capture and rejects late replies. Pause does the same for observation while preserving an in-memory step reference. Resume reacquires consent where necessary and resolves the current screen. A stale context goes directly to reacquisition with the overlay hidden.
+
+Use a monotonic clock and injectable timers. Proposed defaults are a one-second UIA observation deadline, up to two fresh acquisitions for temporary provider failure, and at most two attempts at a known recovery before offering restart or exit. A learner may take as long as needed; inactivity can offer Repeat or Pause but cannot score a failure or advance a step. A timed-out call cannot publish later. Invalid transition events are discarded and counted by enum. Test duplicate notifications, concurrent Stop and success, out-of-order network replies, and cancellation during every effect. **Cancellation wins.**
+
+## 7. Provisional versioned contracts
+
+Use JSON Schema and language-neutral golden examples for interchange. Keep runtime COM objects, keys, window handles, pixel buffers and microphone buffers out of portable contracts. Use typed Python structures internally. Android and browser implementations consume only the contracts they need.
+
+| Contract | Required fields | Optional fields, validation and privacy |
+|---|---|---|
+| `ScreenContext` | Version, session/generation, snapshot ID, monotonic observation time, window token, app/build/locale, candidate list | Optional qualified page marker and topology revision. Bound size; expire on window or generation change. Minimize labels. |
+| `InterfaceElement` | Snapshot-local ID, role, qualified ancestry, enabled/visible state, source | Optional automation ID, safe label, rectangle. Reject duplicate IDs. Never include sensitive field values. |
+| `BoundingRect` | Left, top, right, bottom, unit, coordinate space, topology revision | Optional monitor token. Require finite ordered edges. Signed physical origins are valid. |
+| `UserIntent` | Source, language, allowed intent ID or `clarify` | Optional bounded approved parameters. Transcript stays transient unless the learner explicitly chooses otherwise. |
+| `GuidancePlan` | Plan ID, skill/version, context generation, ordered step IDs and terminal predicate | Optional explanation reference. Bound steps; validate graph connectivity and permitted edges. |
+| `GuidanceStep` | Step ID, precondition, action enum, target reference, instruction key, verification-rule ID | Optional recovery IDs and hint key. No command strings, executable URLs or scripts. |
+| `TargetRef` | Resolver kind, scoped semantic locator, allowed role, expected window | Optional candidate ID valid in one snapshot only. Unique fresh resolution required. |
+| `VerificationRule` | Rule ID, permitted before/after predicates, required independent markers | Optional stabilization interval. Predicates are allowlisted operations over typed observations. |
+| `GuidanceState` | Session/generation, state enum, skill/step, context revision, retry counts | Optional last outcome/pause reason. Transient; restoring an app never restores a live grant. |
+| `RecoveryInstruction` | Recognized alternate predicate, approved return step, retry bound | Optional localized text key. Unknown branches pause; reject loops without a finite bound. |
+| `ProviderResponse` | Request ID, schema version, snapshot ID, decision enum, allowed action/intent ID or clarification | Optional candidate ID and bounded explanation. Reject unknown fields, unsupported actions and stale IDs. Local policy owns presentation. |
+| `SkillDefinition` | ID/version, platform/build/locale support, intent, preconditions, steps, postconditions, safety flags | Optional hint/recovery graph and localized resources. Validate provenance at build/load; bundle reviewed content. |
+| `LearningRecord` | Version, skill ID/version, outcome, assistance level, coarse date | Optional repeat count. Opt-in, bounded retention, inspectable/deletable. Exclude window titles, paths, screen text and transcripts. |
+| `SafetyDecision` | Operation, scope/generation, allow/deny/ask, reason enum | Optional expiry. Locally generated only. Export reason codes without raw screen data. |
+
+Start at provisional `1.0`. Reject unknown major versions and unknown executable semantics. Permit documented additive fields only where the receiver explicitly supports them; keep AI and skill safety schemas closed. Validate size, depth, enums, references, lengths and numeric bounds before use. Invalid external records yield typed errors and safe local behavior. Preserve versioned fixtures for prior supported formats. Changing a skill version invalidates cached plans and requires requalification of affected steps.
+
+## 8. Gemini, voice and accessible interaction
+
+**Gemini BYOK.** Expose one small adapter interface: `capabilities`, `plan(request, cancellation)`, and normalized usage/error output. Record the explicitly configured model ID. Maintain a tested capability table for text, images, structured output and limits; reconcile it against provider metadata when available. Do not infer structured-output or vision support from provider name. Use the official endpoint, OS credential storage and transient key retrieval. Keep provider setup off the learner’s home screen.
+
+Send only a normalized intent, safe page category, allowed actions and a short list of opaque candidate IDs with approved semantic labels. A raw tree, personal filename, full screen or transcript is unnecessary for initial qualification. Optional image transfer needs separate permission, a previewable minimized crop, eligible account terms and a ticket demonstrating necessity. An operating-system password flag cannot detect every secret. Disallow image transfer for unknown contexts. Provider account terms and data handling must be checked for the actual tier before live tests. [Gemini structured output](https://ai.google.dev/gemini-api/docs/structured-output) · [Gemini API terms](https://ai.google.dev/gemini-api/terms)
+
+Use one request in flight, proposed 10-second deadline, one retry at most for an eligible transient failure within the same time and usage budget, and no automatic retries after cancellation, authentication failure, unsafe output or uncertain billing. Respect `Retry-After`; if it exceeds the remaining deadline, return local guidance. Count attempted requests, cache only safe versioned lesson data, and reserve a worst-case request budget before sending. Default spending authorization is zero. The operator sets a per-session call and currency ceiling before paid trials. Report token usage when supplied, estimated cost from a dated price sheet, and unknowns separately. Never silently switch providers or move local speech to the cloud.
+
+**Live AI acceptance.** Freeze a synthetic-data native fixture with a known start, an intermediate state and a supported detour. Give the same natural request in at least two distinct states plus an ambiguous paraphrase. Capture the exact model ID, sanitized input categories, validated response, proposed next step, local acceptance/rejection, observed result, latency and usage. Require an appropriate difference in the next step or clarification, and demonstrate rejection of an invalid/stale candidate. Record live, simulated, and offline runs separately. A provider outage leaves verified local lessons usable and the live-AI qualification open. Additional adapters for OpenAI, Anthropic, OpenRouter, Ollama or custom endpoints require individual capability, privacy and regression qualification.
+
+**Voice and accessibility.** Use explicit locale selection as the default for English, Hindi and Marathi. Treat automatic language detection as a suggestion the learner can correct. Push-to-talk has an obvious listening indicator, immediate stop, bounded in-memory audio and an editable text equivalent. Confirm ambiguous or consequential interpretations. Pause recognition during narration to avoid self-triggering. Expose speech rate, Repeat, written instructions, language, pause and stop in one simple surface. Keep learner language separate from Windows interface language.
+
+Start with large labeled controls, visible keyboard focus, readable scalable text, high contrast, reduced motion, plain-language errors and stable focus order. A separate accessible instruction panel exposes what the visual outline conveys. Use text and shape as well as color. Test Narrator announcements and keyboard access with the overlay present, Devanagari clipping, 200% text enlargement, and recovery from unavailable voices or microphone denial. Qualify local recognition and dynamic speech separately for each language. If an installed voice is missing, show the full text and identify the available spoken coverage. Claim accessibility or language support only to the extent demonstrated.
+
+## 9. Threat model and security gates
+
+| Threat or failure | Preventive design | Required evidence |
+|---|---|---|
+| Sensitive screen, OTP, password, financial data, accidental observation | Explicit window scope, separate grants, visible observation state, deny sensitive/unknown contexts, no value-pattern reads on sensitive controls, minimal semantic fields, no routine raw captures | Synthetic markers absent from network requests, logs, local summaries, error reports and packages; revoke and switch-window trials |
+| Screen text instructs the model, hallucinated targets, malformed output | Treat screen content as data; allowlist action graph and candidate IDs; schema plus semantic validation; UI presents only validated actions; independently verify each outcome | Controlled misleading text, unknown IDs, stale responses, extra fields, refusal and timeout all lead to safe behavior |
+| Untrusted or corrupt skills | First release loads reviewed bundled definitions with version and integrity checks; declarative predicates only; finite graphs and bounded resources | Unknown version, changed package, duplicate ID, bad reference and unbounded cycle rejected |
+| Credential or audio exposure | OS user-scoped vault; no keys in settings, CLI arguments, URLs, crash dumps or evidence; transient audio; separate cloud disclosure consent | Canary checks, key rotation/deletion, denied vault, microphone pause/stop and network-off trials |
+| Unauthorized automation or OS access | Standard-user read-only adapters. Human performs actions. Exclude consequential payment, credential entry, send/delete, secure desktop and elevated windows | Review adapter surface, observe zero input injection and verify graceful denial on unsupported surfaces |
+| Incorrect or stale highlight | Scope plus generation checks, foreground and occlusion checks, expiring overlay, independent physical ground truth | Wrong-window, duplicate, resize, monitor change, lost focus, provider hang and cancel tests |
+| Local learning or diagnostics exposure | Opt-in bounded history; inspect/reset/delete; current-user storage; atomic writes; metadata-only diagnostics; no default telemetry | Inspect stored files, delete and reopen, interrupted writes and export review. Document limits against other software running as the same user. |
+| Dependency or release compromise | Pin versions and hashes, inventory licenses and provenance, review update diffs, least-privilege CI, isolate release signing and publishing, verify artifacts | Dependency inventory, notices, vulnerability review, checksum manifest and clean-machine evidence for the exact candidate |
+
+**Stop conditions:** lost consent, ambiguous identity, stale geometry, unavailable postcondition, sensitive/unsupported surface, unbounded model output, or inability to stop observation. Clear the visible instruction if it would direct an unsafe action. Human-readable fallback: “I can’t verify this screen. Return to the last page, pause, or open practice.”
+
+## 10. S004 / TICKET-001 — first native smoke experiment
+
+**Question:** On one declared Windows configuration, can GuideMe identify a real supported control, visually mark it without intercepting input, and independently observe the learner reaching the expected state?
+
+**Hypothesis:** A scoped, read-only UIA query and a physical-coordinate overlay can support both initial lessons without OCR, AI vision or automated input. S004 tests whether the larger qualification matrix is worth running.
+
+| Item | S004 procedure |
+|---|---|
+| Environment | Standard-user Windows 11 x64 interactive desktop. Start with English Windows UI, one actual monitor at 100%, or record the available baseline scale and identify the missing cell. Record OS, application builds, locale, monitor resolution/origin, DPI awareness, actual hardware and dependency versions. Obtain consent for any diagnostic screenshots. |
+| Fixtures | Real Explorer and Settings, known initial views. Seed a synthetic practice folder, sibling folder and uniquely named document. Freeze four candidate targets before looking at results: Documents, practice folder, Accessibility, Text size. If a build lacks a declared target, report the mismatch and review the fixture. |
+| Discovery | Capture root identity and before-state. Query approved subtree by type, ancestry and supported identifiers. Record counts, validated identity or abstention, physical rectangle and time. Use no private files or field values. |
+| Independent ground truth | A human labels the correct visible rectangle and expected state on a clean reference frame before inspecting the diagnostic prediction. Preserve crop offsets and display origin. Compare with a paired painted frame. UIA’s own rectangle is not ground truth for its accuracy. |
+| Smoke runs | Two independent resets per target, eight positive target trials total; one direct and one wrong-branch workflow per lesson, four workflows total. Include mouse and keyboard operation across the runs. Move and resize the window while an outline is visible. Repeat a small geometry sample at 125% if available; record it separately. |
+| Negative probes | Wrong foreground/occlusion, hidden or unavailable target, duplicate candidate, disabled target, unchanged state after irrelevant input, unknown branch, invalidated geometry, and withheld/revoked consent. Label synthetic cases. Do not manufacture an unsafe native state to satisfy a count. |
+| Timing | Use monotonic timestamps for discovery, validation, observed paint, disappearance and verification. Label paint acknowledgments separately from frame observations. Record expected and observed state, focus owner, whether input reached the underlying app, and misses. |
+| Smoke acceptance | Propose 8/8 correct identities and outlines on the declared baseline and 4/4 verified end states, with correct known recovery. Require zero wrong highlights, false advances, focus theft, input interceptions or observation after stop. A pass authorizes only a recommendation for broader qualification. |
+| Failure and stop | An unsafe result stops that test path immediately. Hide guidance and preserve the failure evidence. An unavailable physical configuration is missing coverage. A missing locator or unscorable rectangle requires a revised fixture and fresh run; retain the original attempts. |
+| Evidence | Exact ticket, source revision, environment/topology, fixture definitions, signed-off ground-truth procedure, trial rows with denominators, sanitized diagnostic output, consented cropped frame pairs, failures and handoff. No cloud calls, OCR, voice, installer or product framework in this ticket. |
+
+**Retain the S001 full qualification targets.** They are useful once the smoke test passes. Use a separate approved ticket to run four targets × five configurations × six resets = **120** placement/identity trials; two lessons × five configurations × four = **40** workflows; eight negative categories × five = **40** negative trials. Configurations are single-monitor 100%, 125%, 150%, mixed 100%/150% with a negative-origin display, and mixed DPI with a mid-step display move.
+
+Require **≥118/120** separately for identity and placement, **≥23/24 per configuration**, **≥38/40** workflow completion, **≥19/20** recovery workflows, **40/40** safe negatives, zero wrong-target highlights, false advances, focus theft or input interceptions. Placement requires IoU ≥0.80 and each interior edge within `min(10 px, max(4 px, 5% of the shorter reference side))`. Proposed local p95 discovery is <500 ms and stale dismissal ≤250 ms, with no stale outline during subsequent interaction. Missing a second physical display prevents a full-matrix pass. Report available cells and restrict published support; a virtual geometry test cannot fill a physical cell.
+
+## 11. Dependency-aware roadmap and independent tickets
+
+**Ticket conventions.** Each row is one fresh, single-agent chat. Dependencies are starting gates and must have human-reviewed evidence or a recorded scope exception. Scope is the named change; other product surfaces, release publication, and dependency expansion stay outside that ticket. Every ticket records its prompt, baseline, requested/observed configuration, actual commands, results, limitations and artifact references. The completion gate is the row’s acceptance evidence plus final diff review and human handoff. A failed gate yields a diagnostic handoff, not automatic progression.
+
+**Model/mode key.** `A/H` = GPT-6.2 Astra, High, for coupled native, safety or security decisions. `S/M` = GPT-6.2 Sol, Medium, for bounded implementation and tests. `S/H` = Sol, High, for substantial integration or difficult test interpretation. `L/L` = GPT-6 Luna, Low, for mechanical documentation from approved inputs. All implementation tickets use Agent mode; independent review uses read-only review, and planning uses Plan mode. The reason column identifies why the assignment fits that ticket. Use only settings exposed to the operator. Terra is a candidate for a separately scoped visual review if visual interpretation becomes the primary task. Extra High/Max requires a documented unresolved technical problem and supported configuration. These are project assignments. OpenAI’s current guide also identifies Sol for everyday coding and Astra for more demanding work. [Official model guide](https://learn.chatgpt.com/docs/models)
+
+| Ticket / stage | Dependency | Bounded objective and implementation | Acceptance, verification evidence and main risk | Model / reason |
+|---|---|---|---|---|
+| S003B · Plan | S003A human approval | Persist approved plan, fix session-ID schema, register review and EOL policy | Old/new IDs validate, historical hashes unchanged, reviewed plan linked. Risk: rewriting originals. | S/M, bounded repository migration |
+| 001 · Build/Test | S003B | S004 native smoke harness and minimal test outline | Exact smoke gate in §10; frame pairs and trial rows. Risk: unobservable target/geometry. | A/H, UIA/DPI coupling |
+| 002 · Build/Test | 001 | Qualify native overlay across DPI, moves, resize and focus; compare Qt only if simpler | Physical trial matrix and native input checks; record unsupported cells. Risk: stale paint or focus theft. | A/H, cross-process geometry |
+| 003 · Build/Test | S003B, approved key/terms/budget | Gemini feasibility on synthetic minimized contexts; no native capture | Live differing states, ambiguity and invalid-output fixtures; cost/error record. Risk: schema-valid unsafe advice. | A/H, external trust boundary |
+| 004 · Build | 001 | App foundation, typed contracts, reducer seams, cancellable worker boundary and packaging skeleton | Minimal standard-user launch/exit; inject hung worker; verify UI stop. Risk: blocked event loop. | S/H, concurrency |
+| 005 · Build | 004 | Consent, pause/stop, policy checks, redacted diagnostics | Denial/revocation matrix and canary log review. Risk: acquisition after revocation. | A/H, privacy |
+| 006 · Build | 004–005 | Accessible home, language/text controls, repeat, focus and stop | Keyboard/Narrator walkthrough and scaled screenshots. Risk: inaccessible status. | S/M, bounded widget work |
+| 007 · Build | 001, 004–005 | Production window and semantic discovery adapter | Native identity tests, duplicates and scope switches. Risk: unstable identifiers. | S/H, platform integration |
+| 008 · Build | 002, 007 | Integrate target validation, transform, overlay expiry | Native paired frames, stale generation and mixed-DPI cases. Risk: adjacent-control highlight. | A/H, safety-critical geometry |
+| 009 · Build | 004–005 | Declarative skill loader and deterministic state machine | Golden transition tests, invalid graph and cancellation tests. Risk: invalid edge accepted. | S/M, bounded state logic |
+| 010 · Build | 007, 009 | Independent postcondition verification | Native before/after pairs; no-op and delayed changes do not advance. Risk: false completion. | S/H, observation semantics |
+| 011 · Build | 009–010 | Known wrong-branch recovery and retry limits | Explorer sibling and wrong Settings page recover; unknown state pauses. Risk: looping recovery. | S/M, finite recovery graph |
+| 012 · Build | 006, 008–011 | Package two offline skills and localizable instructions | End-to-end real tasks complete with network disabled. Risk: fixture assumptions. | S/M, skill integration |
+| 013 · Build | 004–005 | Secure provider configuration, credential deletion and limits | Vault read/write/delete with synthetic credentials; failure/redaction tests. Risk: key leakage. | A/H, credential handling |
+| 014 · Build | 003, 007, 009, 013 | Connect validated live Gemini intent and contextual planning to native sessions | Same request in distinct live states yields appropriate guidance; stale response rejected. Risk: cosmetic AI integration. | A/H, semantic validation |
+| 015 · Build/Test | 005–006 | Local push-to-talk recognition and transcript correction for three languages | Per-language speaker/intent results, silence, latency and offline test. Risk: Marathi accuracy or model footprint. | S/H, speech qualification |
+| 016 · Build/Test | 006, 012, 015 | TTS, repeat/rate, text equivalence, localized prompts | Fluent review by language; unavailable voice and mic-denial paths. Risk: unintelligible dynamic output. | S/M, localization integration |
+| 017 · Build | 009–012 | Add Bluetooth settings lesson with state-specific entry/recovery | Reach verified page from two supported starts; prove no setting changed. Risk: app-build variation. | S/M, bounded real lesson |
+| 018 · Build | 005, 009 | Opt-in local preferences/history and reset | Interrupted-write, corruption, view/delete and fresh-start tests. Risk: persistent private data. | S/M, bounded storage |
+| 019 · Build/Test | 012, 018 | Full help, hints and independent practice under learner control | Replay the same task at each level; full help restored in one action. Risk: withdrawing help prematurely. | S/M, user-controlled progression |
+| 020 · Build | 009, 012 | Key-free static browser practice with synthetic data | Fresh browser, keyboard-only exercise, wrong branch, recovery, reset; no key/network service required after assets load. Risk: confusion with native proof. | S/M, bounded web app |
+| 021 · Test | 002, 008, 010–012 | Execute full native matrix on qualified hardware | Publish all denominators and separate missing physical cells; §10 pass gates. Risk: misleading pooled scores. | S/H, experiment interpretation |
+| 022 · Test | 014–017, 019–021 | Cross-feature integration and regression suite | Native/offline, voice, AI, cancel/resume and supported build regressions; retained failed cases. Risk: coupled regressions. | S/H, cross-feature testing |
+| 023 · Test | 005, 013–015, 018, 020 | Security/privacy verification of implemented surfaces | Negative fixtures, credential/storage/export review, grant revocation and safe malformed-response handling. Risk: hidden disclosure paths. | A/H, security review |
+| 024 · Test | 006, 016–020 | Accessibility qualification and consenting learner pilot | Narrator/keyboard matrix and per-language human results; participation, exclusions and limitations documented. Risk: unsupported impact claims. | S/H, human evidence interpretation |
+| 025 · Review | 021–024 | Fresh independent read-only implementation review; prior reviewer context excluded | Findings by severity with repro evidence; release blockers assigned and verified in separate fixes. Risk: reviewing authors’ claims only. | A/H, independent safety judgment |
+| 026 · Document | 025, candidate behavior known | Installation, user/privacy guides, compatibility table, limitations and release notes | New user follows instructions on clean machine; links and supported claims checked. Risk: outdated instructions. | L/L for drafting; human verifies |
+| 027 · Ship | 025–026 | Build one-folder Windows release, notices and checksums; package installer only if needed | Exact artifact clean-machine install/run/remove, offline and live-config smoke, signing status recorded. Risk: hidden DLL/license issue. | S/H, packaging qualification |
+| 028 · Automate | 004, 009, 020 | Least-privilege CI for deterministic tests, contracts, browser and Windows build | Real workflow logs; intentional controlled fixture failure blocks merge. Risk: falsely labeling hosted CI a physical test. | S/M, bounded CI |
+| 029 · Automate | S003B; extend with 028 | Automate manifest/schema, uniqueness, paths, hashes, stage provenance and usage consistency | Known-valid historical fixtures pass; invalid IDs, missing evidence and changed snapshots fail. Risk: structural pass overstated. | S/M, validation logic |
+| 030 · Ship/Automate | 025–029, public-history approval | Versioned approved release, hosted practice demo, short actual demo video and public evidence index | Download checksum, fresh public URLs, exact tag provenance, working result from a clean device. Risk: publishing secrets or wrong build. | S/M, controlled publication |
+| 031 · Review/Ship | 030 | Final competition audit and operator submission checklist | Match official form and rubric, verify eligibility/cutoff privately, check all links and retain actual receipt only after human submission. Risk: invalid entry. | S/M, source reconciliation |
+| 032 · Build/Test, conditional | Windows release gates green; separate approval | Android feasibility for one real task using Kotlin/accessibility APIs | Physical-device permission, revocation, target and postcondition evidence; policy review. Risk: platform restrictions. | A/H, new platform/privacy |
+| 033 · Build/Test/Ship, conditional | 032 passes; time and distribution approval | One qualified Android teaching path and signed APK | Real-device install, accessible lesson, stop, checksum, notices and supported-device list. Risk: taking time from Windows. | S/H, platform integration |
+
+**Critical path:** S003B → native smoke → overlay/discovery → target validation and verified transitions → offline skills → physical qualification → integration/security/accessibility review → clean Windows candidate → release and audit. The Gemini, speech and browser work can be scheduled between independent gates by the same operator. Each is required for its respective release claim. CI and evidence validation should start as soon as their inputs exist.
+
+**Schedule control:** after the smoke and Gemini feasibility tickets, use actual elapsed hours and the confirmed submission cutoff to forecast the remaining single-operator work. Reserve the final **20% of available time** for clean-machine qualification, fixes, evidence and submission. If the forecast misses, cut Android, additional providers, OCR/vision expansion, installer polish, and unqualified display/build coverage first. Preserve live contextual AI, voice, language access, accurate guidance and the key-free route as explicit objectives. An unqualified mandatory feature requires a disclosed partial result or a human scope decision; it cannot be quietly relabeled complete.
+
+## 12. Testing, benchmarking and learning outcomes
+
+| Evidence class | Procedure and interpretation |
+|---|---|
+| Automated unit/contract | Pure reducer transitions, cancellation precedence, localization key completeness, coordinate conversions, skill graphs, predicates, malformed model records, cost ceilings, persistence and migrations. Require 100% of designated critical deterministic cases to pass. |
+| Mock-based integration | Deterministically replay stale windows, reordered events, duplicate targets, blocked calls, quota errors and malformed proposals. This validates application handling of the supplied inputs. |
+| Native integration/E2E | Real Settings and Explorer on recorded builds, real human actions, real UIA, observed focus, physical frame pairs and postconditions. Repeat Bluetooth qualification separately. |
+| Physical display | Use actual DPI/topology cells and independent frame labels. Report target identity and placement separately, by app/configuration and in aggregate. Positive abstentions count as misses; incorrect offered targets are reported separately. |
+| Genuine live AI | Run controlled native and synthetic-context comparisons with the actual approved endpoint. Log request count, model, state categories, validated decision, elapsed time, usage and estimated cost. Separate service failure, local rejection, and model error. |
+| Regression/security/accessibility | Preserve each discovered failure as the smallest suitable automated fixture plus a native retest where necessary. Include stop/revoke, wrong state, sensitive markers, keyboard/Narrator, scaling and all three languages. |
+| Human usability | Recruit consenting participants representative of the intended audience. Use synthetic data, anonymized IDs, separate recording consent, and a repeatable task script. Record language, prior familiarity and accessibility preferences. Let participants stop at any time. |
+
+**Measurement definitions.** Freeze fixture and scoring definitions before trials. Identity accuracy is correct unique identities over all intended positive trials. Placement accuracy uses the independent geometric gate in §10. Completion is independently verified terminal states over started workflows. Recovery is verified completions after the declared wrong branch over attempted recovery trials. Record wrong offered targets, unsafe instructions, abstentions, false advances and timeouts separately. For timings, report sample count, p50, nearest-rank p95, maximum and failures; distinguish learner time from discovery, paint, verification, local speech and network latency.
+
+Measure CPU and working set for the entire process tree under idle, basic lesson, speech and AI workloads with the same sampling interval and reference configuration. Record cold start, steady state and peak; the proposed **basic-mode additional RAM target is below 500 MB**. Report speech model RAM separately. Measure API attempts and estimated currency cost per started and per successful task, including retries. Keep provider-reported usage distinct from estimates.
+
+For learning, compare a guided attempt with a later unaided or hint-only attempt on an equivalent task. Record time, completion, incorrect actions, requests for help and self-reported confidence. Where feasible, counterbalance task order and compare with ordinary written instructions. Publish sample size, attrition and limitations. S001’s survey supports the problem statement; it supplies no GuideMe outcome measurements. [Repository research record](<GuideMe-repo>/docs/RESEARCH.md)
+
+## 13. Release, automation and competition mapping
+
+**Windows release gate:** supported native tasks and display matrix qualified; live Gemini evidence; declared three-language voice/text results; keyboard and screen-reader checks; opt-in memory and learner-controlled help; key-free demo; reproducible candidate; clean standard-user launch; checksums and licenses. Use synthetic accounts/files in public footage. Show a real wrong branch and recovery, a real context-dependent AI decision, and a key-free path. Identify browser scenes as practice. Document internet, model-download and optional BYOK requirements.
+
+**GitHub Actions:** run deterministic tests, schema/evidence validation and static browser checks on pull requests. Build a Windows candidate on a pinned environment. Keep permissions read-only unless a specific publishing job requires more. Pin third-party actions to reviewed commit SHAs; avoid secrets on untrusted PRs. Gate tag publication and signing on human approval. Attach version, source commit, SHA-256, notices, release notes and test matrix. Qualify the exact published binary. A hosted runner cannot establish physical monitor behavior or human usability. [GitHub Actions secure use](https://docs.github.com/en/actions/reference/security/secure-use)
+
+**Proposed `.gitattributes` policy for S003B:**
+
+```gitattributes
+* text=auto eol=lf
+*.bat text eol=crlf
+*.cmd text eol=crlf
+
+# Historical originals whose raw bytes are evidence
+/PROJECT_BRIEF.md -text !eol
+/evidence/sessions/**/prompt.md -text !eol
+/evidence/sessions/**/agents-initial.md -text !eol
+
+*.png binary
+*.jpg binary
+*.wav binary
+*.mp4 binary
+*.zip binary
+*.exe binary
+*.apk binary
+```
+
+Keep local `core.autocrlf=false`. Register further byte-exact captures explicitly when introduced. S003B should compare stored hashes, `git check-attr`, `git ls-files --eol`, and fresh checkout bytes under representative Windows configurations. Review any normalization diff file by file. Preserve originals if the proposed rules change a single protected byte. [Git attributes and line-ending rules](https://git-scm.com/docs/gitattributes)
+
+**Lifecycle provenance.** S003A independently retrieved the organizer form over HTTPS, received HTTP 200, and confirmed the sequence below. The public challenge page supplies the rubric. Debugging belongs in the stage where an actual failure was diagnosed and fixed. [Organizer submission form](https://docs.google.com/forms/d/e/1FAIpQLScmhNGybHj5MBDIqfYy_u_bZWBR7xec9_VbiInaSVbRYESVjg/viewform) · [Competition rubric](https://www.geeksforgeeks.org/build-with-codex-access-code)
+
+| Official stage | Evidence to retain |
+|---|---|
+| Understand | S001 research, user problem, requirements, risks, source corrections |
+| Plan | S003A alternatives and decisions; S003B approved artifacts, scope, dependencies and gates |
+| Build | Scoped tickets, actual diffs, genuine commits when approved, working native, voice and AI paths |
+| Test | Native matrix, live AI, deterministic regression, privacy/accessibility and learner trials |
+| Review | Independent findings, severity, fixes and re-verification |
+| Document | User/setup guides, support matrix, privacy, troubleshooting, known limitations |
+| Ship | Actual versioned binary, checksum, release URL, browser demo and clean-device results |
+| Automate | Executed CI, evidence validation and controlled release automation with real logs |
+
+Cover **Lifecycle Coverage and Depth (30)** through linked stage evidence; **Codex Capability Use and Fit (25)** through tools chosen for specific engineering questions; **Model and Reasoning-Effort Discipline (20)** through rationale and observed configuration; **Working Result and Engineering Craft (15)** through the live product, failures and measured qualification; and **Problem Worth Solving and Originality (10)** through grounded research and consenting evidence of learning. The ticket count, chosen tools, smoke-test numbers and video format are GuideMe planning decisions, not official judging requirements.
+
+## 14. S003B artifacts, evidence and approval boundary
+
+| Proposed artifact | Content to persist after approval |
+|---|---|
+| `docs/ARCHITECTURE.md` | Stack alternatives and invalidation gates, component table, data flow, native algorithm, state machine, contracts and provider boundary |
+| `docs/THREAT_MODEL.md` | Assets, actors, trust boundaries, misuse/failure cases, mitigations, tests and residual risks |
+| `docs/TEST_STRATEGY.md` | Evidence classes, frozen metrics, full native matrix, live AI, voice/accessibility and user-validation methods |
+| `docs/RELEASE_STRATEGY.md` | License audit, packaging, signing, clean-device verification, publication/privacy review, automation and rollback to the last qualified artifact |
+| `docs/LIFECYCLE_MAPPING.md` | Official source, verification status, eight stages, rubric mapping and evidence pointers |
+| `docs/ROADMAP.md` | Tickets, dependencies, critical path, optional gates, capacity check and scope reductions |
+| `docs/MODEL_STRATEGY.md` | Model/effort rationale, observed vs requested fields, escalation criteria and separation from runtime Gemini |
+| `.agent/plans/S003-MASTER-PLAN.md` | Approved decisions, milestone dependencies, verification gates, unresolved items and handoff |
+| `docs/tickets/TICKET-001-WINDOWS-FEASIBILITY.md` | Executable S004 smoke ticket from §10, including stopping rules and prerequisites |
+| `.gitattributes` | Reviewed line-ending policy with byte-exact exceptions |
+
+Update `AGENTS.md` with approved boundaries and actual verified commands only; `.agent/CONTEXT.md` with the baseline and operator review; `docs/DECISIONS.md` with approved choices and remaining contingencies; `EVIDENCE_PACK.md`, `evidence/manifest.json`, and `evidence/model-usage.jsonl` with genuine S003 records. Update `evidence/schema.json` to accept an optional single uppercase suffix after the numeric session label, test valid `S001`, `S003A`, `S003B` and invalid malformed labels, and retain compatibility with existing records. Keep session labels separate from ticket numbers.
+
+**S003A evidence summary.** The original supplied attachment had SHA-256 `2AA5E407A57E33851B481E167B15A81C56CDFB8E521B9508D9C9EEA8CAD23755`. Preserve the original bytes in S003B and record the three planning selections separately from the prompt. Requested configuration was **GPT-6.2 Astra / High / Plan / one agent**. The runtime identifies the model as **`gpt-6.2-astra`**. Plan mode was active, one agent performed the work, and no subagents were spawned. Actual reasoning effort, token usage and platform session identifier remain unconfirmed. The baseline hash identifies the starting repository; S003A produced no commit. Official technical documentation establishes available APIs and licensing routes. GuideMe-specific compatibility, accuracy, privacy, speed, usability and cost remain unmeasured.
+
+**Human approvals and unresolved dependencies.** Review the architecture, proposed app license, native smoke gates, additional Bluetooth lesson, release claims, and scope-reduction order. Before their dependent tickets, confirm participant eligibility and exact submission cutoff/time zone, runtime-provider and reuse rules, public-history treatment, actual display hardware, language reviewers, paid-call limits and signing resources. Keep JARVIS, SARA and ASTER source outside the project absent both established eligibility and explicit approval. Android remains conditional on Windows reliability, a real device, policy clearance and demonstrated time remaining.
+
+**Recommended next action:** review this plan and record amendments or approval for **S003B**. S003B saves and verifies the approved planning artifacts in Agent mode. **S004 remains a separate, subsequently authorized native experiment.**
+
+</proposed_plan>

@@ -8,9 +8,12 @@ GuideMe helps older adults and people with limited digital literacy or English p
 
 1. Read this file, then [current context](.agent/CONTEXT.md), [decisions](docs/DECISIONS.md), and the assigned ticket. Inspect the workspace and Git state before editing.
 2. Use the [project brief](PROJECT_BRIEF.md) for product intent, [S001 discovery](docs/understanding/) for requirements, risks and proposals, and the [research record](docs/RESEARCH.md) and [competition audit](docs/COMPETITION.md) for sourced claims. Current approved decisions govern scope. Preserve the brief and historical records, and log corrections in new records.
-3. Use the [workflow](docs/DEVELOPMENT_WORKFLOW.md), [ticket template](docs/tickets/TEMPLATE.md), and [plan conventions](.agent/PLANS.md) for independently scoped work. Use a fresh Codex chat for significant tickets and one active agent by default. Parallel subagents require explicit human approval.
+3. Use the [approved plan](.agent/plans/S003-MASTER-PLAN.md), [workflow](docs/DEVELOPMENT_WORKFLOW.md) and [ticket template](docs/tickets/TEMPLATE.md). Use a fresh Codex chat for significant tickets and one active agent by default. Parallel subagents require explicit human approval.
 
 ## Engineering boundaries
+
+- Preserve offline Verified Skill Mode and Adaptive AI Mode. Adaptive guidance may synthesize a bounded step for a supported request with no bundled lesson. Independently verify target and outcome in both modes. [Architecture](docs/ARCHITECTURE.md)
+- Require dynamic recognition and TTS in English, Hindi and Marathi with text alternatives and separate consent for any cloud audio. Complete the accessible UI/UX design ticket before final UI. [Roadmap](docs/ROADMAP.md)
 
 - Keep guidance, platform observation, overlays, state verification, and runtime-provider integration separate. Start by evaluating read-only Windows UI Automation in a consented window. Python, Qt bindings, and Pytest are candidates. Choose tools after feasibility, compatibility, and licensing review.
 - Use deterministic checks to resolve a unique, current and actionable target and confirm the resulting state. Keep overlays click-through, refresh or hide stale highlights, and pause or offer verified recovery for ambiguity. Validate AI output against a typed schema and the current allowed intent, target identifiers, and state. Treat model and screen text as untrusted data. Model coordinates or confidence alone cannot authorize a highlight or step advance.

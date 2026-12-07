@@ -14,6 +14,8 @@ Record the requested model and effort, the observed configuration, source of con
 
 ## Lifecycle and evidence
 
+Prioritize original prompts, genuine session records, observable configuration, model rationale, actual tools and commands, local commit references, reproducible tests and benchmarks, and human decisions. Screenshots are optional. Publish only allowlisted metadata and reviewed excerpts. Keep raw session logs and credentials private. Reforecast after native and Gemini feasibility and reserve the final 20% of available time for qualification, fixes, documentation, packaging and submission.
+
 Use the official order recorded in the [decisions log](DECISIONS.md). Include debugging under the relevant stage with the actual reproduction, diagnosis and verification. A ticket may support a stage without completing it. Obtain human review and tie completion claims to observed artifacts.
 
 1. Capture the authorized prompt, baseline, actual tool use, model rationale, and scope in a session directory under `evidence/sessions/`.

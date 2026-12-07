@@ -208,7 +208,7 @@
     },
     "sessionId": {
       "type": "string",
-      "pattern": "^S[0-9]{3,}$"
+      "pattern": "^S[0-9]{3,}[A-Z]?(?![\\s\\S])"
     }
   }
 }

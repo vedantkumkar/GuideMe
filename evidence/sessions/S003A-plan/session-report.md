@@ -1,0 +1,7 @@
+# S003A — Architecture and execution planning
+
+The planning exchange used read-only repository inspection and official source checks to evaluate Windows targeting, overlays, safety, Gemini, voice, release options and the delivery roadmap. Git was clean on `master` at `482c82600067cb1c5b615460fb3e5ed661b3055c`. The planner compared 26 tracked files with their HEAD blobs, checked preserved hashes and validated the manifest. A read-only HTTPS fetch of the organizer form returned 200 and confirmed the eight-stage sequence. Technical sources provided design constraints. Product behavior remained untested.
+
+The operator selected local-first recognition, permissive app distribution and Bluetooth settings as the third initial verified lesson. The [original prompt](prompt.md) and [plan response](plan-response.txt) are preserved. The plan response is the visible assistant text extracted from the shared conversation and encoded as UTF-8. It is historical evidence. The [S003B amendments](../S003B-persist/prompt.md) govern persistence.
+
+GPT-6.2 Astra and High were requested. The runtime identified `gpt-6.2-astra`. Plan mode, one active agent and zero spawned subagents were observed. The operator reported supplementary visual evidence of Astra High selected. Actual per-request reasoning and usage are unknown. S002, S003A and S003B records appear in the same platform conversation. No separate platform session identifiers are asserted. [Metadata](metadata.json)

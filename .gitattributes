@@ -1,0 +1,17 @@
+* text=auto eol=lf
+*.bat text eol=crlf
+*.cmd text eol=crlf
+
+# Historical originals whose raw bytes are evidence
+/PROJECT_BRIEF.md -text !eol
+/evidence/sessions/**/prompt.md -text !eol
+/evidence/sessions/**/agents-initial.md -text !eol
+/evidence/sessions/S003A-plan/plan-response.txt -text !eol
+
+*.png binary !eol
+*.jpg binary !eol
+*.wav binary !eol
+*.mp4 binary !eol
+*.zip binary !eol
+*.exe binary !eol
+*.apk binary !eol

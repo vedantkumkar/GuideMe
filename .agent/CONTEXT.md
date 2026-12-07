@@ -2,20 +2,20 @@
 
 ## Status and baseline
 
-- S001 Understand produced the discovery and competition audit. S002 established repository instructions and evidence conventions. Both await human review. Plan, Build, Test, Review, Document, Ship and Automate remain pending.
-- Local Git is on unborn `master`, with no tracked files, commits, or configured remote at S002 close. The worktree contains Markdown and evidence JSON/JSONL plus `.gitignore`. Source, assets, dependency manifests, product commands, and CI are pending.
+- The operator confirmed S001 and S002 review and approved S003A with amendments. S003B persists the [approved plan](plans/S003-MASTER-PLAN.md). Build, Test, Review, Document, Ship and Automate remain pending.
+- The initial local Git commit on `master` is `482c82600067cb1c5b615460fb3e5ed661b3055c`. No remote was configured at S003B. Source, dependency manifests, application commands and CI are pending.
 - The organizer form confirmed the lifecycle sequence. The [research record](../docs/RESEARCH.md) clarifies the survey denominators and question wording. GuideMe has no observed feasibility, usability, or compatibility results.
 
 ## Product priorities
 
-Windows first. Start with a proposed controlled File Explorer and Settings experiment for accurate highlighting and independent verification of user-performed steps. Preserve Gemini contextual guidance, natural voice interaction, English/Hindi/Marathi support, personalized learning, and a key-free evaluation route. Android remains conditional. See [approved and provisional decisions](../docs/DECISIONS.md).
+Windows first. Qualify native targeting and verification with Explorer and Settings. Preserve three offline lessons, Gemini adaptive guidance for supported requests beyond the lesson catalog, dynamic English/Hindi/Marathi voice, personalized learning and key-free practice. Android remains conditional. [Decisions](../docs/DECISIONS.md)
 
 ## Open decisions and blockers
 
 - Before claiming eligibility or setting a firm deadline, confirm participant attendance/date, eligibility, cutoff/time zone, provider and reuse rules, and submission evidence requirements privately. [Competition audit](../docs/COMPETITION.md)
-- Architecture, dependencies, license, support matrix, eventual public name, and empirical quality gates await review and evidence. Obtain approval before any Git commit, push or prior-code reuse. The actual model/effort and unavailable telemetry remain unconfirmed.
-- Before publishing raw evidence, review local paths, personal identifiers, participant material and credentials. The two original prompt snapshots contain the local workspace path.
+- The approved architecture requires technical qualification. Dependencies, license clearance, support matrix, public name and measured quality remain open. Obtain approval before Git commits, pushes or prior-code reuse.
+- Review historical blobs and exact prompt snapshots for local paths and private information before public publication. Keep raw session logs private.
 
 ## Handoff
 
-After human review, start a fresh S003 Plan chat to scope the Windows feasibility ticket and the initial delivery sequence using [plan conventions](PLANS.md), [MVP](../docs/understanding/MVP_SCOPE.md), [risk register](../docs/understanding/RISK_REGISTER.md), and the [feasibility matrix](../docs/understanding/FEASIBILITY_PROPOSAL.md). Execution belongs to an approved ticket. See the [Evidence Pack](../EVIDENCE_PACK.md) for session history.
+The next separately authorized chat is S004. Use the [Windows feasibility ticket](../docs/tickets/TICKET-001-WINDOWS-FEASIBILITY.md), [risk register](../docs/understanding/RISK_REGISTER.md) and [Evidence Pack](../EVIDENCE_PACK.md). Confirm hardware, builds and consent before trials.

@@ -1,5 +1,14 @@
 # GuideMe decisions
 
+## Approved through S003B
+
+- Keep reviewed offline workflows and independently validated Gemini adaptive steps for supported requests beyond the bundled catalog. Qualify offline, distinct live states and a previously non-hardcoded supported task separately. The three initial verified lessons include Bluetooth settings.
+- Qualify local-first dynamic recognition and TTS in English, Hindi and Marathi. A separately consented cloud fallback is an investigation if local coverage falls short.
+- Prefer Apache 2.0 for permissive application distribution, subject to ownership and exact-package audit. Start with PyInstaller one-folder and evaluate Inno Setup. Target setup and portable Windows packages, replaceable Qt libraries and a key-free web demo. Android APK is conditional.
+- Gate final UI on design review. Investigate allowlisted session metadata extraction. Reforecast after native and Gemini feasibility and reserve the final 20% for qualification and delivery.
+
+S001 and S002 review was subsequently confirmed by the operator. S003A was approved with amendments. Dependencies, licensing clearance, supported configurations and empirical thresholds still require verification. [Approved plan](../.agent/plans/S003-MASTER-PLAN.md)
+
 ## Human-approved in S002
 
 | Decision | Rationale and consequence |
@@ -20,7 +29,7 @@ Use Windows 11, read-only UI Automation and a click-through overlay for the prop
 
 ## Unresolved decisions
 
-Human review is pending for the S001/S002 outputs, S003 scope, eventual public name, licensing and architecture choices, publication of evidence snapshots, and Git authorization. The participant and organizer still need to resolve the questions in the [competition audit](COMPETITION.md).
+The eventual public name, final license and dependency selection, publication of evidence snapshots, and future Git authorization remain open. The participant and organizer still need to resolve the questions in the [competition audit](COMPETITION.md).
 
 ## Source reconciliation
 

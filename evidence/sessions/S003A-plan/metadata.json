@@ -1,0 +1,69 @@
+{
+  "session_id": "S003A",
+  "stage": "Plan",
+  "local_date_context": "2026-12-07",
+  "objective": "Read-only architecture and execution planning.",
+  "status": "PASS",
+  "human_review": "approved",
+  "starting_commit": "482c82600067cb1c5b615460fb3e5ed661b3055c",
+  "commit_range": {
+    "start": null,
+    "end": null
+  },
+  "codex": {
+    "requested": {
+      "model": "GPT-6.2 Astra",
+      "reasoning_effort": "High",
+      "mode": "Plan",
+      "active_agents": 1,
+      "parallel_subagents": false
+    },
+    "observed": {
+      "model": "gpt-6.2-astra",
+      "mode": "Plan",
+      "reasoning_effort": null,
+      "active_agents": 1,
+      "subagents_spawned": 0,
+      "platform_session_id": null,
+      "token_usage": null
+    },
+    "request_rationale": "Coupled native targeting, security, AI and delivery decisions justified High.",
+    "capabilities_used": [
+      "Read-only workspace and Git inspection",
+      "Official documentation and organizer form lookup",
+      "JSON schema and hash checks",
+      "Operator choice prompts"
+    ]
+  },
+  "conversation": {
+    "shared_by": [
+      "S002",
+      "S003A",
+      "S003B"
+    ],
+    "provenance": "Relevant records observed in the same local platform conversation log"
+  },
+  "prompt": {
+    "path": "evidence/sessions/S003A-plan/prompt.md",
+    "sha256": "2aa5e407a57e33851b481e167b15a81c56cdfb8e521b9508d9c9eea8cad23755"
+  },
+  "verification_record": "evidence/sessions/S003A-plan/session-report.md",
+  "feasibility_experiment_executed": false,
+  "product_tests_executed": false,
+  "operator_reported_display": {
+    "model": "GPT-6.2 Astra",
+    "reasoning_effort": "High",
+    "source": "Operator's description of supplementary visual evidence in the S003B prompt",
+    "independently_verified_per_request": false
+  },
+  "selections": [
+    "Local-first speech recognition",
+    "Permissive application distribution",
+    "Find Bluetooth settings as third verified lesson"
+  ],
+  "plan_response": {
+    "path": "evidence/sessions/S003A-plan/plan-response.txt",
+    "sha256": "4dbdc0bba7078e6ed25dc1d067bb669979bb3146c67eb5d532f756b6e1cdbeb3",
+    "provenance": "UTF-8 encoding of the visible assistant plan response extracted from the shared local conversation record"
+  }
+}
