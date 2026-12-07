@@ -1,0 +1,214 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "GuideMe evidence manifest",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "lifecycle",
+    "sessions"
+  ],
+  "properties": {
+    "schema_version": {
+      "const": 1
+    },
+    "lifecycle": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "source",
+        "verification",
+        "stages"
+      ],
+      "properties": {
+        "source": {
+          "type": "string",
+          "format": "uri"
+        },
+        "verification": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "status",
+            "local_date",
+            "session_id",
+            "method"
+          ],
+          "properties": {
+            "status": {
+              "enum": [
+                "verified",
+                "unavailable",
+                "pending"
+              ]
+            },
+            "local_date": {
+              "type": "string",
+              "format": "date"
+            },
+            "session_id": {
+              "$ref": "#/$defs/sessionId"
+            },
+            "method": {
+              "type": "string",
+              "minLength": 1
+            }
+          }
+        },
+        "stages": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "name",
+              "status",
+              "evidence_sessions"
+            ],
+            "properties": {
+              "name": {
+                "$ref": "#/$defs/stage"
+              },
+              "status": {
+                "enum": [
+                  "pending",
+                  "in_progress",
+                  "complete"
+                ]
+              },
+              "evidence_sessions": {
+                "type": "array",
+                "items": {
+                  "$ref": "#/$defs/sessionId"
+                },
+                "uniqueItems": true
+              }
+            }
+          },
+          "minItems": 8,
+          "maxItems": 8
+        }
+      }
+    },
+    "sessions": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "session_id",
+          "stage",
+          "prepares_stage",
+          "status",
+          "human_review",
+          "metadata",
+          "report",
+          "prompt",
+          "commit_range"
+        ],
+        "properties": {
+          "session_id": {
+            "$ref": "#/$defs/sessionId"
+          },
+          "stage": {
+            "anyOf": [
+              {
+                "$ref": "#/$defs/stage"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "prepares_stage": {
+            "anyOf": [
+              {
+                "$ref": "#/$defs/stage"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "status": {
+            "enum": [
+              "PASS",
+              "PARTIAL",
+              "BLOCKED"
+            ]
+          },
+          "human_review": {
+            "enum": [
+              "pending",
+              "approved",
+              "changes_requested"
+            ]
+          },
+          "metadata": {
+            "type": "string",
+            "minLength": 1
+          },
+          "report": {
+            "type": "string",
+            "minLength": 1
+          },
+          "prompt": {
+            "type": "string",
+            "minLength": 1
+          },
+          "commit_range": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "start",
+              "end"
+            ],
+            "properties": {
+              "start": {
+                "anyOf": [
+                  {
+                    "type": "string",
+                    "pattern": "^(?:[0-9a-f]{40}|[0-9a-f]{64})$"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ]
+              },
+              "end": {
+                "anyOf": [
+                  {
+                    "type": "string",
+                    "pattern": "^(?:[0-9a-f]{40}|[0-9a-f]{64})$"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ]
+              }
+            }
+          }
+        }
+      },
+      "minItems": 1
+    }
+  },
+  "$defs": {
+    "stage": {
+      "enum": [
+        "Understand",
+        "Plan",
+        "Build",
+        "Test",
+        "Review",
+        "Document",
+        "Ship",
+        "Automate"
+      ]
+    },
+    "sessionId": {
+      "type": "string",
+      "pattern": "^S[0-9]{3,}$"
+    }
+  }
+}

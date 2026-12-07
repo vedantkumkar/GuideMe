@@ -1,0 +1,35 @@
+# Secrets and machine-local configuration
+.env
+.env.*
+!.env.example
+!.env.template
+.secrets/
+.credentials/
+credentials.local.json
+secrets.local.json
+*.pem
+*.key
+*.p12
+*.pfx
+
+# Local environments and generated output
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.ruff_cache/
+.mypy_cache/
+.gradle/
+.idea/
+.vs/
+node_modules/
+/build/
+/dist/
+/out/
+/logs/
+/tmp/
+*.tmp
+*.swp
+.DS_Store
+Thumbs.db

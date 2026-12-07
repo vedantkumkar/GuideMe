@@ -1,0 +1,86 @@
+{
+  "schema_version": 1,
+  "lifecycle": {
+    "source": "https://docs.google.com/forms/d/e/1FAIpQLScmhNGybHj5MBDIqfYy_u_bZWBR7xec9_VbiInaSVbRYESVjg/viewform",
+    "verification": {
+      "status": "verified",
+      "local_date": "2026-12-07",
+      "session_id": "S002",
+      "method": "Retrieved official form over HTTPS and checked its published sequence."
+    },
+    "stages": [
+      {
+        "name": "Understand",
+        "status": "complete",
+        "evidence_sessions": [
+          "S001"
+        ]
+      },
+      {
+        "name": "Plan",
+        "status": "pending",
+        "evidence_sessions": []
+      },
+      {
+        "name": "Build",
+        "status": "pending",
+        "evidence_sessions": []
+      },
+      {
+        "name": "Test",
+        "status": "pending",
+        "evidence_sessions": []
+      },
+      {
+        "name": "Review",
+        "status": "pending",
+        "evidence_sessions": []
+      },
+      {
+        "name": "Document",
+        "status": "pending",
+        "evidence_sessions": []
+      },
+      {
+        "name": "Ship",
+        "status": "pending",
+        "evidence_sessions": []
+      },
+      {
+        "name": "Automate",
+        "status": "pending",
+        "evidence_sessions": []
+      }
+    ]
+  },
+  "sessions": [
+    {
+      "session_id": "S001",
+      "stage": "Understand",
+      "prepares_stage": null,
+      "status": "PASS",
+      "human_review": "pending",
+      "metadata": "evidence/sessions/S001-understand/metadata.json",
+      "report": "evidence/sessions/S001-understand/session-report.md",
+      "prompt": "evidence/sessions/S001-understand/prompt.md",
+      "commit_range": {
+        "start": null,
+        "end": null
+      }
+    },
+    {
+      "session_id": "S002",
+      "stage": null,
+      "prepares_stage": "Plan",
+      "status": "PASS",
+      "human_review": "pending",
+      "metadata": "evidence/sessions/S002-init/metadata.json",
+      "report": "evidence/sessions/S002-init/session-report.md",
+      "prompt": "evidence/sessions/S002-init/prompt.md",
+      "commit_range": {
+        "start": null,
+        "end": null
+      }
+    }
+  ]
+}

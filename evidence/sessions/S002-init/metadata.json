@@ -1,0 +1,70 @@
+{
+  "session_id": "S002",
+  "stage": null,
+  "prepares_stage": "Plan",
+  "local_date_context": "2026-12-07",
+  "objective": "Establish persistent repository guidance and evidence infrastructure before Plan.",
+  "status": "PASS",
+  "human_review": "pending",
+  "codex": {
+    "requested": {
+      "model": "GPT-6.2 Sol",
+      "reasoning_effort": "Medium",
+      "active_agents": 1,
+      "parallel_subagents": false
+    },
+    "observed": {
+      "model": null,
+      "reasoning_effort": null,
+      "active_agents": 1,
+      "subagents_spawned": 0,
+      "platform_session_id": null,
+      "token_usage": null
+    },
+    "request_rationale": "Medium fits bounded repository configuration and evidence reconciliation. The requested Codex model is distinct from GuideMe runtime providers.",
+    "capabilities_used": [
+      "PowerShell and Git inspection",
+      "Public organizer source lookup",
+      "Workspace patch editing and verbatim file copies",
+      "Inline Python structural and evidence verification",
+      "Codex desktop running-summary update"
+    ]
+  },
+  "init": {
+    "command": null,
+    "command_status": "not_observed",
+    "initial_guide_source": "AGENTS.md generated in the preceding chat turn",
+    "snapshot": "evidence/sessions/S002-init/agents-initial.md",
+    "sha256": "3CDA053AFE5434483FCD2AF20417ED22F64B65AF4ACCD2F2A9966C7CA721B58F"
+  },
+  "prompt": {
+    "path": "evidence/sessions/S002-init/prompt.md",
+    "sha256": "9EADFA12F931B72B96439C453BBD529B105F043786C523FA6BD7D3E5AF467757"
+  },
+  "files_created": [
+    ".gitignore",
+    ".agent/CONTEXT.md",
+    ".agent/PLANS.md",
+    "docs/DECISIONS.md",
+    "docs/DEVELOPMENT_WORKFLOW.md",
+    "docs/tickets/TEMPLATE.md",
+    "evidence/manifest.json",
+    "evidence/schema.json",
+    "evidence/model-usage.jsonl",
+    "evidence/sessions/S002-init/agents-initial.md",
+    "evidence/sessions/S002-init/prompt.md",
+    "evidence/sessions/S002-init/metadata.json",
+    "evidence/sessions/S002-init/session-report.md"
+  ],
+  "preexisting_files_modified": [
+    "AGENTS.md",
+    "EVIDENCE_PACK.md"
+  ],
+  "commit_range": {
+    "start": null,
+    "end": null
+  },
+  "feasibility_experiment_executed": false,
+  "product_tests_executed": false,
+  "verification_record": "evidence/sessions/S002-init/session-report.md"
+}
