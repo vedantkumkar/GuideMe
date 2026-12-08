@@ -12,17 +12,26 @@ def main() -> int:
     if args not in ([], ["--smoke"]):
         return 2
 
-    from PySide6.QtCore import QTimer
+    from pathlib import Path
+
+    from PySide6.QtCore import QStandardPaths, QTimer
     from PySide6.QtWidgets import QApplication
 
+    from guideme.learning import LearningStore
     from guideme.window import GuideMeWindow
 
     app = QApplication([sys.argv[0]])
-    window = GuideMeWindow()
-    window.show()
-    if args == ["--smoke"]:
-        QTimer.singleShot(0, window, window.close)
-    return app.exec()
+    smoke = args == ["--smoke"]
+    local = QStandardPaths.writableLocation(QStandardPaths.StandardLocation.GenericDataLocation)
+    store = LearningStore(Path(local) / "GuideMe" if local and not smoke else None)
+    try:
+        window = GuideMeWindow(learning=store)
+        window.show()
+        if smoke:
+            QTimer.singleShot(0, window, window.close)
+        return app.exec()
+    finally:
+        store.close()
 
 
 if __name__ == "__main__":

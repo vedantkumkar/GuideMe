@@ -2,6 +2,8 @@
 
 import os
 from dataclasses import replace
+from pathlib import Path
+from tempfile import TemporaryDirectory
 from unittest import TestCase
 from unittest.mock import Mock, patch
 
@@ -17,7 +19,9 @@ from PySide6.QtWidgets import (
 from guideme.contracts import SessionPhase
 from guideme.home_art import contrast_colors
 from guideme.home_copy import COPY, LANGUAGES
+from guideme.learning import Assistance, LearningData, LearningStore, Preferences
 from guideme.window import GuideMeWindow
+from test_learning import CATALOG, RUN
 
 
 class HomeTests(TestCase):
@@ -108,7 +112,7 @@ class HomeTests(TestCase):
                 self.flush_layout()
                 scale = dialog.findChild(QComboBox)
                 contrast = dialog.findChild(QCheckBox)
-                done = dialog.findChild(QPushButton)
+                done = dialog.findChild(QPushButton, "settingsDone")
                 settings_states.append(dialog.focusWidget() is scale)
                 QTest.keyClick(scale, Qt.Key.Key_Down)
                 QTest.keyClick(scale, Qt.Key.Key_Tab)
@@ -130,6 +134,141 @@ class HomeTests(TestCase):
         self.assertEqual(window.request.font().pointSizeF(), 2 * original_size)
         self.assertIn("background: #ffffff", window.styleSheet())
         self.window_context.assert_not_called()
+
+    def open_learning_window(self, directory):
+        store = LearningStore(directory)
+        self.addCleanup(store.close)
+        window = GuideMeWindow(window_context=self.window_context, learning=store)
+        self.addCleanup(window.close)
+        window.show()
+        window.activateWindow()
+        self.flush_layout()
+        return window, store
+
+    def in_settings(self, window, action):
+        errors = []
+
+        def visit():
+            dialog = window.findChild(QDialog, "readingSettings")
+            try:
+                self.flush_layout()
+                action(dialog)
+            except Exception as error:
+                errors.append(error)
+            finally:
+                dialog.reject()
+
+        window.settings_button.setFocus()
+        QTimer.singleShot(0, visit)
+        QTest.keyClick(window.settings_button, Qt.Key.Key_Space)
+        self.flush_layout()
+        if errors:
+            raise errors[0]
+        self.assertIs(window.focusWidget(), window.settings_button)
+
+    def test_local_learning_settings_flow_and_reopen(self):
+        if os.name != "nt":
+            self.skipTest("Requires Windows file locking")
+        directory = TemporaryDirectory()
+        self.addCleanup(directory.cleanup)
+        profile = Path(directory.name)
+        window, store = self.open_learning_window(profile)
+        window.language.setCurrentIndex(1)
+        window.request.setText("synthetic private request")
+        window.find_button.click()
+
+        def enable(dialog):
+            self.assertEqual(dialog.findChild(QLabel, "learningStatus").text(), COPY["learning_off"][1])
+            scale = dialog.findChild(QComboBox)
+            contrast = dialog.findChild(QCheckBox)
+            toggle = dialog.findChild(QPushButton, "learningToggle")
+            QTest.keyClick(scale, Qt.Key.Key_Down)
+            QTest.keyClick(scale, Qt.Key.Key_Tab)
+            self.assertTrue(contrast.hasFocus())
+            QTest.keyClick(contrast, Qt.Key.Key_Space)
+            self.assertFalse((profile / "learning.json").exists())
+            QTest.keyClick(contrast, Qt.Key.Key_Tab)
+            self.assertTrue(toggle.hasFocus())
+            QTest.keyClick(toggle, Qt.Key.Key_Space)
+            self.assertEqual(dialog.findChild(QLabel, "learningHistory").text(), COPY["learning_empty"][1])
+
+        self.in_settings(window, enable)
+        self.assertEqual(store.data, LearningData(True, Preferences("hi", 2, True)))
+        self.assertNotIn("synthetic private request", (profile / "learning.json").read_text())
+        self.assertEqual(window.session.diagnostic_codes(), ())
+        window.close()
+        store.close()
+
+        with patch("guideme.skills._CATALOG", CATALOG):
+            window, store = self.open_learning_window(profile)
+            self.assertEqual(window.language.currentIndex(), 1)
+            self.assertEqual(window.request.font().pointSizeF(), 2 * window._base_size)
+            self.assertFalse(window.canvas.colors.decorative)
+            self.assertTrue(store.record_verified_lesson(RUN, Assistance.FULL))
+
+            def inspect_and_delete(dialog):
+                history = dialog.findChild(QLabel, "learningHistory")
+                self.assertIn("practice fixture (1.0)", history.text())
+                self.assertIn(COPY["learning_full"][1], history.text())
+                delete = dialog.findChild(QPushButton, "learningDelete")
+                delete.setFocus()
+                QTest.keyClick(delete, Qt.Key.Key_Space)
+                self.assertEqual(history.text(), COPY["learning_empty"][1])
+                self.assertTrue(dialog.findChild(QPushButton, "learningToggle").hasFocus())
+
+            self.in_settings(window, inspect_and_delete)
+            self.assertEqual(store.data.history, ())
+            self.assertTrue(store.record_verified_lesson(RUN, Assistance.FULL))
+            self.in_settings(window, lambda dialog: dialog.findChild(QPushButton, "learningReset").click())
+            self.assertEqual(window.language.currentIndex(), 0)
+            self.assertEqual(window.request.font().pointSizeF(), window._base_size)
+            self.assertEqual(store.data, LearningData(True))
+            self.in_settings(window, lambda dialog: dialog.findChild(QPushButton, "learningToggle").click())
+            window.language.setCurrentIndex(2)
+            window.close()
+            store.close()
+            reopened, reopened_store = self.open_learning_window(profile)
+            self.assertEqual(reopened.language.currentIndex(), 0)
+            self.assertEqual(reopened_store.data, LearningData())
+        self.window_context.assert_not_called()
+
+    def test_native_settings_layout_and_focus_at_both_text_sizes(self):
+        if not {"Segoe UI", "Nirmala UI"}.issubset(QFontDatabase.families()):
+            self.skipTest("Requires the Windows Qt platform plugin and installed Windows fonts")
+        directory = TemporaryDirectory()
+        self.addCleanup(directory.cleanup)
+        window, store = self.open_learning_window(Path(directory.name))
+        self.assertTrue(store.enable(Preferences()))
+        for width, height in ((580, 580), (440, 380)):
+            for index, language in enumerate(LANGUAGES):
+                for scale in (1, 2):
+                    for contrast in (False, True):
+                        with self.subTest(size=(width, height), language=language, scale=scale, contrast=contrast):
+                            window.language.setCurrentIndex(index)
+                            window._set_scale(scale - 1)
+                            window._set_contrast(contrast)
+
+                            def inspect(dialog):
+                                dialog.resize(width, height)
+                                self.flush_layout()
+                                scroll = dialog.findChild(QScrollArea)
+                                self.assertLessEqual(scroll.widget().width(), scroll.viewport().width())
+                                for label in dialog.findChildren(QLabel):
+                                    self.assertGreaterEqual(label.height(), label.heightForWidth(label.width()))
+                                buttons = dialog.findChildren(QPushButton)
+                                for control in [*buttons, dialog.findChild(QCheckBox)]:
+                                    if control.isVisible():
+                                        self.assertLessEqual(control.minimumSizeHint().width(), control.width())
+                                reset = dialog.findChild(QPushButton, "learningReset")
+                                reset.setFocus()
+                                self.flush_layout()
+                                viewport = scroll.viewport()
+                                bounds = QRect(reset.mapTo(viewport, QPoint()), reset.size())
+                                self.assertTrue(viewport.rect().contains(bounds))
+                                QTest.keyClick(reset, Qt.Key.Key_Tab)
+                                self.assertIs(dialog.focusWidget(), dialog.findChild(QPushButton, "settingsDone"))
+
+                            self.in_settings(window, inspect)
 
     def test_system_contrast_overrides_decorative_home_and_uses_system_colors(self):
         window = self.window

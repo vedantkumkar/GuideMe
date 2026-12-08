@@ -42,6 +42,8 @@ The owner approved the S012B visual direction and reported all manual accessibil
 
 S013 implemented the Ticket 013 local Gemini credential and budget boundaries at clean baseline `e145c88`. The owned Windows vault trials passed. The final offscreen suite passed after two earlier failures in an existing native fixture. Independent review passed and Ticket 013 is complete. The next critical gate is physical Ticket 002. Next provider ticket is 003, subject to explicit key, terms and budget approval. Ticket 014 also needs the remaining native prerequisites. [S013 report](../evidence/sessions/S013-provider-settings/session-report.md)
 
+S014 implemented Ticket 018 from clean `bd81fa1`. Local saving starts off and Settings offers opt-in, history inspection and deletion, reset and opt-out. The reviewed production lesson catalog is empty, so live history awaits a verified lesson controller. Storage, native Qt, offscreen regression and source smoke checks passed with disposable profiles. Dot review is pending. The next dependency is operator-led Ticket 002, followed by Ticket 008 once the physical gate passes. [S014 report](../evidence/sessions/S014-local-learning/session-report.md)
+
 S004F records visual confirmation of both native outlines and preserves nine further attempts. Stability, independent geometry and verified workflows remain open. [S004F report](../evidence/sessions/S004F-consolidation/session-report.md)
 
 S004E preserved passing Explorer and Settings preflights and the three later native trial logs. The operator saw the Text size outline. A bounded worker check can renew the 200 ms lease between semantic queries. Retest P01 and P07 for continuity, occlusion diagnostics and input. Independent placement and workflows remain pending. [S004E report](../evidence/sessions/S004E-overlay-stability/session-report.md)
@@ -49,3 +51,5 @@ S004E preserved passing Explorer and Settings preflights and the three later nat
 S004D recovered S004C after the interruption. The saved native logs show one Documents candidate and one Text size candidate, both rejected because the Computer Use cursor overlay overlapped the target. The compact Settings locator was tightened and the automated suite passed. Run consented Explorer and Accessibility preflights without Computer Use. Compact Home and System navigation and the physical smoke gate remain pending. [S004D recovery](../evidence/sessions/S004D-recovery/session-report.md)
 
 The separate [Ticket 002](../docs/tickets/TICKET-002-NATIVE-QUALIFICATION.md) effort resumes outstanding qualification using the [operator procedure](../experiments/windows-feasibility/README.md). [Evidence Pack](../EVIDENCE_PACK.md)
+
+Ticket 018 passed independent review. [Review](../evidence/sessions/S014-local-learning/dot-review.md). Proceed with eligible Ticket 029 while physical Ticket 002 is pending.

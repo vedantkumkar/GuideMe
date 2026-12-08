@@ -242,7 +242,11 @@ class HomeComboBox(QComboBox):
 
 def home_style(c: HomeColors) -> str:
     return f"""
-        QWidget#guideMe, QDialog#readingSettings {{ background: {c.canvas}; }}
+        QWidget#guideMe, QDialog#readingSettings, QWidget#settingsPanel, QScrollArea#settingsScroll {{
+            background: {c.canvas};
+        }}
+        QScrollArea#settingsScroll {{ border: 2px solid transparent; }}
+        QScrollArea#settingsScroll:focus {{ border-color: {c.focus}; }}
         QLabel {{ color: {c.ink}; }}
         QLabel#secondary {{ color: {c.muted}; }}
         QLabel#wordmark {{ color: {c.brand}; }}

@@ -140,6 +140,10 @@ Ticket 013 passed its local acceptance checks. Two isolated Windows Credential M
 
 [S013 independent acceptance](evidence/sessions/S013-provider-settings/dot-review.md) confirms the isolated synthetic vault and spending limits. No Gemini request or spend.
 
+## S014 — Opt-in local learning data
+
+Ticket 018 passed the isolated Windows storage, native Qt, offscreen regression and source smoke checks. Settings offers opt-in, inspectable and deletable history, and reset. History starts empty while the reviewed production catalog is empty. Dot review and operator verification of the new Settings copy and interactions remain pending. [Delegation](evidence/sessions/S014-local-learning/prompt.md) · [Report](evidence/sessions/S014-local-learning/session-report.md) · [Verification record](evidence/sessions/S014-local-learning/tests.txt) · [Metadata and hashes](evidence/sessions/S014-local-learning/metadata.json)
+
 ## Lifecycle evidence
 
 | Stage | Status | Evidence |

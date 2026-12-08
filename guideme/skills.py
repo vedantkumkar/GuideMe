@@ -117,6 +117,13 @@ _IDENTIFIER = re.compile(r"[a-z][a-z0-9_]{0,63}")
 _LOCALE = re.compile(r"[a-z]{2,3}-[A-Z]{2}")
 
 
+def is_catalog_lesson(request: VerifiedSkillRequest) -> bool:
+    """Recognize an exact reviewed identity for a local learning summary."""
+    return request.skill_version == _VERSION and sum(
+        entry.request == request for entry in _CATALOG
+    ) == 1
+
+
 def load_skill(request: VerifiedSkillRequest, environment: SkillEnvironment) -> SkillDefinition:
     """Resolve an exact reviewed ID/version and check the supplied environment."""
     if (

@@ -1,0 +1,100 @@
+# S014 verification record
+
+Windows 11 build 26200 AMD64, Python 3.11.9, PySide6 6.10.2. Run from the repository root. Native Qt opened only GuideMe test widgets and the optional Win32 regression fixtures exercised repository-owned synthetic windows.
+
+## Storage
+
+```powershell
+.\.venv\Scripts\python.exe -m unittest discover -s tests -p test_learning.py -v
+```
+
+7/7 passed. Includes an injected replacement denial, an actual child exit before replacement, and separate competing/follow-up child processes. Each profile was temporary.
+
+## Windows Qt and source smoke
+
+```powershell
+$env:QT_QPA_PLATFORM = 'windows'
+.\.venv\Scripts\python.exe -m unittest discover -s tests -p test_home.py -v
+.\.venv\Scripts\python.exe -m guideme --smoke
+```
+
+First native attempt: 6/7 methods passed, with 18 failures in 24 Settings layout subcases (focus visibility, narrow 200% width). After correction: 7/7 methods passed, including all 24 Settings combinations. Final smoke exit 0. The smoke entry point uses a detached learning store.
+
+## Offscreen product suite
+
+```powershell
+$env:QT_QPA_PLATFORM = 'offscreen'
+.\.venv\Scripts\python.exe -m unittest discover -s tests -v
+
+$env:GUIDEME_NATIVE_FIXTURES = '1'
+.\.venv\Scripts\python.exe -m unittest discover -s tests -v
+```
+
+Initial suite without owned native fixtures: 89 passed, 12 expected skips. Suite with owned Win32 fixtures: 97 passed, 4 expected skips (two native Qt layout checks covered separately and two opt-in vault tests).
+
+## Private widget renders
+
+```powershell
+$env:QT_QPA_PLATFORM = 'windows'
+@'
+from pathlib import Path
+from tempfile import TemporaryDirectory
+
+from PySide6.QtCore import QTimer
+from PySide6.QtWidgets import QApplication, QDialog, QPushButton
+
+from guideme.learning import LearningStore, Preferences
+from guideme.window import GuideMeWindow
+
+app = QApplication([])
+output = Path("out/s014")
+output.mkdir(parents=True, exist_ok=True)
+
+with TemporaryDirectory() as profile:
+    store = LearningStore(Path(profile))
+    window = GuideMeWindow(window_context=lambda: None, learning=store)
+    window.show()
+    app.processEvents()
+
+    def capture(name, size, focus_reset=False):
+        dialog = window.findChild(QDialog, "readingSettings")
+        dialog.resize(*size)
+        for _ in range(8):
+            app.processEvents()
+        if focus_reset:
+            dialog.findChild(QPushButton, "learningReset").setFocus()
+            app.processEvents()
+        saved = dialog.grab().save(str(output / name))
+        dialog.accept()
+        window.setProperty(name, saved)
+
+    def render(name, size, focus_reset=False):
+        QTimer.singleShot(0, lambda: capture(name, size, focus_reset))
+        window.settings_button.click()
+        app.processEvents()
+        assert window.property(name), name
+
+    render("en-100.png", (580, 580))
+    assert store.enable(Preferences())
+    window.language.setCurrentIndex(2)
+    window._set_scale(1)
+    window._set_contrast(True)
+    render("mr-200-compact.png", (440, 380), True)
+    window.close()
+    store.close()
+'@ | .\.venv\Scripts\python.exe -
+exit $LASTEXITCODE
+```
+
+English 100% with saving off, Marathi at 200% in a compact high-contrast dialog with visible Reset focus. Both saved successfully under ignored `out/s014/`.
+
+## Repository checks
+
+```powershell
+git status --short --branch
+git diff --check
+git diff --cached --check
+git ls-files --others --exclude-standard
+```
+
+Base was clean. Final changes were reviewed, including untracked files. The Git whitespace checks passed. No changes were staged.

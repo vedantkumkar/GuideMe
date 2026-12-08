@@ -20,6 +20,44 @@ COPY = {
     "size": ("Text size", "अक्षरों का आकार", "अक्षरांचा आकार"),
     "contrast": ("High contrast", "रंगों का अधिक अंतर", "रंगांमध्ये जास्त फरक"),
     "done": ("Back to home", "मुख्य स्क्रीन पर लौटें", "मुख्य स्क्रीनवर परत जा"),
+    "learning_explanation": (
+        "Save your language, text size, contrast and up to 30 verified lesson summaries on this device. "
+        "Turning off saving clears this data. Reset clears history and restores default settings.",
+        "अपनी भाषा, अक्षरों का आकार, रंगों का अंतर और सत्यापित पाठों के अधिकतम 30 सारांश इस डिवाइस पर "
+        "सहेजें। सहेजना बंद करने पर यह डेटा मिट जाएगा। रीसेट करने से इतिहास मिटता है और मूल सेटिंग्स लौटती हैं।",
+        "तुमची भाषा, अक्षरांचा आकार, रंगांमधील फरक आणि पडताळलेल्या धड्यांचे जास्तीत जास्त ३० सारांश "
+        "या डिव्हाइसवर जतन करा. जतन करणे बंद केल्यावर हा डेटा मिटेल. रीसेट केल्यावर इतिहास मिटतो आणि मूळ सेटिंग्ज परत येतात.",
+    ),
+    "learning_on": ("Saving is on.", "सहेजना चालू है।", "डेटा जतन करणे सुरू आहे."),
+    "learning_off": ("Saving is off.", "सहेजना बंद है।", "डेटा जतन करणे बंद आहे."),
+    "learning_invalid": (
+        "Saved data could not be read. Saving is off. Turn it on to start fresh.",
+        "सहेजा गया डेटा पढ़ा नहीं जा सका। सहेजना बंद है। नई शुरुआत के लिए इसे चालू करें।",
+        "जतन केलेला डेटा वाचता आला नाही. जतन करणे बंद आहे. नव्याने सुरू करण्यासाठी ते चालू करा.",
+    ),
+    "learning_unavailable": (
+        "Saving is unavailable. Your settings apply for this session.",
+        "सहेजने की सुविधा उपलब्ध नहीं है। आपकी सेटिंग्स इस सत्र के लिए लागू हैं।",
+        "डेटा जतन करण्याची सुविधा उपलब्ध नाही. तुमची सेटिंग्ज या सत्रासाठी लागू आहेत.",
+    ),
+    "learning_failed": (
+        "The change could not be saved. Your saved data is unchanged.",
+        "बदलाव सहेजा नहीं जा सका। आपका सहेजा गया डेटा पहले जैसा है।",
+        "बदल जतन करता आला नाही. तुमचा जतन केलेला डेटा पूर्वीसारखाच आहे.",
+    ),
+    "learning_enable": ("Turn on saving", "सहेजना चालू करें", "जतन करणे सुरू करा"),
+    "learning_disable": ("Turn off and clear", "बंद करें और मिटाएँ", "बंद करा आणि मिटवा"),
+    "learning_empty": ("No saved lessons.", "कोई पाठ सहेजा नहीं गया है।", "एकही धडा जतन केलेला नाही."),
+    "learning_delete": ("Delete history", "इतिहास मिटाएँ", "इतिहास मिटवा"),
+    "learning_reset": ("Reset saved data", "डेटा रीसेट करें", "डेटा रीसेट करा"),
+    "learning_full": ("Full help", "पूरी मदद", "पूर्ण मदत"),
+    "learning_hints": ("Hints", "संकेत", "सूचना"),
+    "learning_independent": ("Independent", "बिना मदद", "मदतीशिवाय"),
+    "learning_record": (
+        "{lesson} ({version})\n{day} · Completed · {assistance}",
+        "{lesson} ({version})\n{day} · पूरा किया · {assistance}",
+        "{lesson} ({version})\n{day} · पूर्ण केला · {assistance}",
+    ),
     "voice": ("Use voice", "बोलकर बताएँ", "बोलून सांगा"),
     "mic_off": (
         "Voice unavailable. Microphone off.",

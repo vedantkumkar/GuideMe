@@ -1,0 +1,100 @@
+{
+  "session_id": "S014",
+  "local_date": "2026-12-08",
+  "ticket": "018",
+  "status": "PASS",
+  "human_review": "pending",
+  "baseline": {
+    "branch": "feature/local-development-batch",
+    "commit": "bd81fa1f223e36ea3dcaf5a622740b8f7118f25a",
+    "working_tree_clean": true
+  },
+  "configuration": {
+    "session_id": "S014",
+    "requested": {
+      "model": "GPT-6.2 Sol",
+      "reasoning_effort": "Medium",
+      "source": "Ticket 018 delegation and roadmap",
+      "mode": "Agent",
+      "active_agents": 1,
+      "parallel_subagents": false,
+      "computer_use": false
+    },
+    "observed": {
+      "model": "gpt-6.2-sol",
+      "reasoning_effort": "medium",
+      "mode": null,
+      "active_agents": 1,
+      "subagents_spawned": 0,
+      "computer_use": false
+    },
+    "model_source": "Codex desktop chat metadata for S014, read without message history",
+    "rationale": "Bounded persistence, Windows writer coordination, and localized native Settings integration."
+  },
+  "environment": {
+    "windows_build": 26200,
+    "architecture": "AMD64",
+    "python": "3.11.9",
+    "pyside6": "6.10.2"
+  },
+  "automated_tests": {
+    "focused_storage": {
+      "passed": 7,
+      "failed": 0,
+      "skipped": 0
+    },
+    "first_windows_qt": {
+      "passed": 6,
+      "failed": 1,
+      "failed_settings_subcases": 18
+    },
+    "final_windows_qt": {
+      "passed": 7,
+      "failed": 0,
+      "settings_layout_subcases_passed": 24
+    },
+    "offscreen_without_owned_win32": {
+      "passed": 89,
+      "failed": 0,
+      "skipped": 12
+    },
+    "final_offscreen_with_owned_win32": {
+      "passed": 97,
+      "failed": 0,
+      "skipped": 4
+    },
+    "source_smoke_exit": 0,
+    "record": "tests.txt"
+  },
+  "targeted_corrections": [
+    "Shortened affected controls and scrolled focused Settings controls into view.",
+    "Applied the S012B canvas color to the Settings scroll panel and hid the history deletion action when empty."
+  ],
+  "production_learning_data_accesses": 0,
+  "production_lesson_activations": 0,
+  "release_gates": [
+    "002",
+    "021"
+  ],
+  "proposed_next_dependency": "Operator-led physical Ticket 002, then Ticket 008 after the gate passes.",
+  "artifact_sha256": {
+    "guideme/__main__.py": "aeca55bb6e34d1352dd750cec529ebd7c3810b1b14477c172d56ccc943283dc0",
+    "guideme/home.py": "e3ae98dc876bfe68ca8682c00811873c102c304ad98921ebdf54113303735125",
+    "guideme/home_art.py": "9657d8b1fa69a2cd4de9b66145f3576219d7f0527b20637b100f8b045d3fbced",
+    "guideme/home_copy.py": "563e11b02c370e4d68f6cc241a945a1442b8632f148d8bce4960ba3bc9af1abb",
+    "guideme/learning.py": "700fa0868b0f37fd8dfdbfa4841168772bfb5fd247dac2c1eb496688376f1c52",
+    "guideme/skills.py": "03301626ae2f430fa3d03b743a81cfdc655038ac60ede3857ece86424507625e",
+    "guideme/window.py": "3fa56e8bbe355a50ab0a78449a963ff16fe5e73eb814b6d31a347f581a946ef6",
+    "tests/test_home.py": "3a4cff0b2813aecebff7f2969389e678da65aa7320cfa8776baa8512e93c1787",
+    "tests/test_learning.py": "810754f78d41fcac688737d812a389d04061b4fc98a8118736a3628e66e7b49e",
+    "evidence/sessions/S014-local-learning/prompt.md": "771108aa76d85b9f0797edea5b5ab0ad34606d0e8aba9c4c2aafde17e77f87c2",
+    "evidence/sessions/S014-local-learning/session-report.md": "0af2b9806c4ae6134dbc9b9fb6cc5ee61472d3e07180495034b9778baddfe400",
+    "evidence/sessions/S014-local-learning/tests.txt": "e8e2c47573e81a78191129e51fba4794a9f84ccccd979012f8acd5945eabe9b7",
+    "evidence/sessions/S014-local-learning/dot-review.md": "46d5bfa3d91fa35a5db487271c5be90eaf024c79688c3f406eea3a279472b958"
+  },
+  "private_render_sha256": {
+    "out/s014/en-100.png": "516a844a5bec6ea2673d84a07dd3cd8c17839f2a3d81719ed5e9eb9816e7b732",
+    "out/s014/mr-200-compact.png": "af9629ac3e2f7b27050fb88f5a41fef34811771f47f5230a5b674f533709c88d"
+  },
+  "independent_review": "dot-review.md"
+}

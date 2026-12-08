@@ -15,6 +15,7 @@ from guideme.home_art import (
     home_style, icon_pixmap, windows_contrast_colors,
 )
 from guideme.home_copy import COPY, LANGUAGES, PAUSED_STATUS, SESSION_STATUS
+from guideme.learning import LANGUAGE_CODES, LearningStore, Preferences
 
 
 class AdaptiveRow(QWidget):
@@ -94,7 +95,7 @@ def centered(widget: QWidget) -> QHBoxLayout:
 
 
 class GuideMeHome(QWidget):
-    def __init__(self) -> None:
+    def __init__(self, learning: LearningStore | None = None) -> None:
         super().__init__()
         self.setObjectName("guideMe")
         self.setWindowTitle("GuideMe")
@@ -105,6 +106,9 @@ class GuideMeHome(QWidget):
         self._art = {}
         self._card_shadows = []
         self._high_contrast = False
+        self._learning = learning if learning is not None else LearningStore(None)
+        self._learning_write_failed = False
+        self._applying_preferences = False
         self._window_access_active = False
         self._system_contrast = windows_contrast_colors()
         installed = set(QFontDatabase.families())
@@ -231,6 +235,9 @@ class GuideMeHome(QWidget):
         self.request.returnPressed.connect(self._show_help_status)
         self._translate()
         self._apply_style()
+        if self._learning.data.enabled:
+            self._apply_preferences(self._learning.data.preferences)
+        self.language.currentIndexChanged.connect(self._remember_preferences)
 
     def _build_header(self) -> QWidget:
         header = QWidget()
@@ -449,9 +456,24 @@ class GuideMeHome(QWidget):
         dialog.setWindowTitle(self._text("settings"))
         dialog.setObjectName("readingSettings")
         layout = QVBoxLayout(dialog)
-        layout.setContentsMargins(24, 22, 24, 22)
-        layout.setSpacing(12)
-        dialog.setMinimumWidth(350)
+        layout.setContentsMargins(16, 12, 16, 12)
+        available = self.screen().availableGeometry()
+        dialog.resize(min(580, available.width()), min(580, available.height() - 48))
+        scroll = QScrollArea()
+        scroll.setObjectName("settingsScroll")
+        scroll.setFrameShape(QScrollArea.Shape.NoFrame)
+        scroll.setWidgetResizable(True)
+        scroll.setHorizontalScrollBarPolicy(Qt.ScrollBarPolicy.ScrollBarAlwaysOff)
+        scroll.setFocusPolicy(Qt.FocusPolicy.StrongFocus)
+        scroll.setAccessibleName(self._text("settings"))
+        panel = QWidget()
+        panel.setObjectName("settingsPanel")
+        controls = QVBoxLayout(panel)
+        controls.setContentsMargins(4, 4, 12, 8)
+        controls.setSpacing(12)
+        scroll.setWidget(panel)
+        layout.addWidget(scroll, 1)
+
         label = self._label()
         label.setText(self._text("size"))
         scale = HomeComboBox()
@@ -462,16 +484,119 @@ class GuideMeHome(QWidget):
         label.setBuddy(scale)
         contrast = QCheckBox(self._text("contrast"), checked=self._high_contrast)
         done = QPushButton(self._text("done"))
-        for widget in (label, scale, contrast, done):
-            layout.addWidget(widget)
+        done.setObjectName("settingsDone")
+        for widget in (label, scale, contrast):
+            controls.addWidget(widget)
+
+        explanation = self._label()
+        explanation.setText(self._text("learning_explanation"))
+        status = self._label()
+        status.setObjectName("learningStatus")
+        toggle = QPushButton()
+        toggle.setObjectName("learningToggle")
+        history = self._label()
+        history.setObjectName("learningHistory")
+        delete = QPushButton(self._text("learning_delete"))
+        delete.setObjectName("learningDelete")
+        reset = QPushButton(self._text("learning_reset"))
+        reset.setObjectName("learningReset")
+        for widget in (explanation, status, toggle, history, delete, reset):
+            controls.addWidget(widget)
+        controls.addStretch(1)
+        layout.addWidget(done)
+
+        def refresh() -> None:
+            data = self._learning.data
+            status_key = "learning_on" if data.enabled else "learning_off"
+            if self._learning_write_failed:
+                status_key = "learning_failed"
+            elif self._learning.invalid:
+                status_key = "learning_invalid"
+            elif not self._learning.writable:
+                status_key = "learning_unavailable"
+            status.setText(self._text(status_key))
+            toggle.setText(self._text("learning_disable" if data.enabled else "learning_enable"))
+            toggle.setEnabled(self._learning.writable)
+            rows = [
+                self._text("learning_record").format(
+                    lesson=item.skill_id.replace("_", " "), version=item.skill_version, day=item.day,
+                    assistance=self._text(f"learning_{item.assistance.value}"),
+                )
+                for item in reversed(data.history)
+            ]
+            history.setText("\n\n".join(rows) if rows else self._text("learning_empty"))
+            delete.setEnabled(bool(rows))
+            delete.setVisible(bool(rows))
+            reset.setVisible(data.enabled)
+
+        def change(action) -> None:
+            deleting = delete.hasFocus()
+            self._learning_write_failed = not action()
+            refresh()
+            if deleting and not delete.isEnabled():
+                toggle.setFocus()
+            self._announce(history if deleting and not self._learning_write_failed else status)
+
+        def reset_data() -> bool:
+            if not self._learning.reset():
+                return False
+            # Reset includes language. Reopen Settings in that language on the next visit.
+            dialog.accept()
+            self._apply_preferences(self._learning.data.preferences)
+            return True
+
+        toggle.clicked.connect(lambda: change(self._learning.disable if self._learning.data.enabled
+                                               else lambda: self._learning.enable(self._preferences())))
+        delete.clicked.connect(lambda: change(self._learning.delete_history))
+        reset.clicked.connect(lambda: change(reset_data))
+
+        def preference_changed() -> None:
+            self._remember_preferences()
+            refresh()
+            if self._learning_write_failed:
+                self._announce(status)
+
         scale.currentIndexChanged.connect(self._set_scale)
+        scale.currentIndexChanged.connect(preference_changed)
         contrast.toggled.connect(self._set_contrast)
+        contrast.toggled.connect(preference_changed)
         done.clicked.connect(dialog.accept)
+        for button in (toggle, delete, reset, done):
+            button.setAutoDefault(False)
+        refresh()
         self._apply_font()
+
+        def reveal_focus(previous: QWidget | None, current: QWidget | None) -> None:
+            if current is not None and panel.isAncestorOf(current):
+                scroll.ensureWidgetVisible(current, 0, 4)
+
+        focus_changed = QApplication.instance().focusChanged
+        focus_changed.connect(reveal_focus)
         scale.setFocus()
-        dialog.exec()
+        try:
+            dialog.exec()
+        finally:
+            focus_changed.disconnect(reveal_focus)
         dialog.deleteLater()
         self.settings_button.setFocus(Qt.FocusReason.OtherFocusReason)
+
+    def _preferences(self) -> Preferences:
+        return Preferences(
+            LANGUAGE_CODES[self.language.currentIndex()], self.property("textScale") or 1, self._high_contrast,
+        )
+
+    def _remember_preferences(self) -> None:
+        if self._learning.data.enabled and not self._applying_preferences:
+            self._learning_write_failed = not self._learning.set_preferences(self._preferences())
+
+    def _apply_preferences(self, preferences: Preferences) -> None:
+        self._applying_preferences = True
+        try:
+            self.language.setCurrentIndex(LANGUAGE_CODES.index(preferences.language))
+            self._set_scale(preferences.text_scale - 1)
+            self._set_contrast(preferences.high_contrast)
+        finally:
+            self._applying_preferences = False
 
     def _set_scale(self, index: int) -> None:
         self.setProperty("textScale", index + 1)

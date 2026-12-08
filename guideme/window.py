@@ -9,6 +9,7 @@ from PySide6.QtGui import QCloseEvent, QShortcut
 
 from guideme.contracts import GuidanceState, SessionPhase, WindowContext
 from guideme.home import GuideMeHome
+from guideme.learning import LearningStore
 from guideme.native_worker import NativeWorker
 from guideme.session import Session
 from guideme.windows_scope import ScopeLost, WindowSelection, Windows
@@ -22,8 +23,9 @@ class GuideMeWindow(GuideMeHome):
         *,
         window_context: Callable[[], WindowContext | None] | None = None,
         now: Callable[[], float] = perf_counter,
+        learning: LearningStore | None = None,
     ) -> None:
-        super().__init__()
+        super().__init__(learning)
 
         self._selection = None
         if worker is None and window_context is None and os.name == "nt":
