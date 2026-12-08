@@ -80,14 +80,20 @@ Ticket 005 added window-scoped observation consent, cancellation on pause and sc
 
 - [Authorized scope](evidence/sessions/S006-privacy-controls/prompt.md), [acceptance report](evidence/sessions/S006-privacy-controls/session-report.md), [test transcript](evidence/sessions/S006-privacy-controls/tests.txt), and [metadata](evidence/sessions/S006-privacy-controls/metadata.json)
 
+## S007 — Windows window and semantic discovery
+
+Ticket 007 added read-only, consent-bound discovery for a qualifying foreground Explorer or Settings window. Windows UI Automation exercised the production read path with owned Win32 fixtures. Synthetic cases covered host disambiguation, foreground reentry, reused identities and worker reply rejection. Independent supervisor review passed: 41 tests, including six owned Win32 fixture tests, source and packaged smoke, and evidence hashes. Physical release qualification remains in Tickets 002 and 021.
+
+- [Authorized scope](evidence/sessions/S007-native-discovery/prompt.md), [acceptance report](evidence/sessions/S007-native-discovery/session-report.md), [test transcript](evidence/sessions/S007-native-discovery/tests.txt), and [metadata](evidence/sessions/S007-native-discovery/metadata.json)
+
 ## Lifecycle evidence
 
 | Stage | Status | Evidence |
 |---|---|---|
 | Understand | Complete and subsequently reviewed | [Session report](evidence/sessions/S001-understand/session-report.md) |
 | Plan | Complete in S003A/S003B | Approved architecture, amended roadmap and S004 smoke ticket. |
-| Build | In progress | S004 experimental Windows harness, S005 product foundation and S006 privacy controls. |
-| Test | In progress | S004 fixture checks, S005 foundation checks and S006 synthetic privacy checks passed. The S004 physical smoke gate remains open. |
+| Build | In progress | S004 experimental Windows harness, S005 product foundation, S006 privacy controls and S007 Windows observation adapter. |
+| Test | In progress | S004 fixture checks, S005 foundation checks, S006 synthetic privacy checks and S007 native fixture and synthetic checks passed. The S004 physical smoke gate remains open. |
 | Review | Pending | Independent implementation review has yet to occur. |
 | Document | Pending | Discovery documents support Understand. The dedicated product documentation stage remains pending. |
 | Ship | Pending | No published release or hosted product demo. |

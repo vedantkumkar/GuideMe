@@ -33,6 +33,8 @@ class DiagnosticCode(Enum):
     OBSERVATION_ALLOWED = auto()
     PAUSED = auto()
     STOPPED = auto()
+    DISCOVERED = auto()
+    AMBIGUOUS = auto()
     UNAVAILABLE = auto()
     FAILED = auto()
     TIMED_OUT = auto()

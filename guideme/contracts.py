@@ -1,7 +1,7 @@
 """Internal contracts. Native handles and raw screen content stay in the adapter."""
 
 from dataclasses import dataclass, replace
-from enum import Enum, auto
+from enum import Enum, IntEnum, auto
 from typing import Protocol
 from uuid import UUID
 
@@ -31,6 +31,8 @@ class SessionPhase(Enum):
 
 
 class ObservationOutcome(Enum):
+    DISCOVERED = auto()
+    AMBIGUOUS = auto()
     UNAVAILABLE = auto()
     FAILED = auto()
     TIMED_OUT = auto()
@@ -58,10 +60,38 @@ class WindowContext:
     category: WindowCategory
 
 
+class SemanticTarget(IntEnum):
+    LOCAL_DOCUMENTS = 1
+    ACCESSIBILITY = 2
+    TEXT_SIZE = 3
+
+
+class ControlRole(IntEnum):
+    # Stable Windows UIA control type identifiers.
+    BUTTON = 50000
+    HYPERLINK = 50005
+    LIST_ITEM = 50007
+    TAB_ITEM = 50019
+    TOOL_BAR = 50021
+    TREE = 50023
+    TREE_ITEM = 50024
+    SPLIT_BUTTON = 50031
+
+
+@dataclass(frozen=True, slots=True)
+class SemanticCandidate:
+    """Transient discovery data in UIA screen coordinates, pending target validation."""
+
+    target: SemanticTarget
+    role: ControlRole
+    bounds: tuple[int, int, int, int]
+
+
 @dataclass(frozen=True, slots=True)
 class ObservationReply:
     generation: UUID
     outcome: ObservationOutcome
+    candidates: tuple[SemanticCandidate, ...] = ()
 
 
 class ObservationWorker(Protocol):
@@ -79,9 +109,12 @@ class GuidanceState:
     phase: SessionPhase = SessionPhase.IDLE
     mode: GuidanceMode | None = None
     outcome: ObservationOutcome | None = None
+    # A completed observation can display discovery status while paused. This
+    # payload provides no authority for a later effect or step transition.
+    candidates: tuple[SemanticCandidate, ...] = ()
 
 
 def apply_observation_reply(state: GuidanceState, reply: ObservationReply) -> GuidanceState:
     if state.phase is not SessionPhase.OBSERVING or state.generation != reply.generation:
         return state
-    return replace(state, phase=SessionPhase.PAUSED, outcome=reply.outcome)
+    return replace(state, phase=SessionPhase.PAUSED, outcome=reply.outcome, candidates=reply.candidates)

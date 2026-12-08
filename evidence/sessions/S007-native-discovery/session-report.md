@@ -1,0 +1,40 @@
+# S007 — Ticket 007 Windows window and semantic discovery
+
+**PASS for the ticket's controlled acceptance checks. Independent supervisor review passed.** Started from clean `master` at `3cba19b0f3472e47cf91088fd670767e7644e0af`. [Roadmap](../../../docs/ROADMAP.md) · [Authorized scope](prompt.md)
+
+## Implementation
+
+- The trusted shell selection method returns an opaque token only for a qualifying foreground frame. The allowlist checks the root, class, expected Windows executable path, standard token, process creation time, and the identity of a uniquely hosted Settings child. It also checks visibility, minimization, cloaking and the input desktop. The shell starts with observation off and delegates the eventual user-facing selection and approval workflow to the UI ticket.
+- The session checks the exact in-memory grant and deadline before QProcess hands over one request on stdin. The child checks a random revocable kernel event, parent process lifetime and current foreground identity before acquiring the UIA root, around provider calls and before returning a result. Native foreground, desktop and matching window lifecycle events invalidate continuity even when sampled identity returns to the prior value. A private message queue services these notifications independent of Qt and COM. Pause and Stop revoke the lease and cancel the worker. The parent rechecks the grant before interpreting a reply.
+- The read-only MTA client roots UIA in the verified window handle and compares the provider root's HWND and PID. The initial English locators cover local Documents under the Desktop branch in Explorer's This PC view, plus Accessibility and Text size discovery behind fixed Settings page markers. Matching is scoped by role and process, with candidate ancestry checked against the bound root. A second read checks identity and the typed candidate. Duplicate matches abstain. The child returns at most one enumerated target, role and rectangle. No property patterns, values, paths, free-form names or process identifiers return in the result. Candidate rectangles are discovery data for later target validation.
+
+S004 supplied the Win32 identity patterns, separate worker rationale and initial semantic markers. In S004F the operator reported seeing both demonstrated outlines. The experimental logs still leave stability, independent placement and verified endpoints open. Product code uses the Python standard library, existing Qt runtime and Windows system APIs. [S004F consolidation](../S004F-consolidation/session-report.md) · [S004 harness](../../../experiments/windows-feasibility/README.md) · [WinEvent API](https://learn.microsoft.com/en-us/windows/win32/api/winuser/nf-winuser-setwineventhook) · [UIA threading](https://learn.microsoft.com/en-us/windows/win32/winauto/uiauto-threading) · [Windows SDK interface declarations](https://github.com/microsoft/win32metadata/blob/main/generation/WinSDK/RecompiledIdlHeaders/um/UIAutomationClient.h)
+
+## Acceptance checks
+
+| Criterion | Actual evidence |
+|---|---|
+| Native identity and discovery | Owned Win32 fixtures exercised real HWND/PID root verification, a unique Text size button, a real binary reply through the child pipe, and rejection of a mismatched HWND at the production worker entry. Synthetic host rules exercised expected Explorer and Settings binaries, an ambiguous hosted child, and an unavailable interactive desktop. |
+| Duplicates, protected content and unknown states | Native UIA fixtures rejected duplicate Text size buttons and a password control, and abstained on a disabled control and a missing page marker. Synthetic wire cases rejected duplicate, wrong-surface, wrong-role, malformed and oversized replies. |
+| Scope switches, reused identity and revocation | Native hide/show on an owned HWND invalidated continuity while its identity remained the same. Native kernel-event tests rejected a revoked request before acquisition and discarded a result after revocation. Synthesized events covered foreground leaving and returning before pipe delivery or result, HWND and process replacement, reparenting and desktop switches. Foundation tests exercised Pause, Stop, timeout, Escape, watched scope loss and child drain. |
+| Minimized, local evidence | The saved test transcript contains zero matches for both synthetic privacy canaries. The product emits static status strings and bounded diagnostic codes. Owned Win32 fixtures display synthetic text and show without activation. The native success path used a test-only window classifier restricted to a fixture HWND and PID. No personal window entered UIA discovery. |
+
+## Reproduction and results
+
+Commands ran from the repository root on Windows build 26200 x64, Python 3.11.9, PySide6 Essentials 6.10.2 and PyInstaller 6.22.2. `QT_QPA_PLATFORM=offscreen` was set for product verification and `GUIDEME_NATIVE_FIXTURES=1` opted into owned Win32 fixtures for the tests.
+
+- `.\.venv\Scripts\python.exe -m unittest discover -s tests -v` passed 41/41 in two final full runs, with 0 skips. Six tests used real Win32 fixtures. The suite also included nine Windows policy and transport tests and the 26 existing regressions. [Test transcript](tests.txt)
+- `.\experiments\windows-feasibility\build.ps1` and `.\out\s004\GuideMeSmoke.exe test` passed 63/63 fixture and harness checks. `.\.venv\Scripts\python.exe -m unittest discover -s experiments/windows-feasibility -p test_measure.py -v` passed 7/7 geometry measurement tests.
+- `.\.venv\Scripts\python.exe -m guideme --smoke` exited 0. `.\.venv\Scripts\python.exe -m PyInstaller --noconfirm --distpath out/s007/dist --workpath out/s007/build packaging/GuideMe.spec` produced the local one-folder build. The packaged `--smoke` entry and `--native-worker` entry with empty stdin passed. [Metadata](metadata.json)
+- `git diff --check`, `git diff --cached --check`, and whitespace checks on all new files passed. Evidence validation checked the manifest structure, referenced files, session and model records, artifact hashes, local links and test transcript canaries.
+
+## Targeted corrections
+
+1. The first full run passed 38/40. The fixture initially sent lifecycle notifications from the test process and the synthetic switch test depended on when Qt emitted `started`. The repaired fixture generated actual hide/show on its own thread, and the synthetic switch moved into the exact authorization callbacks. The focused suite then passed 14/14.
+2. The next full run passed 40/41 after adding the positive native child-pipe test. The lifecycle test exposed intermittent delivery on the shared Qt queue. A private Win32 message thread now acknowledges a drained queue or invalidates the selection on failure. The final review also narrowed the wire schema to one candidate. Both final full runs passed 41/41.
+
+## Limits and review
+
+Zero Explorer or Settings windows were inspected in S007. The positive Win32 fixture covered Settings-like button semantics. Live bindings, Explorer ancestry and build or locale coverage still need the operator's qualification. The ticket produced no overlay placement, input-delivery, actual workflow, latency or release-support claims. S004 remains PARTIAL and Tickets 002 and 021 remain required. Ticket 008 remains gated by Ticket 002. Ticket 009 follows under the owner-authorized local batch. The supervisor independently reran 41 tests including the six owned Win32 fixtures, ran source and exact packaged offscreen smoke (both exit 0), verified both evidence hashes and Git whitespace, and checked the changed files for path and credential signatures. This is not a physical acceptance result or a separate human sign-off. [Qualification gate](../../../docs/tickets/TICKET-002-NATIVE-QUALIFICATION.md)
+
+Requested GPT-6.2 Sol High for coupled Windows identity, revocation and child-process integration. Codex desktop chat metadata independently reported `gpt-6.2-sol` with `high` reasoning effort. The observed mode was unavailable. One agent worked locally with no subagents and no graphical Computer Use. [Metadata](metadata.json)

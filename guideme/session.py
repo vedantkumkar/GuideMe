@@ -13,6 +13,7 @@ from guideme.contracts import (
     ObservationReply,
     ObservationScope,
     ObservationWorker,
+    SemanticCandidate,
     SessionPhase,
     VerifiedSkillRequest,
     WindowContext,
@@ -129,7 +130,8 @@ class Session:
             outcome = state.outcome
             if not isinstance(outcome, ObservationOutcome):
                 outcome = ObservationOutcome.FAILED
-            self._end(state.phase, outcome)
+            candidates = state.candidates if outcome is ObservationOutcome.DISCOVERED else ()
+            self._end(state.phase, outcome, candidates)
 
     def expire(self) -> bool:
         if self._state.phase is not SessionPhase.OBSERVING:
@@ -138,6 +140,14 @@ class Session:
             self._end(SessionPhase.PAUSED, ObservationOutcome.TIMED_OUT)
             return True
         return not self._allowed(self._grant)
+
+    def observation_deadline(self, scope: ObservationScope) -> float | None:
+        """Recheck the original in-memory grant before handing it to the native child."""
+        if self._state.phase is not SessionPhase.OBSERVING or self._now() >= self._deadline:
+            return None
+        current = self._current_window() if scope is self._grant else None
+        decision, _ = check_policy(Operation.READ_WINDOW, scope, self._grant, self._state.generation, current)
+        return self._deadline if decision is Decision.ALLOW else None
 
     def pause(self) -> None:
         if self._state.phase is SessionPhase.OBSERVING or self._grant is not None:
@@ -153,10 +163,13 @@ class Session:
         self._closed = True
         self.stop()
 
-    def _end(self, phase: SessionPhase, outcome: ObservationOutcome | None = None) -> None:
+    def _end(
+        self, phase: SessionPhase, outcome: ObservationOutcome | None = None,
+        candidates: tuple[SemanticCandidate, ...] = (),
+    ) -> None:
         self._grant = None
         mode = self._state.mode if phase is SessionPhase.PAUSED else None
-        self._state = GuidanceState(uuid4(), phase, mode, outcome)
+        self._state = GuidanceState(uuid4(), phase, mode, outcome, candidates)
         if outcome is not None:
             self._diagnostics.record(DiagnosticCode[outcome.name])
         try:

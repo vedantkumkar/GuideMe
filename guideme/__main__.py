@@ -6,8 +6,9 @@ import sys
 def main() -> int:
     args = sys.argv[1:]
     if args == ["--native-worker"]:
-        # Production observation is deliberately unbound until the native adapter ticket.
-        return 0
+        from guideme.windows_observation import child_main
+
+        return child_main()
     if args not in ([], ["--smoke"]):
         return 2
 

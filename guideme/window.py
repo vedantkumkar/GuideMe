@@ -1,5 +1,6 @@
 """Minimal Qt shell for the foundation lifecycle."""
 
+import os
 from collections.abc import Callable
 from time import monotonic
 
@@ -10,6 +11,7 @@ from PySide6.QtWidgets import QLabel, QPushButton, QVBoxLayout, QWidget
 from guideme.contracts import GuidanceState, ObservationOutcome, SessionPhase, WindowContext
 from guideme.native_worker import NativeWorker
 from guideme.session import Session
+from guideme.windows_scope import ScopeLost, WindowSelection, Windows
 
 
 class GuideMeWindow(QWidget):
@@ -32,12 +34,20 @@ class GuideMeWindow(QWidget):
         layout.addWidget(self.pause_button)
         layout.addWidget(self.stop_button)
 
-        self._worker = worker if worker is not None else NativeWorker()
+        self._selection = None
+        if worker is None and window_context is None and os.name == "nt":
+            try:
+                self._selection = WindowSelection(Windows())
+                window_context = self._selection.current
+            except (OSError, ScopeLost):
+                pass
+        self._worker = worker if worker is not None else NativeWorker(selection=self._selection)
         self._worker.setParent(self)
         self._closing = False
         self.session = Session(
             self._worker, self._show_state, timeout_seconds, now, window_context=window_context
         )
+        self._worker.authorize = self.session.observation_deadline
         self._worker.replied.connect(self.session.accept_reply)
         self._worker.drained.connect(self._finish_closing)
         self.pause_button.clicked.connect(self.session.pause)
@@ -47,6 +57,12 @@ class GuideMeWindow(QWidget):
         self._watchdog = QTimer(self, interval=25)
         self._watchdog.timeout.connect(self.session.expire)
         self._show_state(self.session.state)
+
+    def select_foreground_window(self) -> WindowContext | None:
+        """Trusted selection entry point; the UI must obtain a separate explicit grant."""
+        if self._selection is None or self._closing or self._worker.busy:
+            return None
+        return self._selection.select()
 
     def _show_state(self, state: GuidanceState) -> None:
         active = state.phase is SessionPhase.OBSERVING
@@ -63,6 +79,8 @@ class GuideMeWindow(QWidget):
         }
         paused_messages = {
             None: "Paused. Desktop observation is off.",
+            ObservationOutcome.DISCOVERED: "Window checked. Desktop observation is off.",
+            ObservationOutcome.AMBIGUOUS: "Multiple controls matched. Desktop observation is off.",
             ObservationOutcome.UNAVAILABLE: "Desktop observation is unavailable.",
             ObservationOutcome.FAILED: "GuideMe could not check the selected window.",
             ObservationOutcome.TIMED_OUT: "The window check took too long and stopped.",
