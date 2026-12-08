@@ -1,0 +1,92 @@
+S012A verification transcript
+Windows 11 build 26200, Python 3.11.9, Qt 6.10.2, PyInstaller 6.22.2.
+Commands run from the repository root unless another working directory is stated.
+
+Windows Qt Home
+$env:QT_QPA_PLATFORM='windows'
+.\.venv\Scripts\python.exe -m unittest discover -s tests -p test_home.py -v
+Ran 4 tests in 5.593s. OK.
+24 layout combinations: English, Hindi and Marathi at 100% and 200%, with
+980 x 740, 667 x 653, 496 x 620 and 340 x 350 logical client sizes.
+Checks covered row-major order and single-column reflow, no horizontal overflow,
+vertical scroll to keyboard focus, label height and visible active Pause and Stop.
+Other tests covered accessible names and roles, honest disabled states, local
+submit, Settings keyboard use, text scaling, contrast and focus return.
+
+Actual GuideMe Windows Qt source window
+$env:QT_QPA_PLATFORM='windows'
+.\.venv\Scripts\python.exe evidence/sessions/S012A-home-visual/capture_home.py
+Qt 6.10.2 backend=windows locale=en_IN display=1536x864 logical
+Installed preferred Latin=Segoe UI Variable, Devanagari=Nirmala UI, Mangal
+out/s012a/home/home-en-100.png | language=en | text=100% | client=667x653 logical | viewport=667x653 logical | image=834x816 px | DPR=1.25 | scroll=0/0 | font=Segoe UI Variable | SHA-256=8781a3d8410456e97ec7a02544965b517070758ec71d0c0304b926a9a8950717
+out/s012a/home/home-en-200-top.png | language=en | text=200% | client=667x653 logical | viewport=655x653 logical | image=834x816 px | DPR=1.25 | scroll=0/595 | font=Segoe UI Variable | SHA-256=5ec64e59a07e9913ac631f641884ae86637aa791375ab9b72f9c5441a8fda882
+out/s012a/home/home-en-200-middle.png | language=en | text=200% | client=667x653 logical | viewport=655x653 logical | image=834x816 px | DPR=1.25 | scroll=298/595 | font=Segoe UI Variable | SHA-256=e2ee68e6e005df8165aed3a0b2baf2110809728a8dd605ca03a049aa5c9f3401
+out/s012a/home/home-en-200-bottom.png | language=en | text=200% | client=667x653 logical | viewport=655x653 logical | image=834x816 px | DPR=1.25 | scroll=595/595 | font=Segoe UI Variable | SHA-256=066fe2d6cdabf57de78722eaab59112c42d3958f2aecedd80e16d0dbe7b3b0d0
+Reviewed the client-area pixels at both scales. The initial 100% capture
+required scrolling at the reference size. Shortening the copy and tightening
+spacing recovered that height. A later combo-box styling probe removed the
+native arrow on Windows. The final visual restores the native indicator.
+
+Selected contrast pairs (WCAG relative luminance)
+#61716B against #F4F6F7: 4.74:1
+#61716B against #FFFFFF: 5.14:1
+#18352D against #F4F6F7: 12.21:1
+#FFFFFF against #164E43: 9.52:1
+#164E43 against #F4F6F7: 8.79:1
+#003890 against #FFFFFF: 10.67:1
+
+Feasibility measurement regressions
+.\.venv\Scripts\python.exe -m unittest discover -s experiments/windows-feasibility -p test_measure.py -v
+Ran 7 tests in 0.012s. OK.
+
+Source smoke
+$env:QT_QPA_PLATFORM='windows'
+.\.venv\Scripts\python.exe -m guideme --smoke
+Source smoke exit 0.
+
+One-folder build
+.\.venv\Scripts\python.exe -m PyInstaller --noconfirm packaging/GuideMe.spec
+Building EXE from EXE-00.toc completed successfully.
+Building COLLECT COLLECT-00.toc completed successfully.
+Build exit 0. Inspection of the executable's embedded PYZ compared frozen
+bytecode, names and constants with compiled final source for both changed
+modules, guideme.home and guideme.home_copy. Both matched.
+
+Offscreen product regressions and owned Win32 fixtures
+$env:QT_QPA_PLATFORM='offscreen'
+$env:GUIDEME_NATIVE_FIXTURES='1'
+.\.venv\Scripts\python.exe -m unittest discover -s tests -v
+First run: 74 discovered, one failure and one native-font skip. The owned
+postcondition fixture got no discovery outcome during its initial observation.
+Second run: 74 discovered, two failures and one native-font skip. The same
+postcondition fixture could not obtain a later grant. The lifecycle fixture
+got no resolution immediately after its hide/show sequence.
+
+Comparison: extracted `git archive --format=zip --output=out/s012a/baseline.zip HEAD`
+to an ignored directory. Ran the same offscreen suite with the repository's
+virtual-environment Python from the extracted clean baseline, then ran it
+again from the updated checkout in a separate process. No application smoke,
+capture or package build ran during this comparison.
+Clean baseline: Ran 74 tests in 18.087s. OK (skipped=1).
+S012A: Ran 74 tests in 17.427s. OK (skipped=1). All eight owned Win32 fixtures passed.
+The skip is the layout case that requires Windows Qt and passed in its own profile.
+The earlier native fixture failures cleared on retest. Their cause is unconfirmed.
+
+Exact packaged and portable smoke
+$env:QT_QPA_PLATFORM='windows'
+Used the repository Python to run subprocess.run([absolute_exe, "--smoke"],
+timeout=30, check=True) on dist/GuideMe/GuideMe.exe and on the executable
+extracted to a separate QA folder from the complete ZIP. Both exited 0.
+Python zipfile archived the complete GuideMe tree and a SHA-256 comparison
+matched each of 198 compressed members to its corresponding dist file.
+Uncompressed total: 95552813 bytes. ZIP size: 38478505 bytes.
+ff32678df95da0ec754f6c1ac88ff2be4031d962d5d4ccac22f5eacb73b16681  dist/GuideMe/GuideMe.exe
+008b9754c7eb9c2a90f2d11b02df4134532d364c2e68b9c8e8795d36251ad836  out/s012a/GuideMe-S012A-Windows.zip
+dd0d1a18f923fbf27d426ce0258484f971e0e6868702f540129c7ca1d3f775ab  out/s012a/GuideMe-S012A-files.sha256
+
+Evidence validation
+PowerShell Test-Json -Path evidence/manifest.json -SchemaFile evidence/schema.json.
+Local checks cover unique session IDs, lifecycle references, manifest paths,
+matching S012A usage and metadata, tracked and private S012A artifact hashes,
+historical S012 hashes against the extracted baseline, and package inventory.
+Git status, unstaged and staged whitespace checks, and direct untracked-file review.

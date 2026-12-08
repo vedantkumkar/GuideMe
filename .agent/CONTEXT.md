@@ -13,10 +13,21 @@
 - Current baseline is Windows 11 25H2 en-US, one 1920 × 1080 display at 125%. Synthetic practice and sibling folders were created in local Documents. Keep the generated manifest in out/s004 for reuse. Real-app locator preflight, independent frame labels, input, recovery and safe dismissal await the operator.
 - S011 prepared the Ticket 034 accessible Windows design review from clean `feature/local-development-batch` at `fab2cd5e2f2f3d74293a10c34c83ba98e1d6109a`. Headless checks passed for 13 simulated states, three languages, two text sizes and two viewports. Operator approval, Narrator and fluent-language review remain pending. [Prototype](../docs/design/ticket-034/guide-me-review.html) · [Spec](../docs/design/ticket-034/review-spec.md) · [S011 report](../evidence/sessions/S011-accessible-design/session-report.md)
 - S012 implemented the approved V2 native Qt Home for Ticket 006 from clean `feature/local-development-batch` at `d5568baab4c15bbcb71e6395aa6c278fb844fe68`. Four Windows Qt tests passed, including 18 layout combinations. The separate offscreen product suite passed 73 checks including eight owned Win32 fixtures, with the one native-font case covered by the Windows Qt suite. Seven measurement tests and source and package smoke passed. Ticket 006 is partial. [V2 approval](../evidence/sessions/S012-desktop-ui/v2-approval.md) · [S012 report](../evidence/sessions/S012-desktop-ui/session-report.md)
+- S012A corrected the native Ticket 006 Home against the owner reference from clean `feature/local-development-batch` at `f3997e6`. The compact header and two-column lesson grid fit the English Home at 667 × 653 logical pixels and 100% text. The 200% capture shows one-column vertical reflow. The [S012A report](../evidence/sessions/S012A-home-visual/session-report.md) records the native Qt and product checks, the private one-folder build, and the remaining review gates.
 
 ## Product priorities
 
 Windows first. Qualify native targeting and verification with Explorer and Settings. Preserve three offline lessons, Gemini adaptive guidance for supported requests beyond the lesson catalog, dynamic English/Hindi/Marathi voice, personalized learning and key-free practice. Android remains conditional. [Decisions](../docs/DECISIONS.md)
+
+## Supervisor prompt and review standard
+
+- The supervisor owns architecture, product design, technical review and competition evidence, not just prompt relay.
+- Before each Codex prompt: identify the real objective and intended experience; read only relevant repository context and prior decisions; identify dependencies and risks; choose the available model and effort for the task; specify requirements, measurable acceptance criteria, regression coverage and evidence; preserve behavior, privacy and safety.
+- Review the actual diff, application behavior, test outputs and evidence independently. Do not accept success claims as verification. Request narrowly scoped corrections when warranted, within the approved correction limits.
+- For UI work, the owner's supplied visual reference is authoritative within explicit product and accessibility constraints. Translate its typography, spacing, proportions, colors, alignment, icons, borders and hierarchy into implementable criteria. Compare actual app screenshots with the reference at normal and increased text sizes; passing layout tests alone do not qualify visual quality. Document owner preferences and deliberate exceptions in the repository, without copying private source attachments into tracked history.
+- Ticket 006 visual preference: cool soft grey and calm green, compact white branded header, a centered microphone with soft accent ring, one rounded request control, responsive lesson cards with outline icons, accessible language selection, and low visual emphasis on inactive controls. No extra lessons or simulated features to match a reference. Keep physical keyboard, Narrator and fluent-language results pending until genuinely verified.
+- Continue existing competition, resource, privacy and approval rules, including separate requested/observed model evidence and local-only publication hold.
+
 
 ## Open decisions and blockers
 
@@ -26,7 +37,9 @@ Windows first. Qualify native targeting and verification with Explorer and Setti
 
 ## Handoff
 
-S010 passed independent supervisor review. S011A prepared [V2](../docs/design/ticket-034/guide-me-review-v2.html), the operator approved it for Ticket 006 implementation, and S012 built the native Home. The independent supervisor checks passed. Ticket 006 remains partial pending the operator checks for physical keyboard, Narrator and fluent English, Hindi and Marathi. Ticket 012 depends on Tickets 006 and 008–011. Ticket 008 still depends on Ticket 002. S004 remains PARTIAL, and Tickets 002 and 021 remain release gates. [Operator checklist](../evidence/sessions/S012-desktop-ui/operator-checklist.md) · [Roadmap](../docs/ROADMAP.md)
+S012A independent review verified the rebuilt native Home and reference comparison. Ticket 006 waits for owner visual approval before physical keyboard, Narrator and fluent-language checks. [Independent review](../evidence/sessions/S012A-home-visual/dot-review.md)
+
+S010 and S012 passed independent supervisor checks. S012A is ready for independent review and owner visual approval. Ticket 006 remains partial pending that approval, then the physical keyboard, Narrator and fluent English, Hindi and Marathi checks. Ticket 012 depends on Tickets 006 and 008–011. Ticket 008 still depends on Ticket 002. S004 remains PARTIAL, and Tickets 002 and 021 remain release gates. [S012A review and QA](../evidence/sessions/S012A-home-visual/session-report.md) · [Operator checklist](../evidence/sessions/S012-desktop-ui/operator-checklist.md) · [Roadmap](../docs/ROADMAP.md)
 
 S004F records visual confirmation of both native outlines and preserves nine further attempts. Stability, independent geometry and verified workflows remain open. [S004F report](../evidence/sessions/S004F-consolidation/session-report.md)
 

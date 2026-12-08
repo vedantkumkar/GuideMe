@@ -43,7 +43,8 @@
           "S008",
           "S009",
           "S010",
-          "S012"
+          "S012",
+          "S012A"
         ]
       },
       {
@@ -63,7 +64,8 @@
           "S008",
           "S009",
           "S010",
-          "S012"
+          "S012",
+          "S012A"
         ]
       },
       {
@@ -396,6 +398,20 @@
       "prompt": "evidence/sessions/S012-desktop-ui/prompt.md",
       "commit_range": {
         "start": "d5568baab4c15bbcb71e6395aa6c278fb844fe68",
+        "end": null
+      }
+    },
+    {
+      "session_id": "S012A",
+      "stage": "Build",
+      "prepares_stage": "Test",
+      "status": "PARTIAL",
+      "human_review": "pending",
+      "metadata": "evidence/sessions/S012A-home-visual/metadata.json",
+      "report": "evidence/sessions/S012A-home-visual/session-report.md",
+      "prompt": "evidence/sessions/S012A-home-visual/prompt.md",
+      "commit_range": {
+        "start": "f3997e66cb631e1c6d02a17aa86ca3900860d372",
         "end": null
       }
     }

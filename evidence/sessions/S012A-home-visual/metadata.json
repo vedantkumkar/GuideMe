@@ -1,0 +1,148 @@
+{
+  "session_id": "S012A",
+  "local_date": "2026-12-08",
+  "ticket": "006",
+  "status": "PARTIAL",
+  "human_review": "pending",
+  "baseline": {
+    "branch": "feature/local-development-batch",
+    "commit": "f3997e66cb631e1c6d02a17aa86ca3900860d372",
+    "working_tree_clean": true
+  },
+  "configuration": {
+    "session_id": "S012A",
+    "requested": {
+      "model": "GPT-6.2 Sol",
+      "reasoning_effort": "Medium",
+      "source": "S012A implementation delegation",
+      "mode": "Agent",
+      "active_agents": 1,
+      "parallel_subagents": false,
+      "computer_use": false
+    },
+    "observed": {
+      "model": "gpt-6.2-sol",
+      "reasoning_effort": "medium",
+      "mode": null,
+      "active_agents": 1,
+      "subagents_spawned": 0,
+      "computer_use": false
+    },
+    "model_source": "Codex desktop metadata for the S012A implementation chat",
+    "rationale": "Bounded Qt widget changes with responsive sizing, font selection, and keyboard checks."
+  },
+  "verification": {
+    "python": "3.11.9",
+    "qt": "6.10.2",
+    "pyinstaller": "6.22.2",
+    "windows_build": 26200,
+    "qt_system_locale": "en_IN",
+    "logical_display": [
+      1536,
+      864
+    ],
+    "screen_device_pixel_ratio": 1.25,
+    "window_sizes_logical_px": [
+      [
+        980,
+        740
+      ],
+      [
+        667,
+        653
+      ],
+      [
+        496,
+        620
+      ],
+      [
+        340,
+        350
+      ]
+    ],
+    "guide_languages": [
+      "en",
+      "hi",
+      "mr"
+    ],
+    "app_text_scale_percent": [
+      100,
+      200
+    ],
+    "windows_qt_passed": 4,
+    "windows_qt_layout_combinations_passed": 24,
+    "offscreen_product_passed": 73,
+    "offscreen_product_skipped": 1,
+    "owned_native_fixtures_passed": 8,
+    "clean_baseline_offscreen_passed": 73,
+    "earlier_offscreen_fixture_failure_counts": [
+      1,
+      2
+    ],
+    "measurement_tests_passed": 7,
+    "source_smoke_exit": 0,
+    "build_exit": 0,
+    "frozen_home_matches_source": true,
+    "packaged_smoke_exit": 0,
+    "extracted_portable_smoke_exit": 0,
+    "portable_file_count": 198,
+    "owner_visual_approval": "pending",
+    "physical_keyboard": "pending",
+    "windows_narrator": "pending",
+    "fluent_language_review": "pending",
+    "transcript": "tests.txt"
+  },
+  "capture": {
+    "backend": "windows",
+    "method": "QWidget.grab on the real source GuideMeWindow client",
+    "language": "en",
+    "client_logical_px": [
+      667,
+      653
+    ],
+    "viewport_100_logical_px": [
+      667,
+      653
+    ],
+    "viewport_200_logical_px": [
+      655,
+      653
+    ],
+    "png_physical_px": [
+      834,
+      816
+    ],
+    "app_text_scale_percent": [
+      100,
+      200
+    ],
+    "selected_latin_font": "Segoe UI Variable",
+    "installed_devanagari_font_order": [
+      "Nirmala UI",
+      "Mangal"
+    ]
+  },
+  "artifact_sha256": {
+    "evidence/sessions/S012A-home-visual/capture_home.py": "9517902b799263918f66a1e4b7760ff57c059e5901cc8b144d15e46f97e0acdd",
+    "evidence/sessions/S012A-home-visual/prompt.md": "9fa3356e5292e6f77d007ca527b0af05dcab9a14e46f88235d5962673ed0bf8c",
+    "evidence/sessions/S012A-home-visual/session-report.md": "7001e210d7f559bd353c35ad8ccc6b3684f76c235326d8324ff3305e51812932",
+    "evidence/sessions/S012A-home-visual/tests.txt": "cac9088e82f13d84c748ebde6fe0fca3b3b3e507bacca21b8dccd94526eb34f6",
+    "guideme/home.py": "a48ba8862c57dfae3929e6bda5f8ef61eb13e4e6bf3b7131041821aa45ead68b",
+    "guideme/home_copy.py": "4147254d625903d15b2af37378a7b8f8dc1cbef84e7c75650bd3fabc0a9b530f",
+    "tests/test_home.py": "3be9f1dcdefd8df40b7d2d03d869b5a9e596cefa1946a9731025cbc013e52e69"
+  },
+  "private_artifact_sha256": {
+    "dist/GuideMe/GuideMe.exe": "ff32678df95da0ec754f6c1ac88ff2be4031d962d5d4ccac22f5eacb73b16681",
+    "out/s012a/GuideMe-S012A-Windows.zip": "008b9754c7eb9c2a90f2d11b02df4134532d364c2e68b9c8e8795d36251ad836",
+    "out/s012a/GuideMe-S012A-files.sha256": "dd0d1a18f923fbf27d426ce0258484f971e0e6868702f540129c7ca1d3f775ab",
+    "out/s012a/home/home-en-100.png": "8781a3d8410456e97ec7a02544965b517070758ec71d0c0304b926a9a8950717",
+    "out/s012a/home/home-en-200-bottom.png": "066fe2d6cdabf57de78722eaab59112c42d3958f2aecedd80e16d0dbe7b3b0d0",
+    "out/s012a/home/home-en-200-middle.png": "e2ee68e6e005df8165aed3a0b2baf2110809728a8dd605ca03a049aa5c9f3401",
+    "out/s012a/home/home-en-200-top.png": "5ec64e59a07e9913ac631f641884ae86637aa791375ab9b72f9c5441a8fda882"
+  },
+  "proposed_next_ticket": null,
+  "release_gates": [
+    "002",
+    "021"
+  ]
+}

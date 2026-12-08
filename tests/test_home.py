@@ -1,6 +1,7 @@
 """Programmatic Qt checks for the native Home. No desktop observation is started."""
 
 import os
+from dataclasses import replace
 from unittest import TestCase
 from unittest.mock import Mock
 
@@ -44,6 +45,8 @@ class HomeTests(TestCase):
                 for widget, key, role, disabled in (
                     (window.language, "language", QAccessible.Role.ComboBox, False),
                     (window.request, "ask", QAccessible.Role.EditableText, False),
+                    (window.settings_button, "settings", QAccessible.Role.Button, False),
+                    (window.find_button, "find", QAccessible.Role.Button, False),
                     (window.mic_button, "voice", QAccessible.Role.Button, True),
                     (window.repeat_button, "repeat_instruction", QAccessible.Role.Button, True),
                     (window.pause_button, "pause", QAccessible.Role.Button, True),
@@ -59,20 +62,22 @@ class HomeTests(TestCase):
                 labels = [label.text() for label in window.findChildren(QLabel) if label.isVisible()]
                 self.assertIn(COPY["mic_off"][index], labels)
                 self.assertIn(COPY["access_off"][index], labels)
-                self.assertEqual(labels.count(COPY["planned"][index]), 3)
+                self.assertIn(COPY["practice"][index], labels)
+                self.assertIn(COPY["privacy"][index], labels)
+                self.assertEqual(len(window.cards.cards), 3)
                 for key in ("document", "text_size", "bluetooth"):
                     self.assertIn(COPY[key][index], labels)
         self.window_context.assert_not_called()
 
     def test_keyboard_traversal_and_submitting_text_stays_local(self):
         window = self.window
-        window.language.setFocus()
-        self.assertTrue(window.language.hasFocus())
-        for target in (window.settings_button, window.request, window.find_button, window.language):
+        window.settings_button.setFocus()
+        self.assertTrue(window.settings_button.hasFocus())
+        for target in (window.request, window.find_button, window.language, window.settings_button):
             QTest.keyClick(self.app.focusWidget(), Qt.Key.Key_Tab)
             self.assertIs(self.app.focusWidget(), target)
-        QTest.keyClick(window.language, Qt.Key.Key_Tab, Qt.KeyboardModifier.ShiftModifier)
-        self.assertTrue(window.find_button.hasFocus())
+        QTest.keyClick(window.settings_button, Qt.Key.Key_Tab, Qt.KeyboardModifier.ShiftModifier)
+        self.assertTrue(window.language.hasFocus())
         request = "synthetic learner request"
         window.request.setFocus()
         QTest.keyClicks(window.request, request)
@@ -128,10 +133,11 @@ class HomeTests(TestCase):
             self.skipTest("Requires the Windows Qt platform plugin and installed Windows fonts")
         window = self.window
         scroll = window.findChild(QScrollArea)
-        for width, height in ((980, 740), (496, 620), (340, 350)):
+        for width, height in ((980, 740), (667, 653), (496, 620), (340, 350)):
             for scale in (1, 2):
                 for language, name in enumerate(LANGUAGES):
                     with self.subTest(viewport=(width, height), scale=scale, language=name):
+                        window.present_session(window.session.state)
                         window.resize(width, height)
                         window.language.setCurrentIndex(language)
                         window._set_scale(scale - 1)
@@ -144,11 +150,36 @@ class HomeTests(TestCase):
                                 self.assertGreaterEqual(
                                     label.height(), label.heightForWidth(label.width()), label.text(),
                                 )
-                        for button in (window.pause_button, window.stop_button):
-                            self.assertTrue(window.rect().contains(
-                                QRect(button.mapTo(window, QPoint()), button.size()),
-                            ))
-                        if (width, scale) == (980, 1):
+                        self.assertFalse(window.session_bar.isVisible())
+                        cards = window.cards.cards
+                        if window.cards.columns == 2:
+                            self.assertEqual(cards[0].y(), cards[1].y())
+                            self.assertGreater(cards[1].x(), cards[0].x())
+                            self.assertEqual(cards[2].x(), cards[0].x())
+                            self.assertGreater(cards[2].y(), cards[0].y())
+                        else:
+                            self.assertEqual(len({card.x() for card in cards}), 1)
+                            self.assertEqual(len({card.y() for card in cards}), 3)
+                        if (width, scale) in ((980, 1), (667, 1)):
+                            self.assertEqual(window.cards.columns, 2)
+                        if width == 340 or (width <= 667 and scale == 2):
+                            self.assertEqual(window.cards.columns, 1)
+                        if (width, scale) == (980, 1) or (width, scale, language) == (667, 1, 0):
                             self.assertEqual(scroll.verticalScrollBar().maximum(), 0)
                         if width == 340:
                             self.assertGreater(scroll.verticalScrollBar().maximum(), 0)
+                            window.find_button.setFocus()
+                            QTest.keyClick(window.find_button, Qt.Key.Key_Tab)
+                            self.flush_layout()
+                            self.assertIs(window.focusWidget(), window.language)
+                            viewport = scroll.viewport()
+                            language_rect = QRect(window.language.mapTo(viewport, QPoint()), window.language.size())
+                            self.assertTrue(viewport.rect().contains(language_rect))
+                        window.present_session(replace(window.session.state, phase=SessionPhase.OBSERVING))
+                        self.flush_layout()
+                        self.assertGreater(scroll.viewport().height(), 0)
+                        for button in (window.pause_button, window.stop_button):
+                            self.assertTrue(button.isVisible())
+                            self.assertTrue(window.rect().contains(
+                                QRect(button.mapTo(window, QPoint()), button.size()),
+                            ))

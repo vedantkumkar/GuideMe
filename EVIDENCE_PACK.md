@@ -122,6 +122,12 @@ The operator approved the V2 design for Ticket 006 implementation. The native Ho
 
 - [V2 approval](evidence/sessions/S012-desktop-ui/v2-approval.md), [session report](evidence/sessions/S012-desktop-ui/session-report.md), [operator checklist](evidence/sessions/S012-desktop-ui/operator-checklist.md), [test transcript](evidence/sessions/S012-desktop-ui/tests.txt), [authorized scope](evidence/sessions/S012-desktop-ui/prompt.md), and [metadata](evidence/sessions/S012-desktop-ui/metadata.json)
 
+## S012A — Native Home visual correction · PARTIAL
+
+The owner reference governs this correction to Ticket 006. The English Home fits the reference-sized 667 × 653 logical client at 100% text and reflows to one column at 200%. Windows Qt checked 24 layout combinations and keyboard focus. The separate product profile exercised the owned Win32 fixtures. Source and rebuilt package smoke passed. Private screenshots, hashes and QA distribution are indexed in the session report. Independent review and owner visual approval are pending, followed by physical keyboard, Narrator and fluent English, Hindi and Marathi checks. Tickets 002 and 021 remain release gates.
+
+- [Authorized scope](evidence/sessions/S012A-home-visual/prompt.md), [session report](evidence/sessions/S012A-home-visual/session-report.md), [capture harness](evidence/sessions/S012A-home-visual/capture_home.py), [test transcript](evidence/sessions/S012A-home-visual/tests.txt), and [metadata](evidence/sessions/S012A-home-visual/metadata.json)
+
 ## Lifecycle evidence
 
 | Stage | Status | Evidence |
