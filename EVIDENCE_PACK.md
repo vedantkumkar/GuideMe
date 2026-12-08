@@ -98,14 +98,20 @@ Ticket 010 pairs fresh state reads from a continuously selected window. An owned
 
 - [Authorized scope](evidence/sessions/S009-postcondition/prompt.md), [acceptance report](evidence/sessions/S009-postcondition/session-report.md), [test transcript](evidence/sessions/S009-postcondition/tests.txt), and [metadata](evidence/sessions/S009-postcondition/metadata.json)
 
+## S010 — Known wrong-branch recovery
+
+Ticket 011 offers a single navigation instruction for either a recognized controlled Explorer sibling or the Settings System page during the Text size step. A fresh read must verify the return and the original target must be reacquired. The Settings flow passed with an owned Win32 fixture and real UI Automation. Explorer classification passed with controlled doubles. Independent supervisor review passed: 70 product tests, seven measurement tests, source smoke, Git whitespace and evidence hashes. Physical qualification remains open.
+
+- [Authorized scope](evidence/sessions/S010-recovery/prompt.md), [acceptance report](evidence/sessions/S010-recovery/session-report.md), [test transcript](evidence/sessions/S010-recovery/tests.txt), and [metadata](evidence/sessions/S010-recovery/metadata.json)
+
 ## Lifecycle evidence
 
 | Stage | Status | Evidence |
 |---|---|---|
 | Understand | Complete and subsequently reviewed | [Session report](evidence/sessions/S001-understand/session-report.md) |
 | Plan | Complete in S003A/S003B | Approved architecture, amended roadmap and S004 smoke ticket. |
-| Build | In progress | S004 experimental Windows harness, S005 product foundation, S006 privacy controls, S007 Windows observation adapter, S008 reviewed skill loader and reducer, and S009 independent native postconditions. |
-| Test | In progress | S004 through S009 fixture and regression checks are recorded above. The S004 physical smoke gate remains open. |
+| Build | In progress | S004 experimental Windows harness, S005 product foundation, S006 privacy controls, S007 Windows observation adapter, S008 reviewed skill loader and reducer, S009 independent native postconditions, and S010 recovery. |
+| Test | In progress | S004 through S010 fixture and regression checks are recorded above. The S004 physical smoke gate remains open. |
 | Review | Pending | Independent implementation review has yet to occur. |
 | Document | Pending | Discovery documents support Understand. The dedicated product documentation stage remains pending. |
 | Ship | Pending | No published release or hosted product demo. |

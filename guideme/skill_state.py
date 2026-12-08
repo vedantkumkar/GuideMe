@@ -4,8 +4,10 @@ from dataclasses import dataclass, replace
 from enum import Enum, auto
 from uuid import UUID
 
-from guideme.contracts import StateSample
-from guideme.postcondition import finite_time, fresh_sample, matches_after, matches_before
+from guideme.contracts import StateSample, WindowState
+from guideme.postcondition import (
+    RecoveryInstruction, finite_time, fresh_sample, matches_after, matches_before, recovery_for,
+)
 from guideme.skills import Predicate, SkillDefinition, SkillStep, SkillTarget, is_fixture_step
 
 
@@ -15,6 +17,7 @@ class SkillPhase(Enum):
     PAUSED = auto()
     COMPLETE = auto()
     CANCELLED = auto()
+    RECOVERING = auto()
 
 
 class SkillControl(Enum):
@@ -69,6 +72,24 @@ class PostconditionObserved:
 
 
 @dataclass(frozen=True, slots=True)
+class RecoveryRetry:
+    """A learner-requested retry with a new independently authorized read."""
+
+    key: CheckKey
+    after: StateSample
+
+
+@dataclass(frozen=True, slots=True)
+class ObservationUnavailable:
+    """The current native check ended without a sample, including denied reads."""
+
+    key: CheckKey
+
+
+MAX_RECOVERY_ATTEMPTS = 2
+
+
+@dataclass(frozen=True, slots=True)
 class SkillRun:
     """Start with a loader-produced definition and a fresh session generation."""
 
@@ -83,6 +104,7 @@ class SkillRun:
     before: StateSample | None = None
     armed_at: float | None = None
     verify_until: float | None = None
+    recovery_attempts: int = 0
 
     @property
     def current_step(self) -> SkillStep | None:
@@ -92,14 +114,20 @@ class SkillRun:
 
     @property
     def check_key(self) -> CheckKey | None:
-        if self.phase not in (SkillPhase.ACQUIRING, SkillPhase.WAITING):
+        if self.phase not in (SkillPhase.ACQUIRING, SkillPhase.WAITING, SkillPhase.RECOVERING):
             return None
         return CheckKey(self.generation, self.attempt, self.definition.steps[self.step_index].step_id)
+
+    def recovery_instruction(self, now: float) -> RecoveryInstruction | None:
+        if (self.phase is SkillPhase.RECOVERING and fresh_sample(self.before, now)
+                and now < self.verify_until):
+            return recovery_for(self.current_step, self.before)
+        return None
 
 
 def reduce_skill(
     run: SkillRun,
-    reply: StepReady | VerificationResult | PostconditionObserved | None = None,
+    reply: StepReady | VerificationResult | PostconditionObserved | RecoveryRetry | ObservationUnavailable | None = None,
     *,
     control: SkillControl | None = None,
     now: float | None = None,
@@ -119,10 +147,22 @@ def reduce_skill(
     if control is not None:
         return _control(run, control)
 
-    if type(reply) not in (StepReady, VerificationResult, PostconditionObserved) or not _current_key(run, reply.key):
+    if (type(reply) not in (StepReady, VerificationResult, PostconditionObserved, RecoveryRetry, ObservationUnavailable)
+            or not _current_key(run, reply.key)):
         return run
     step = run.definition.steps[run.step_index]
+    if type(reply) is ObservationUnavailable:
+        return _reset_attempt(run, SkillPhase.PAUSED) if not is_fixture_step(step) else run
+    if run.phase is SkillPhase.RECOVERING:
+        if type(reply) in (PostconditionObserved, RecoveryRetry):
+            return _verify_recovery(run, step, reply, now)
+        return run
     if type(reply) is StepReady:
+        # A return proof can only be followed by fresh acquisition in the same window.
+        # Until then, the original action remains disarmed.
+        if (run.phase is SkillPhase.ACQUIRING and run.before is not None
+                and (not _later_sample(run, reply.before, now) or not matches_before(step, reply.before))):
+            return _reset_attempt(run, SkillPhase.PAUSED)
         if (
             run.phase is SkillPhase.ACQUIRING
             and _fresh(run, reply.revision)
@@ -153,7 +193,9 @@ def _control(run: SkillRun, control: SkillControl) -> SkillRun:
         return replace(run, phase=SkillPhase.ACQUIRING) if control is SkillControl.RESUME else run
     if control is SkillControl.PAUSE:
         return _reset_attempt(run, SkillPhase.PAUSED)
-    if control is SkillControl.REPEAT:
+    if control is SkillControl.REPEAT and run.phase is not SkillPhase.RECOVERING:
+        if run.phase is SkillPhase.ACQUIRING and run.before is not None:
+            return replace(run, attempt=run.attempt + 1)
         return _reset_attempt(run, SkillPhase.ACQUIRING)
     return run
 
@@ -177,20 +219,52 @@ def _reset_attempt(run: SkillRun, phase: SkillPhase) -> SkillRun:
                    armed_at=None, verify_until=None)
 
 
+def _later_sample(run: SkillRun, sample: StateSample | None, now: float | None) -> bool:
+    return (fresh_sample(sample, now) and sample.started_at > max(run.armed_at, run.before.received_at)
+            and sample.window_token == run.before.window_token and _fresh(run, sample.revision))
+
+
 def _verify_native(run: SkillRun, step: SkillStep, event: PostconditionObserved, now: float | None) -> SkillRun:
-    before, after = run.before, event.after
-    if (run.phase is not SkillPhase.WAITING or before is None or not fresh_sample(after, now)
-            or now >= run.verify_until or after.started_at <= run.armed_at
-            or after.window_token != before.window_token or not _fresh(run, after.revision)):
+    if run.phase is not SkillPhase.WAITING or run.before is None:
         return run
-    if after.state is before.state:
+    before, after = run.before, event.after
+    if not _later_sample(run, after, now) or now >= run.verify_until:
+        if (type(after) is StateSample and type(after.state) is WindowState
+                and not (matches_before(step, after) or matches_after(step, after))):
+            return _reset_attempt(run, SkillPhase.PAUSED)
+        return run
+    if matches_before(step, after):
         verdict = Verdict.UNCHANGED
     elif matches_after(step, after):
         verdict = Verdict.VERIFIED
+    elif recovery_for(step, after) is not None and run.recovery_attempts < MAX_RECOVERY_ATTEMPTS:
+        return _offer_recovery(run, after, now)
     else:
         verdict = Verdict.UNEXPECTED
     return _verify(run, step, VerificationResult(event.key, before.revision, after.revision, verdict,
                                                  step.after if verdict is Verdict.VERIFIED else None))
+
+
+def _offer_recovery(run: SkillRun, sample: StateSample, now: float) -> SkillRun:
+    return replace(run, phase=SkillPhase.RECOVERING, attempt=run.attempt + 1, last_revision=sample.revision,
+                   before_revision=None, before=sample, armed_at=now, recovery_attempts=run.recovery_attempts + 1)
+
+
+def _verify_recovery(run: SkillRun, step: SkillStep, event: PostconditionObserved | RecoveryRetry,
+                     now: float | None) -> SkillRun:
+    after = event.after
+    if not _later_sample(run, after, now) or now >= run.verify_until:
+        return _reset_attempt(run, SkillPhase.PAUSED)
+    if matches_before(step, after):
+        return replace(_reset_attempt(run, SkillPhase.ACQUIRING), last_revision=after.revision,
+                       before=after, armed_at=now)
+    if after.state is run.before.state:
+        if type(event) is PostconditionObserved:
+            return replace(run, last_revision=after.revision)
+        if run.recovery_attempts < MAX_RECOVERY_ATTEMPTS:
+            return _offer_recovery(run, after, now)
+    # Even a lesson endpoint cannot advance while recovery is active.
+    return replace(_reset_attempt(run, SkillPhase.PAUSED), last_revision=after.revision)
 
 
 def _verify(run: SkillRun, step: SkillStep, result: VerificationResult) -> SkillRun:
@@ -213,4 +287,5 @@ def _verify(run: SkillRun, step: SkillStep, result: VerificationResult) -> Skill
         if result.predicate is not run.definition.terminal_predicate:
             return run
         phase = SkillPhase.COMPLETE
-    return replace(_reset_attempt(run, phase), step_index=run.step_index + 1, last_revision=result.after_revision)
+    return replace(_reset_attempt(run, phase), step_index=run.step_index + 1, last_revision=result.after_revision,
+                   recovery_attempts=0)

@@ -1,0 +1,63 @@
+{
+  "session_id": "S010",
+  "local_date": "2026-12-08",
+  "ticket": "011",
+  "status": "PASS",
+  "human_review": "pending",
+  "baseline": {
+    "branch": "feature/local-development-batch",
+    "commit": "6d92bfb5d96ba029a1637ef6cd7e0e4d348e455d",
+    "working_tree_clean": true
+  },
+  "configuration": {
+    "session_id": "S010",
+    "requested": {
+      "model": "GPT-6.2 Sol",
+      "reasoning_effort": "Medium",
+      "source": "Ticket 011 delegation and roadmap",
+      "mode": "Agent",
+      "active_agents": 1,
+      "parallel_subagents": false,
+      "computer_use": false
+    },
+    "observed": {
+      "model": "gpt-6.2-sol",
+      "reasoning_effort": "medium",
+      "mode": null,
+      "active_agents": 1,
+      "subagents_spawned": 0,
+      "computer_use": false
+    },
+    "model_source": "Codex desktop chat metadata",
+    "rationale": "Ticket 011 adds two fixed recovery edges and a finite retry budget to the existing native evidence and reducer interfaces."
+  },
+  "environment": {
+    "windows_build": 26200,
+    "architecture": "AMD64",
+    "python": "3.11.9",
+    "pyside6_essentials": "6.10.2",
+    "qt_platform": "offscreen"
+  },
+  "automated_tests": {
+    "focused_recovery": {"passed": 7, "failed": 0, "skipped": 0},
+    "focused_native": {"passed": 8, "failed": 0, "skipped": 0},
+    "full": {"passed": 70, "failed": 0, "skipped": 0},
+    "measurement": {"passed": 7, "failed": 0, "skipped": 0},
+    "owned_win32_fixture_test_methods": 8,
+    "native_controlled_settings_recovery_runs": 1,
+    "transcript": "tests.txt"
+  },
+  "source_smoke_exit": 0,
+  "targeted_corrections": [
+    "Focused native run passed 7/8. The one-row fixture navigation hid Accessibility while System was selected. Enlarged the owned fixture so all navigation entries were visible. Focused native rerun passed 8/8.",
+    "First full run passed 69/70. The wrong-branch guard paused on a malformed non-enum state that the existing waiting-step contract discards. Restricted that guard to typed native states and made failed return-state reacquisition pause. Final full rerun passed 70/70."
+  ],
+  "live_explorer_and_settings_windows_exercised": 0,
+  "registered_production_skills": 0,
+  "artifact_sha256": {
+    "prompt.md": "d5c71845f9ca0f00aab293c73305a7251a56fb1813c39f9cfac7763308d98784",
+    "tests.txt": "36aca672e35be05e88ca48b0b7c8ae57dea62799c91e4296174698beeb893d51"
+  },
+  "proposed_next_ticket": "012",
+  "release_gates": ["002", "021"]
+}

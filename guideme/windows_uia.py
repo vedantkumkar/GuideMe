@@ -187,6 +187,11 @@ class Discovery:
     def parent_is(self, stack, node, parent):
         return self.uia.same(self.uia.object(stack, self.walker, GET_PARENT, node), parent)
 
+    def same_parent(self, stack, first, second):
+        left = self.uia.object(stack, self.walker, GET_PARENT, first)
+        right = self.uia.object(stack, self.walker, GET_PARENT, second)
+        return self.uia.same(left, right)
+
     def shown(self, nodes):
         return tuple(node for node in nodes if not self.flag(node, CURRENT_OFFSCREEN))
 

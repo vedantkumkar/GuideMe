@@ -14,6 +14,7 @@ from uuid import uuid4
 
 from guideme.contracts import ControlRole, GuidanceMode, ObservationOutcome, SemanticTarget, WindowState
 from guideme.session import Session
+from guideme.postcondition import RecoveryInstruction
 from guideme.skill_state import PostconditionObserved, SkillPhase, SkillRun, StepReady, reduce_skill
 from guideme.windows_observation import Lease, child_main, decode_reply, decode_state, observe_request
 from guideme.windows_scope import NativeScope, ScopeLost, Surface, WindowEvents, WindowSelection, Windows, api
@@ -27,13 +28,13 @@ def fixture_window(mode):
                  c.c_int, c.c_int, c.c_int, c.c_int, w.HWND, w.HMENU, w.HINSTANCE, c.c_void_p)
     show = api(user, "ShowWindow", w.BOOL, w.HWND, c.c_int)
     main = create(0, "Static", "GuideMe synthetic UIA fixture", 0x00CF0000,
-                  60, 60, 370, 250, None, None, None, None)
+                  60, 60, 370, 295, None, None, None, None)
     if not main:
         raise RuntimeError("Fixture window creation failed.")
 
-    def add(kind, label, index, extra_style=0):
+    def add(kind, label, index, extra_style=0, *, height=27):
         child = create(0, kind, label, 0x50000000 | extra_style, 12, 12 + 34 * index,
-                       260, 27, main, index + 1, None, None)
+                       260, height, main, index + 1, None, None)
         if not child:
             raise RuntimeError("Fixture control creation failed.")
         return child
@@ -41,17 +42,18 @@ def fixture_window(mode):
     if mode == "postcondition":
         c.WinDLL("comctl32").InitCommonControls()
         send = api(user, "SendMessageW", w.LPARAM, w.HWND, w.UINT, w.WPARAM, w.LPARAM)
-        navigation = add("ListBox", "", 0, 0x00010001)  # WS_TABSTOP | LBS_NOTIFY
-        labels = (c.create_unicode_buffer("Accessibility"), c.create_unicode_buffer("Home"))
+        navigation = add("ListBox", "", 0, 0x00010001, height=64)  # WS_TABSTOP | LBS_NOTIFY
+        labels = tuple(c.create_unicode_buffer(label) for label in ("Accessibility", "Home", "System"))
         for label in labels:
             send(navigation, 0x0180, 0, c.addressof(label))  # LB_ADDSTRING
         send(navigation, 0x0186, 0, 0)  # LB_SETCURSEL, direct fixture state mutation
-        overview = add("Button", "Visual effects", 1)
-        target = add("Button", "Text size", 2)
-        heading = add("Static", "Text size", 3)
-        slider = add("msctls_trackbar32", "Text size", 4, 0x00010000)
-        duplicate = add("Static", "Text size", 5)
-        for node in (heading, slider, duplicate):
+        overview = add("Button", "Visual effects", 2)
+        target = add("Button", "Text size", 3)
+        heading = add("Static", "Text size", 4)
+        slider = add("msctls_trackbar32", "Text size", 5, 0x00010000)
+        duplicate = add("Static", "Text size", 6)
+        display = add("Button", "Display", 2)
+        for node in (heading, slider, duplicate, display):
             show(node, 0)
     else:
         if mode != "unknown":
@@ -73,9 +75,9 @@ def fixture_window(mode):
             show(main, 4)
         elif msg.hWnd == main and msg.message == 0x8001 and mode == "postcondition":
             page = msg.wParam
-            send(navigation, 0x0186, int(page == 4), 0)
+            send(navigation, 0x0186, {4: 1, 5: 2}.get(page, 0), 0)
             for node, visible in ((overview, page == 0), (target, page == 0), (heading, page in (1, 2, 3)),
-                                  (slider, page in (2, 3)), (duplicate, page == 3)):
+                                  (slider, page in (2, 3)), (duplicate, page == 3), (display, page == 5)):
                 show(node, 4 if visible else 0)
             print("ready", flush=True)
         else:
@@ -258,6 +260,25 @@ class Win32FixtureTests(TestCase):
         run = reduce_skill(run, PostconditionObserved(run.check_key, unchanged), now=perf_counter())
         self.assertIs(run.phase, SkillPhase.WAITING)
         self.assertEqual(run.last_revision, unchanged.revision)
+
+        self.change_page(process, native.frame.hwnd, 5)
+        wrong_page = observe()
+        self.assertIs(wrong_page.state, WindowState.SETTINGS_SYSTEM_WITH_ACCESSIBILITY)
+        run = reduce_skill(run, PostconditionObserved(run.check_key, wrong_page), now=perf_counter())
+        self.assertIs(run.phase, SkillPhase.RECOVERING)
+        self.assertIs(run.recovery_instruction(perf_counter()), RecoveryInstruction.SELECT_ACCESSIBILITY)
+
+        self.change_page(process, native.frame.hwnd, 0)
+        returned = observe()
+        run = reduce_skill(run, PostconditionObserved(run.check_key, returned), now=perf_counter())
+        self.assertIs(run.phase, SkillPhase.ACQUIRING)
+        self.assertEqual(run.step_index, 0)
+        self.assertIsNone(run.recovery_instruction(perf_counter()))
+        before = observe()
+        now = perf_counter()
+        run = reduce_skill(run, StepReady(run.check_key, before.revision, run.current_step.target,
+                                         run.current_step.before, before, now + 10), now=now)
+        self.assertIs(run.phase, SkillPhase.WAITING)
         self.change_page(process, native.frame.hwnd, 2)
         after = observe()
         self.assertIs(after.state, WindowState.SETTINGS_TEXT_SIZE)

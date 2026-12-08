@@ -39,7 +39,8 @@
           "S006",
           "S007",
           "S008",
-          "S009"
+          "S009",
+          "S010"
         ]
       },
       {
@@ -57,7 +58,8 @@
           "S006",
           "S007",
           "S008",
-          "S009"
+          "S009",
+          "S010"
         ]
       },
       {
@@ -334,6 +336,20 @@
       "prompt": "evidence/sessions/S009-postcondition/prompt.md",
       "commit_range": {
         "start": "7be9755130a6f29228c53a7da0b0cdd60f4eefb9",
+        "end": null
+      }
+    },
+    {
+      "session_id": "S010",
+      "stage": "Build",
+      "prepares_stage": "Test",
+      "status": "PASS",
+      "human_review": "pending",
+      "metadata": "evidence/sessions/S010-recovery/metadata.json",
+      "report": "evidence/sessions/S010-recovery/session-report.md",
+      "prompt": "evidence/sessions/S010-recovery/prompt.md",
+      "commit_range": {
+        "start": "6d92bfb5d96ba029a1637ef6cd7e0e4d348e455d",
         "end": null
       }
     }

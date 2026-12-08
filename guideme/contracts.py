@@ -73,6 +73,8 @@ class WindowState(IntEnum):
     SETTINGS_SYSTEM = 4
     SETTINGS_ACCESSIBILITY = 5
     SETTINGS_TEXT_SIZE = 6
+    EXPLORER_FIXTURE_SIBLING = 7
+    SETTINGS_SYSTEM_WITH_ACCESSIBILITY = 8
 
 
 @dataclass(frozen=True, slots=True)
@@ -92,12 +94,14 @@ class ControlRole(IntEnum):
     BUTTON = 50000
     HYPERLINK = 50005
     LIST_ITEM = 50007
+    LIST = 50008
     SLIDER = 50015
     TAB_ITEM = 50019
     TEXT = 50020
     TOOL_BAR = 50021
     TREE = 50023
     TREE_ITEM = 50024
+    DATA_ITEM = 50029
     SPLIT_BUTTON = 50031
 
 

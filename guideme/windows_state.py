@@ -4,14 +4,19 @@ from contextlib import ExitStack
 
 from guideme.contracts import ControlRole, SemanticTarget, WindowState
 from guideme.windows_scope import ScopeLost, Surface
-from guideme.windows_uia import Ambiguous, Discovery, TARGET_ROLES, automation
+from guideme.windows_uia import Ambiguous, CURRENT_ENABLED, Discovery, TARGET_ROLES, automation
 
 
 SURFACE_STATES = {
-    Surface.EXPLORER: (WindowState.EXPLORER_THIS_PC, WindowState.EXPLORER_LOCAL_DOCUMENTS),
+    Surface.EXPLORER: (WindowState.EXPLORER_THIS_PC, WindowState.EXPLORER_LOCAL_DOCUMENTS,
+                       WindowState.EXPLORER_FIXTURE_SIBLING),
     Surface.SETTINGS: (WindowState.SETTINGS_HOME, WindowState.SETTINGS_SYSTEM,
-                       WindowState.SETTINGS_ACCESSIBILITY, WindowState.SETTINGS_TEXT_SIZE),
+                       WindowState.SETTINGS_ACCESSIBILITY, WindowState.SETTINGS_TEXT_SIZE,
+                       WindowState.SETTINGS_SYSTEM_WITH_ACCESSIBILITY),
 }
+
+_SIBLING = "GuideMe-Sibling-RecoveryFixture"
+_SIBLING_MARKER = "GuideMe-Sibling-Marker-RecoveryFixture.txt"
 
 
 def _named(view, stack, parent, name, roles, *, selected=False):
@@ -25,6 +30,11 @@ def _explorer(view, stack):
     bar = view.sole(view.shown(view.matches(stack, view.root, ((30011, "PART_BreadcrumbBar"),))))
     if bar:
         crumbs = view.shown(view.matches(stack, bar, roles=(ControlRole.SPLIT_BUTTON,)))
+        if len(crumbs) == 3 and all(view.uia.named(node, name)
+                                   for node, name in zip(crumbs, ("This PC", "Documents", _SIBLING))):
+            for node in crumbs:
+                view.require_ancestry(stack, node)
+            return _explorer_sibling(view, stack, crumbs)
         if len(crumbs) != 1:
             return None
         location, = crumbs
@@ -35,8 +45,11 @@ def _explorer(view, stack):
         roles = (ControlRole.TOOL_BAR,)
         pc = _named(view, stack, view.root, "Address: This PC", roles)
         documents = _named(view, stack, view.root, "Address: This PC > Documents", roles)
-        if pc and documents:
+        sibling = _named(view, stack, view.root, f"Address: This PC > Documents > {_SIBLING}", roles)
+        if sum(bool(node) for node in (pc, documents, sibling)) > 1:
             raise Ambiguous
+        if sibling:
+            return _explorer_sibling(view, stack, (sibling,))
         location, at_pc, at_documents = pc or documents, bool(pc), bool(documents)
     if not (at_pc or at_documents):
         return None
@@ -51,6 +64,22 @@ def _explorer(view, stack):
     if at_documents and view.uia.same(local, view.sole(selected)):
         view.require_ancestry(stack, local)
         return WindowState.EXPLORER_LOCAL_DOCUMENTS, (location, local)
+    return None
+
+
+def _explorer_sibling(view, stack, address):
+    local = view.local_documents(stack)
+    selected = _named(view, stack, view.root, "Documents", (ControlRole.TREE_ITEM,), selected=True)
+    if not local or not selected or not view.uia.same(local, selected):
+        return None
+    items = view.sole(view.shown(view.matches(stack, view.root, ((30011, "ItemsView"),), (ControlRole.LIST,))))
+    if not items:
+        return None
+    view.require_ancestry(stack, items)
+    marker = _named(view, stack, items, _SIBLING_MARKER, (ControlRole.LIST_ITEM, ControlRole.DATA_ITEM))
+    this_pc = _named(view, stack, view.root, "This PC", (ControlRole.TREE_ITEM,))
+    if marker and this_pc and view.flag(this_pc, CURRENT_ENABLED) and view.same_parent(stack, this_pc, local):
+        return WindowState.EXPLORER_FIXTURE_SIBLING, (*address, local, items, marker, this_pc)
     return None
 
 
@@ -77,6 +106,9 @@ def _settings(view, stack):
     if system:
         display = _named(view, stack, view.root, "Display", page_roles)
         if display:
+            nav = _named(view, stack, view.root, "Accessibility", nav_roles)
+            if nav and view.flag(nav, CURRENT_ENABLED) and view.same_parent(stack, system, nav):
+                return WindowState.SETTINGS_SYSTEM_WITH_ACCESSIBILITY, (system, display, nav)
             return WindowState.SETTINGS_SYSTEM, (system, display)
     return None
 

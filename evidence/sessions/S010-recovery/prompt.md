@@ -1,0 +1,5 @@
+# S010 authorized scope
+
+Implement GuideMe Ticket 011 only from clean `feature/local-development-batch` at `6d92bfb5d96ba029a1637ef6cd7e0e4d348e455d`. Use GPT-6.2 Sol Medium, one agent and no graphical Computer Use. Add deterministic recovery for a recognized Explorer sibling and wrong Settings page. Require fresh, independent native evidence in the consented window. Pause for unknown, ambiguous, stale, protected or changed-scope states. Limit retries, give cancellation precedence and require a verified return before any ordinary step may advance.
+
+Use controlled fixtures and distinguish native from simulated checks. Run focused tests, the full relevant local suite, source smoke and evidence validation. Record requested and observed configuration and up to two targeted corrections. Stop for quota or unexpected cost, dependencies, privacy or security issues, major scope changes, a required physical operator check or another unresolved blocker. Keep automatic input, new native permissions, production lessons, UI redesign and unrelated work outside scope. Keep Tickets 002 and 021 open. Leave Git and remote publication to the supervisor and stop at Ticket 011.
