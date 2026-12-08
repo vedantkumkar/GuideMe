@@ -3,11 +3,11 @@
 import os
 from dataclasses import replace
 from unittest import TestCase
-from unittest.mock import Mock
+from unittest.mock import Mock, patch
 
 os.environ.setdefault("QT_QPA_PLATFORM", "offscreen")
 
-from PySide6.QtCore import QPoint, QRect, Qt, QTimer
+from PySide6.QtCore import QEvent, QPoint, QRect, Qt, QTimer
 from PySide6.QtGui import QAccessible, QFontDatabase
 from PySide6.QtTest import QTest
 from PySide6.QtWidgets import (
@@ -15,6 +15,7 @@ from PySide6.QtWidgets import (
 )
 
 from guideme.contracts import SessionPhase
+from guideme.home_art import contrast_colors
 from guideme.home_copy import COPY, LANGUAGES
 from guideme.window import GuideMeWindow
 
@@ -63,6 +64,8 @@ class HomeTests(TestCase):
                 self.assertIn(COPY["mic_off"][index], labels)
                 self.assertIn(COPY["access_off"][index], labels)
                 self.assertIn(COPY["practice"][index], labels)
+                self.assertIn(COPY["lessons_off"][index], labels)
+                self.assertIn(COPY["help_off"][index], labels)
                 self.assertIn(COPY["privacy"][index], labels)
                 self.assertEqual(len(window.cards.cards), 3)
                 for key in ("document", "text_size", "bluetooth"):
@@ -128,7 +131,21 @@ class HomeTests(TestCase):
         self.assertIn("background: #ffffff", window.styleSheet())
         self.window_context.assert_not_called()
 
-    def test_native_fonts_reflow_at_two_text_sizes_and_three_viewports(self):
+    def test_system_contrast_overrides_decorative_home_and_uses_system_colors(self):
+        window = self.window
+        system = contrast_colors("#000000", "#ffffff", "#ffff00", "#000000")
+        with patch("guideme.home.windows_contrast_colors", return_value=system):
+            window.changeEvent(QEvent(QEvent.Type.ApplicationPaletteChange))
+        self.assertEqual(window.canvas.colors, system)
+        self.assertEqual(window.mic_button.colors, system)
+        self.assertIn("background: #000000", window.styleSheet())
+        self.assertTrue(all(not shadow.isEnabled() for shadow in window._card_shadows))
+        self.assertFalse(window.mic_button.isEnabled())
+        with patch("guideme.home.windows_contrast_colors", return_value=None):
+            window.changeEvent(QEvent(QEvent.Type.ApplicationPaletteChange))
+        self.assertTrue(window.canvas.colors.decorative)
+
+    def test_native_fonts_reflow_across_viewports_and_text_sizes(self):
         if not {"Segoe UI", "Nirmala UI"}.issubset(QFontDatabase.families()):
             self.skipTest("Requires the Windows Qt platform plugin and installed Windows fonts")
         window = self.window
@@ -145,6 +162,8 @@ class HomeTests(TestCase):
                         self.assertEqual(window.request.font().pointSizeF(), window._base_size * scale)
                         self.assertLessEqual(scroll.widget().width(), scroll.viewport().width())
                         self.assertGreater(scroll.viewport().height(), 0)
+                        self.assertEqual(window.mic_button.width(), 176)
+                        self.assertEqual(window.mic_button.height(), 176)
                         for label in window.findChildren(QLabel):
                             if label.isVisible() and label.wordWrap():
                                 self.assertGreaterEqual(
@@ -152,19 +171,27 @@ class HomeTests(TestCase):
                                 )
                         self.assertFalse(window.session_bar.isVisible())
                         cards = window.cards.cards
-                        if window.cards.columns == 2:
+                        if window.cards.columns == 3:
+                            self.assertEqual(len({card.y() for card in cards}), 1)
+                            self.assertLessEqual(max(card.width() for card in cards)
+                                                 - min(card.width() for card in cards), 1)
+                            self.assertEqual(sorted(card.x() for card in cards), [card.x() for card in cards])
+                        elif window.cards.columns == 2:
                             self.assertEqual(cards[0].y(), cards[1].y())
                             self.assertGreater(cards[1].x(), cards[0].x())
                             self.assertEqual(cards[2].x(), cards[0].x())
                             self.assertGreater(cards[2].y(), cards[0].y())
+                            self.assertEqual(cards[2].geometry().right(), cards[1].geometry().right())
                         else:
                             self.assertEqual(len({card.x() for card in cards}), 1)
                             self.assertEqual(len({card.y() for card in cards}), 3)
-                        if (width, scale) in ((980, 1), (667, 1)):
+                        if (width, scale) == (980, 1):
+                            self.assertEqual(window.cards.columns, 3)
+                        if (width, scale) == (667, 1):
                             self.assertEqual(window.cards.columns, 2)
                         if width == 340 or (width <= 667 and scale == 2):
                             self.assertEqual(window.cards.columns, 1)
-                        if (width, scale) == (980, 1) or (width, scale, language) == (667, 1, 0):
+                        if (width, scale) == (980, 1):
                             self.assertEqual(scroll.verticalScrollBar().maximum(), 0)
                         if width == 340:
                             self.assertGreater(scroll.verticalScrollBar().maximum(), 0)

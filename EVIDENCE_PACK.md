@@ -128,6 +128,12 @@ The owner reference governs this correction to Ticket 006. The English Home fits
 
 - [Authorized scope](evidence/sessions/S012A-home-visual/prompt.md), [session report](evidence/sessions/S012A-home-visual/session-report.md), [capture harness](evidence/sessions/S012A-home-visual/capture_home.py), [test transcript](evidence/sessions/S012A-home-visual/tests.txt), and [metadata](evidence/sessions/S012A-home-visual/metadata.json)
 
+## S012B — Soft-blue Windows Home · PARTIAL
+
+The owner’s supplied reference governs the updated native Home. It has a painted blue background and microphone orb, a combined request field, and three responsive informational cards. The maximized English capture fits at 100% text on the 125% display. Native captures, regression results, and portable QA files are indexed in the session report. The owner approved the [frozen desktop design system](docs/design/GUIDEME-DESIGN-SYSTEM.md). [Independent verification](evidence/sessions/S012B-soft-blue-home/dot-review.md) passed. [Operator-performed accessibility verification](evidence/sessions/S012B-soft-blue-home/operator-verification.md) passed. Tickets 002 and 021 remain release gates.
+
+- [Authorized scope](evidence/sessions/S012B-soft-blue-home/prompt.md), [session report](evidence/sessions/S012B-soft-blue-home/session-report.md), [capture harness](evidence/sessions/S012B-soft-blue-home/capture_home.py), [test transcript](evidence/sessions/S012B-soft-blue-home/tests.txt), and [metadata](evidence/sessions/S012B-soft-blue-home/metadata.json)
+
 ## Lifecycle evidence
 
 | Stage | Status | Evidence |
@@ -136,7 +142,7 @@ The owner reference governs this correction to Ticket 006. The English Home fits
 | Plan | Complete in S003A/S003B | Approved architecture, amended roadmap and S004 smoke ticket. |
 | Build | In progress | S004 experimental Windows harness, S005 product foundation, S006 privacy controls, S007 Windows observation adapter, S008 reviewed skill loader and reducer, S009 independent native postconditions, S010 recovery, and S012 native Home. |
 | Test | In progress | S004 through S010 fixture and regression checks and S012 Qt checks are recorded above. The physical smoke and human accessibility gates remain open. |
-| Review | Pending | Independent implementation review has yet to occur. |
+| Review | In progress | Ticket-level independent checks are recorded, including S012B. The full independent release review remains pending. |
 | Document | Pending | Discovery documents support Understand. The dedicated product documentation stage remains pending. |
 | Ship | Pending | No published release or hosted product demo. |
 | Automate | Pending | No project CI or release workflows executed. |

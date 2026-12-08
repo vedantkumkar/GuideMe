@@ -1,0 +1,5 @@
+# S012B authorized scope
+
+The owner requested the Ticket 006 soft-blue Home refinement from the supplied GuideMe Learning Assistant interface PNG. The brief authorizes a native Qt composition with a wave background, branded access header, language selector and Settings, central microphone orb, integrated text input, three planned lessons, and a privacy footer. Match the visual reference within the supported product behavior. Voice, typed guidance and lessons retain explicit unavailable states. Keep native title chrome, responsive layout, English/Hindi/Marathi, 100% and 200% text, contrast, trusted consent and session controls.
+
+Use one agent with no graphical Computer Use. The requested configuration was GPT-6.2 Sol at High in Agent mode. Compare actual GuideMe client captures with the owner image and use at most two targeted correction cycles. Verify and rebuild the existing Windows one-folder package, supply a complete private portable ZIP, and record evidence. Stop for owner visual approval before physical keyboard, Windows Narrator and fluent language review. Tickets 002 and 021 remain release gates. No Git commit, push or next ticket.

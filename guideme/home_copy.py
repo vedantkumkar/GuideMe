@@ -5,11 +5,15 @@ from guideme.contracts import ObservationOutcome, SessionPhase
 LANGUAGES = ("English", "हिन्दी", "मराठी")
 
 COPY = {
-    "home": ("What would you like to do?", "आज आपको क्या करना है?", "आज तुम्हाला काय करायचे आहे?"),
+    "home": (
+        "What would you like to learn?",
+        "आप क्या सीखना चाहते हैं?",
+        "तुम्हाला काय शिकायचे आहे?",
+    ),
     "subtitle": (
-        "Explore Windows tasks. Typed help is unavailable.",
-        "Windows के काम देखें। लिखकर मदद उपलब्ध नहीं है।",
-        "Windows मधील कामे पाहा. लिहून मदत उपलब्ध नाही.",
+        "I’ll guide you, one step at a time.",
+        "मैं हर कदम पर आपका मार्गदर्शन करूँगा।",
+        "मी तुम्हाला प्रत्येक पावलावर मार्गदर्शन करेन.",
     ),
     "language": ("Guide language", "निर्देशों की भाषा", "सूचनांची भाषा"),
     "settings": ("Settings", "सेटिंग्स", "सेटिंग्ज"),
@@ -34,10 +38,11 @@ COPY = {
         "इस संस्करण में लिखकर मदद नहीं मिल सकती।",
         "या आवृत्तीत लिहून मदत मिळत नाही.",
     ),
-    "practice": (
-        "Practice lessons coming later",
-        "अभ्यास के पाठ बाद में उपलब्ध होंगे",
-        "सरावाचे धडे नंतर उपलब्ध होतील",
+    "practice": ("Practice a task", "किसी काम का अभ्यास करें", "एखाद्या कामाचा सराव करा"),
+    "lessons_off": (
+        "Lessons unavailable",
+        "अभ्यास के पाठ उपलब्ध नहीं हैं",
+        "सरावाचे धडे उपलब्ध नाहीत",
     ),
     "document": ("Find a document", "दस्तावेज़ ढूँढें", "दस्तऐवज शोधा"),
     "document_detail": (
@@ -58,9 +63,9 @@ COPY = {
         "सेटिंग्जमध्ये Bluetooth शोधा.",
     ),
     "privacy": (
-        "GuideMe only checks a window with your permission.",
-        "GuideMe आपकी अनुमति से ही किसी विंडो की जाँच करता है।",
-        "GuideMe तुमच्या परवानगीनेच विंडो तपासते.",
+        "You’re always in control of your computer.",
+        "अपने कंप्यूटर का नियंत्रण हमेशा आपके हाथ में है।",
+        "तुमच्या संगणकाचे नियंत्रण नेहमी तुमच्याच हातात आहे.",
     ),
     "access_off": ("Window access off", "विंडो देखना बंद है", "विंडो पाहणे बंद आहे"),
     "access_on": (

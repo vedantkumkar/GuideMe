@@ -44,7 +44,8 @@
           "S009",
           "S010",
           "S012",
-          "S012A"
+          "S012A",
+          "S012B"
         ]
       },
       {
@@ -65,14 +66,16 @@
           "S009",
           "S010",
           "S012",
-          "S012A"
+          "S012A",
+          "S012B"
         ]
       },
       {
         "name": "Review",
         "status": "in_progress",
         "evidence_sessions": [
-          "S005A"
+          "S005A",
+          "S012B"
         ]
       },
       {
@@ -414,6 +417,21 @@
         "start": "f3997e66cb631e1c6d02a17aa86ca3900860d372",
         "end": null
       }
+    },
+    {
+      "session_id": "S012B",
+      "stage": "Build",
+      "prepares_stage": "Test",
+      "status": "COMPLETE",
+      "human_review": "approved",
+      "metadata": "evidence/sessions/S012B-soft-blue-home/metadata.json",
+      "report": "evidence/sessions/S012B-soft-blue-home/session-report.md",
+      "prompt": "evidence/sessions/S012B-soft-blue-home/prompt.md",
+      "commit_range": {
+        "start": "85af2efcd667093ecc60e2f55d80f21620d8afd2",
+        "end": null
+      },
+      "operator_verification": "evidence/sessions/S012B-soft-blue-home/operator-verification.md"
     }
   ]
 }

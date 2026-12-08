@@ -1,47 +1,20 @@
 """Native presentation for GuideMe's Home and accessibility settings."""
 
-from PySide6.QtCore import QRectF, QSize, Qt
+from PySide6.QtCore import QEvent, QPointF, QSize, Qt
 from PySide6.QtGui import (
-    QAccessible, QAccessibleAnnouncementEvent, QFont, QFontDatabase, QIcon, QPainter, QPixmap,
+    QAccessible, QAccessibleAnnouncementEvent, QColor, QFont, QFontDatabase, QIcon,
 )
-from PySide6.QtSvg import QSvgRenderer
 from PySide6.QtWidgets import (
     QApplication, QBoxLayout, QCheckBox, QComboBox, QDialog, QFrame, QGridLayout, QHBoxLayout,
-    QLabel, QLineEdit, QPushButton, QScrollArea, QSizePolicy, QVBoxLayout, QWidget,
+    QGraphicsDropShadowEffect, QLabel, QLineEdit, QPushButton, QScrollArea, QSizePolicy, QVBoxLayout, QWidget,
 )
 
 from guideme.contracts import GuidanceState, SessionPhase
+from guideme.home_art import (
+    HomeCanvas, HomeColors, HomeComboBox, MicrophoneOrb, brand_pixmap, contrast_colors,
+    home_style, icon_pixmap, windows_contrast_colors,
+)
 from guideme.home_copy import COPY, LANGUAGES, PAUSED_STATUS, SESSION_STATUS
-
-
-# Local line art, drawn on a shared 24 × 24 grid.
-ICONS = {
-    "mic": '<rect x="9" y="3" width="6" height="11" rx="3"/>'
-           '<path d="M5.5 11a6.5 6.5 0 0 0 13 0M12 17.5V21m-3 0h6"/>',
-    "brand": '<path d="M8 13V5.5a1.5 1.5 0 0 1 3 0V11l1.4-1a2 2 0 0 1 1.7-.3l4 1.1a2 2 0 0 1 1.4 2.2l-.8 5.2a3 3 0 0 1-3 2.5H11a3 3 0 0 1-2.4-1.2l-4-5a1.6 1.6 0 0 1 2.2-2.3L8 13z"/>',
-    "shield": '<path d="M12 2.5 20 6v5c0 5-3 8.4-8 10.5C7 19.4 4 16 4 11V6z"/>',
-    "gear": '<circle cx="12" cy="12" r="3"/>'
-            '<path d="m10 3-.6 2.1-1.6.9-2.1-.5-2 3.4 1.5 1.6v1.9l-1.5 1.6 2 3.4 2.1-.5 1.6.9.6 2.2h4l.6-2.2 1.6-.9 2.1.5 2-3.4-1.5-1.6v-1.9l1.5-1.6-2-3.4-2.1.5-1.6-.9L14 3z"/>',
-    "arrow": '<path d="M4 12h15m-6-6 6 6-6 6"/>',
-    "document": '<path d="M3 6a1 1 0 0 1 1-1h5l2 2h9a1 1 0 0 1 1 1v10a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1z"/>',
-    "text_size": '<path d="M2 19l4-10 4 10m-6.5-3.5h5M11 19l5-14 6 14m-9-5h6"/>',
-    "bluetooth": '<path d="m6 6 12 12-6 4V2l6 4L6 18"/>',
-}
-
-
-def icon_pixmap(name: str, color: str, size: int) -> QPixmap:
-    svg = (
-        '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">'
-        f'<g fill="none" stroke="{color}" stroke-width="1.75" '
-        f'stroke-linecap="round" stroke-linejoin="round">{ICONS[name]}</g></svg>'
-    )
-    pixmap = QPixmap(size * 2, size * 2)
-    pixmap.setDevicePixelRatio(2)
-    pixmap.fill(Qt.GlobalColor.transparent)
-    renderer = QSvgRenderer(svg.encode("ascii"))
-    with QPainter(pixmap) as painter:
-        renderer.render(painter, QRectF(0, 0, size, size))
-    return pixmap
 
 
 class AdaptiveRow(QWidget):
@@ -76,9 +49,7 @@ class LessonGrid(QWidget):
         super().__init__(parent)
         self.grid = QGridLayout(self)
         self.grid.setContentsMargins(0, 0, 0, 0)
-        self.grid.setSpacing(8)
-        self.grid.setColumnStretch(0, 1)
-        self.grid.setColumnStretch(1, 1)
+        self.grid.setSpacing(14)
         self.cards = []
         self.columns = 0
 
@@ -90,12 +61,27 @@ class LessonGrid(QWidget):
         super().resizeEvent(event)
 
     def reflow(self) -> None:
-        columns = 2 if self.width() >= 21 * self.fontMetrics().height() else 1
+        spacing = self.grid.spacing()
+        card_width = max(280, 12 * self.fontMetrics().height())
+        columns = min(3, max(1, (self.width() + spacing) // (card_width + spacing)))
         if columns == self.columns:
             return
         self.columns = columns
+        for column in range(3):
+            self.grid.setColumnStretch(column, int(column < columns))
         for index, card in enumerate(self.cards):
-            self.grid.addWidget(card, index // columns, index % columns, 1, 3 - columns)
+            row, column = divmod(index, columns)
+            span = 2 if index == 2 and columns == 2 else 1
+            self.grid.addWidget(card, row, column, 1, span)
+
+
+class WrappingLabel(QLabel):
+    """Prefer one line when space allows while retaining Qt's wrapped minimum."""
+
+    def sizeHint(self) -> QSize:
+        hint = super().sizeHint()
+        hint.setWidth(max(hint.width(), self.fontMetrics().horizontalAdvance(self.text()) + 2))
+        return hint
 
 
 def centered(widget: QWidget) -> QHBoxLayout:
@@ -112,12 +98,15 @@ class GuideMeHome(QWidget):
         super().__init__()
         self.setObjectName("guideMe")
         self.setWindowTitle("GuideMe")
-        self.resize(760, 740)
+        self.resize(1080, 740)
         self.setMinimumSize(340, 350)
         self._base_size = max(13.5, QApplication.font().pointSizeF())
         self._labels = []
         self._art = {}
+        self._card_shadows = []
         self._high_contrast = False
+        self._window_access_active = False
+        self._system_contrast = windows_contrast_colors()
         installed = set(QFontDatabase.families())
         self._latin = next(
             (name for name in ("Segoe UI Variable", "Segoe UI Variable Text", "Segoe UI")
@@ -135,139 +124,84 @@ class GuideMeHome(QWidget):
         scroll.setHorizontalScrollBarPolicy(Qt.ScrollBarPolicy.ScrollBarAlwaysOff)
         scroll.setFocusPolicy(Qt.FocusPolicy.NoFocus)
         layout.addWidget(scroll, 1)
-        viewport = QWidget()
-        viewport.setObjectName("paper")
-        scroll.setWidget(viewport)
-        center = QVBoxLayout(viewport)
-        center.setContentsMargins(0, 0, 0, 0)
-        center.setSpacing(0)
+
+        self.canvas = HomeCanvas()
+        scroll.setWidget(self.canvas)
+        page = QVBoxLayout(self.canvas)
+        page.setContentsMargins(0, 0, 0, 0)
+        page.setSpacing(0)
+        page.addWidget(self._build_header())
+        page.addStretch(1)
+
         body = QWidget()
-        body.setMaximumWidth(936)
+        body.setMaximumWidth(1328)
         body.setSizePolicy(QSizePolicy.Policy.Expanding, QSizePolicy.Policy.Preferred)
         content = QVBoxLayout(body)
-        content.setContentsMargins(20, 12, 20, 10)
-        content.setSpacing(6)
-
-        header = QWidget()
-        header.setObjectName("header")
-        header_layout = QHBoxLayout(header)
-        header_layout.setContentsMargins(16, 4, 16, 4)
-        self.header_row = AdaptiveRow(header)
-        header_layout.addWidget(self.header_row)
-        brand = QWidget()
-        brand_layout = QHBoxLayout(brand)
-        brand_layout.setContentsMargins(0, 0, 0, 0)
-        brand_layout.setSpacing(8)
-        self.brand_icon = QLabel()
-        self.brand_icon.setObjectName("brandIcon")
-        self.brand_icon.setFixedSize(32, 32)
-        self.brand_icon.setAlignment(Qt.AlignmentFlag.AlignCenter)
-        brand_layout.addWidget(self.brand_icon)
-        self.wordmark = self._label()
-        self.wordmark.setText("GuideMe")
-        self.wordmark.setWordWrap(False)
-        self.wordmark.setObjectName("wordmark")
-        brand_layout.addWidget(self.wordmark, 1)
-        self.header_row.row.addWidget(brand, 1)
-        access_group = QWidget()
-        access_layout = QHBoxLayout(access_group)
-        access_layout.setContentsMargins(0, 0, 0, 0)
-        access_layout.setSpacing(6)
-        self.shield_icon = QLabel()
-        access_layout.addWidget(self.shield_icon)
-        self.access = self._label()
-        self.access.setObjectName("access")
-        access_layout.addWidget(self.access, 1)
-        access_group.setMinimumWidth(138)
-        self.header_row.row.addWidget(access_group)
-        self.settings_button = QPushButton()
-        self.settings_button.setObjectName("settings")
-        access_layout.addWidget(self.settings_button)
-        center.addWidget(header)
-        center.addLayout(centered(body))
+        content.setContentsMargins(20, 24, 20, 24)
+        content.setSpacing(10)
 
         self.title = self._label("home", centered=True)
-        content.addWidget(self.title)
-        subtitle = self._label("subtitle", centered=True)
-        subtitle.setObjectName("secondary")
-        content.addWidget(subtitle)
-        content.addSpacing(4)
-        self.mic_button = QPushButton()
-        self.mic_button.setObjectName("mic")
+        self.subtitle = self._label("subtitle", centered=True)
+        self.subtitle.setObjectName("secondary")
+        hero = QVBoxLayout()
+        hero.setSpacing(2)
+        hero.addWidget(self.title)
+        hero.addWidget(self.subtitle)
+        content.addLayout(hero)
+        self.mic_button = MicrophoneOrb()
         self.mic_button.setEnabled(False)
         content.addWidget(self.mic_button, 0, Qt.AlignmentFlag.AlignHCenter)
-        voice_status = self._label("mic_off", centered=True)
-        voice_status.setObjectName("secondary")
-        content.addWidget(voice_status)
-        content.addSpacing(4)
+        self.voice_status = self._label("mic_off", centered=True)
+        self.voice_status.setObjectName("secondary")
+        content.addWidget(self.voice_status)
+        content.addLayout(centered(self._build_request()))
 
-        form = QWidget()
-        form.setObjectName("requestGroup")
-        form_layout = QHBoxLayout(form)
-        form_layout.setContentsMargins(6, 4, 4, 4)
-        form_layout.setSpacing(4)
-        self.request_label = self._label("ask")
-        self.request_label.setObjectName("secondary")
-        self.request = QLineEdit()
-        self.request.setSizePolicy(QSizePolicy.Policy.Ignored, QSizePolicy.Policy.Fixed)
-        self.request_label.setBuddy(self.request)
-        self.find_button = QPushButton()
-        self.find_button.setObjectName("find")
-        form_layout.addWidget(self.request, 1)
-        form_layout.addWidget(self.find_button)
-        self.feedback = self._label("help_off")
-        self.feedback.setObjectName("secondary")
-        self.feedback.hide()
-        content.addWidget(self.request_label)
-        content.addWidget(form)
-        content.addWidget(self.feedback)
-        content.addSpacing(4)
+        content.addSpacing(8)
+        self.practice_row = AdaptiveRow(body)
+        self.practice = self._label("practice", prefer_single_line=True)
+        self.practice_row.row.addWidget(self.practice)
+        availability = QWidget()
+        availability.setObjectName("lessonStatus")
+        availability_layout = QHBoxLayout(availability)
+        availability_layout.setContentsMargins(12, 4, 12, 4)
+        self.lesson_status = self._label("lessons_off", prefer_single_line=True)
+        self.lesson_status.setObjectName("secondary")
+        availability_layout.addWidget(self.lesson_status)
+        self.practice_row.row.addWidget(availability)
+        self.practice_row.row.addStretch(1)
+        content.addWidget(self.practice_row)
 
-        self.practice = self._label("practice")
-        content.addWidget(self.practice)
         self.cards = LessonGrid(body)
         for name in ("document", "text_size", "bluetooth"):
-            card = QWidget()
-            card.setObjectName("lesson")
-            card_layout = QVBoxLayout(card)
-            card_layout.setContentsMargins(12, 6, 12, 6)
-            card_layout.setSpacing(2)
-            art = QLabel()
-            self._art[name] = art
-            card_title = self._label(name)
-            card_title.setObjectName("lessonTitle")
-            card_layout.addWidget(art)
-            card_layout.addWidget(card_title)
-            detail = self._label(f"{name}_detail")
-            detail.setObjectName("secondary")
-            card_layout.addWidget(detail)
-            card_layout.addStretch()
-            self.cards.cards.append(card)
+            self.cards.cards.append(self._build_card(name))
         content.addWidget(self.cards)
 
-        divider = QFrame()
-        divider.setObjectName("divider")
-        divider.setFixedHeight(1)
-        content.addSpacing(2)
-        content.addWidget(divider)
-        language_row = AdaptiveRow(body)
-        self.language_row = language_row
-        language_label = self._label("language")
-        self.language = QComboBox()
-        self.language.addItems(LANGUAGES)
-        self.language.setSizeAdjustPolicy(QComboBox.SizeAdjustPolicy.AdjustToContents)
-        language_label.setBuddy(self.language)
-        language_row.row.addWidget(language_label, 1)
-        language_row.row.addWidget(self.language)
-        content.addWidget(language_row)
-        privacy = self._label("privacy", centered=True)
+        content.addSpacing(10)
+        footer = QHBoxLayout()
+        footer.setSpacing(12)
+        dividers = [QFrame(), QFrame()]
+        for divider in dividers:
+            divider.setObjectName("divider")
+            divider.setFixedHeight(1)
+        self.privacy_icon = QLabel()
+        privacy = self._label("privacy", centered=True, prefer_single_line=True)
         privacy.setObjectName("secondary")
-        content.addWidget(privacy)
-        center.addStretch()
+        privacy_group = QWidget()
+        privacy_layout = QHBoxLayout(privacy_group)
+        privacy_layout.setContentsMargins(0, 0, 0, 0)
+        privacy_layout.setSpacing(8)
+        privacy_layout.addWidget(self.privacy_icon)
+        privacy_layout.addWidget(privacy)
+        footer.addWidget(dividers[0], 1)
+        footer.addWidget(privacy_group)
+        footer.addWidget(dividers[1], 1)
+        content.addLayout(footer)
+        page.addLayout(centered(body))
+        page.addStretch(2)
 
         self.session_bar = QWidget()
         self.session_bar.setObjectName("sessionBar")
-        self.session_bar.setMaximumWidth(936)
+        self.session_bar.setMaximumWidth(1288)
         bar = QVBoxLayout(self.session_bar)
         bar.setContentsMargins(12, 8, 12, 8)
         bar.setSpacing(4)
@@ -286,7 +220,7 @@ class GuideMeHome(QWidget):
         layout.addLayout(centered(self.session_bar))
         self.session_bar.hide()
 
-        tab_order = (self.settings_button, self.request, self.find_button, self.language,
+        tab_order = (self.language, self.settings_button, self.request, self.find_button,
                      self.repeat_button, self.pause_button, self.stop_button)
         for first, second in zip(tab_order, tab_order[1:]):
             QWidget.setTabOrder(first, second)
@@ -298,8 +232,117 @@ class GuideMeHome(QWidget):
         self._translate()
         self._apply_style()
 
-    def _label(self, key: str | None = None, *, centered: bool = False) -> QLabel:
-        label = QLabel()
+    def _build_header(self) -> QWidget:
+        header = QWidget()
+        header.setObjectName("header")
+        header_layout = QHBoxLayout(header)
+        header_layout.setContentsMargins(22, 8, 22, 8)
+        self.header_row = AdaptiveRow(header)
+        self.header_row.setMaximumWidth(1392)
+        header_layout.addLayout(centered(self.header_row))
+
+        brand = QWidget()
+        brand_layout = QHBoxLayout(brand)
+        brand_layout.setContentsMargins(0, 0, 0, 0)
+        brand_layout.setSpacing(8)
+        self.brand_icon = QLabel()
+        self.brand_icon.setFixedSize(42, 42)
+        brand_layout.addWidget(self.brand_icon)
+        self.wordmark = self._label()
+        self.wordmark.setText("GuideMe")
+        self.wordmark.setWordWrap(False)
+        self.wordmark.setObjectName("wordmark")
+        brand_layout.addWidget(self.wordmark, 1)
+        self.header_row.row.addWidget(brand)
+
+        access_group = QWidget()
+        access_group.setObjectName("accessPill")
+        access_layout = QHBoxLayout(access_group)
+        access_layout.setContentsMargins(12, 4, 12, 4)
+        access_layout.setSpacing(6)
+        self.shield_icon = QLabel()
+        access_layout.addWidget(self.shield_icon)
+        self.access = self._label(prefer_single_line=True)
+        access_layout.addWidget(self.access)
+        self.header_row.row.addWidget(access_group)
+        self.header_row.row.addStretch(1)
+
+        self.language = HomeComboBox()
+        self.language.setObjectName("guideLanguage")
+        self.language.addItems(LANGUAGES)
+        self.language.setSizeAdjustPolicy(QComboBox.SizeAdjustPolicy.AdjustToContents)
+        self.header_row.row.addWidget(self.language)
+        self.settings_button = self._button("settings")
+        self.settings_button.setObjectName("settings")
+        self.header_row.row.addWidget(self.settings_button)
+        return header
+
+    def _build_request(self) -> QWidget:
+        request_area = QWidget()
+        request_area.setMaximumWidth(824)
+        request_layout = QVBoxLayout(request_area)
+        request_layout.setContentsMargins(0, 0, 0, 0)
+        request_layout.setSpacing(4)
+        self.request_label = self._label("ask")
+        self.request_label.setObjectName("secondary")
+        request_layout.addWidget(self.request_label)
+
+        form = QWidget()
+        form.setObjectName("requestGroup")
+        form_layout = QHBoxLayout(form)
+        form_layout.setContentsMargins(14, 4, 5, 4)
+        form_layout.setSpacing(6)
+        self.chat_icon = QLabel()
+        form_layout.addWidget(self.chat_icon)
+        self.request = QLineEdit()
+        self.request.setSizePolicy(QSizePolicy.Policy.Ignored, QSizePolicy.Policy.Fixed)
+        self.request_label.setBuddy(self.request)
+        form_layout.addWidget(self.request, 1)
+        self.find_button = QPushButton()
+        self.find_button.setObjectName("find")
+        self.find_button.setFixedSize(48, 44)
+        form_layout.addWidget(self.find_button)
+        request_layout.addWidget(form)
+        self.feedback = self._label("help_off", centered=True)
+        self.feedback.setObjectName("secondary")
+        request_layout.addWidget(self.feedback)
+        return request_area
+
+    def _build_card(self, name: str) -> QWidget:
+        wrapper = QWidget()
+        shadow_space = QVBoxLayout(wrapper)
+        shadow_space.setContentsMargins(3, 2, 3, 6)
+        card = QWidget()
+        shadow_space.addWidget(card)
+        card.setObjectName("lesson")
+        card.setMinimumHeight(112)
+        card_layout = QHBoxLayout(card)
+        card_layout.setContentsMargins(16, 14, 16, 14)
+        card_layout.setSpacing(14)
+        art = QLabel()
+        self._art[name] = art
+        card_layout.addWidget(art, 0, Qt.AlignmentFlag.AlignVCenter)
+        copy = QVBoxLayout()
+        copy.setSpacing(2)
+        copy.addStretch(1)
+        title = self._label(name)
+        title.setObjectName("lessonTitle")
+        copy.addWidget(title)
+        detail = self._label(f"{name}_detail")
+        detail.setObjectName("secondary")
+        copy.addWidget(detail)
+        copy.addStretch(1)
+        card_layout.addLayout(copy, 1)
+        shadow = QGraphicsDropShadowEffect(
+            card, blurRadius=16, offset=QPointF(0, 4), color=QColor("#29185996"),
+        )
+        card.setGraphicsEffect(shadow)
+        self._card_shadows.append(shadow)
+        return wrapper
+
+    def _label(self, key: str | None = None, *, centered: bool = False,
+               prefer_single_line: bool = False) -> QLabel:
+        label = WrappingLabel() if prefer_single_line else QLabel()
         label.setTextFormat(Qt.TextFormat.PlainText)
         label.setWordWrap(True)
         if centered:
@@ -325,7 +368,6 @@ class GuideMeHome(QWidget):
         self.find_button.setAccessibleName(self._text("find"))
         self.find_button.setToolTip(self._text("find"))
         self.settings_button.setAccessibleName(self._text("settings"))
-        self.settings_button.setToolTip(self._text("settings"))
         self.mic_button.setAccessibleName(self._text("voice"))
         self.mic_button.setAccessibleDescription(self._text("mic_off"))
         self.repeat_button.setAccessibleName(self._text("repeat_instruction"))
@@ -346,28 +388,40 @@ class GuideMeHome(QWidget):
             for widget in self.findChildren(widget_type):
                 widget.setFont(font)
         for label, factor in (
-            (self.title, 1.75 if scale == 1 else 1.35),
-            (self.practice, 1.06),
-            (self.wordmark, 1.16),
+            (self.title, 1.9 if scale == 1 else 1.45),
+            (self.practice, 1.24),
+            (self.wordmark, 1.48 if scale == 1 else 1.15),
         ):
             heading = QFont(font)
             heading.setBold(True)
             heading.setPointSizeF(font.pointSizeF() * factor)
             label.setFont(heading)
+        for label in self.findChildren(QLabel, "lessonTitle"):
+            title_font = QFont(font)
+            title_font.setBold(True)
+            title_font.setPointSizeF(font.pointSizeF() * 1.08)
+            label.setFont(title_font)
+        for label in (self.voice_status, self.lesson_status, self.feedback):
+            detail_font = QFont(font)
+            detail_font.setPointSizeF(font.pointSizeF() * .94)
+            label.setFont(detail_font)
         self.request_label.setVisible(scale == 2)
+        longest_language = max(self.language.fontMetrics().horizontalAdvance(name) for name in LANGUAGES)
+        self.language.setMinimumWidth(longest_language + 92)
         self.request.setPlaceholderText(self._text("ask_short") if scale == 1 else "")
-        for row in (self.header_row, self.cards, self.language_row, self.session_actions):
+        for row in (self.header_row, self.cards, self.practice_row, self.session_actions):
             row.reflow()
 
     def _show_help_status(self) -> None:
         # Home has no request provider. Leave the learner's text in the editor.
-        self.feedback.show()
         self.request.setFocus(Qt.FocusReason.OtherFocusReason)
         self._announce(self.feedback)
 
     def present_session(self, state: GuidanceState) -> None:
         active = state.phase is SessionPhase.OBSERVING
+        self._window_access_active = active
         self.access.setText(self._text("access_on" if active else "access_off"))
+        self.shield_icon.setPixmap(self._access_icons[active])
         pause_had_focus = self.pause_button.hasFocus()
         stop_had_focus = self.stop_button.hasFocus()
         self.pause_button.setEnabled(active)
@@ -395,9 +449,13 @@ class GuideMeHome(QWidget):
         dialog.setWindowTitle(self._text("settings"))
         dialog.setObjectName("readingSettings")
         layout = QVBoxLayout(dialog)
+        layout.setContentsMargins(24, 22, 24, 22)
+        layout.setSpacing(12)
+        dialog.setMinimumWidth(350)
         label = self._label()
         label.setText(self._text("size"))
-        scale = QComboBox()
+        scale = HomeComboBox()
+        scale.set_colors(self.canvas.colors)
         scale.addItems(["100%", "200%"])
         scale.setAccessibleName(self._text("size"))
         scale.setCurrentIndex(int(self.property("textScale") == 2))
@@ -423,82 +481,52 @@ class GuideMeHome(QWidget):
         self._high_contrast = high_contrast
         self._apply_style()
 
+    def changeEvent(self, event) -> None:
+        super().changeEvent(event)
+        if event.type() in (QEvent.Type.ApplicationPaletteChange, QEvent.Type.ThemeChange) and hasattr(self, "canvas"):
+            system_contrast = windows_contrast_colors()
+            if system_contrast != self._system_contrast:
+                self._system_contrast = system_contrast
+                self._apply_style()
+
     def _apply_style(self) -> None:
-        if self._high_contrast:
-            paper, surface, ink, secondary = "#ffffff", "#ffffff", "#000000", "#000000"
-            green, line, tint, focus = "#000000", "#000000", "#ffffff", "#003890"
-            pressed, hover = "#003890", "#003890"
-        else:
-            paper, surface, ink, secondary = "#F4F6F7", "#FFFFFF", "#18352D", "#61716B"
-            green, line, tint, focus = "#164E43", "#D7E0DB", "#E0ECE6", "#164E43"
-            pressed, hover = "#18352D", "#216457"
-        self.setStyleSheet(f"""
-            QWidget#guideMe, QWidget#paper {{ background: {paper}; }}
-            QDialog#readingSettings {{ background: {surface}; }}
-            QLabel {{ color: {ink}; }}
-            QLabel#secondary {{ color: {secondary}; }}
-            QLabel#wordmark {{ color: {green}; }}
-            QLabel#brandIcon {{ background: {green}; border-radius: 9px; }}
-            QLabel#lessonTitle {{ font-weight: bold; }}
-            QWidget#header {{
-                background: {surface}; border-bottom: 1px solid {line};
-            }}
-            QWidget#sessionBar {{
-                background: {surface}; border: 1px solid {line}; border-radius: 8px;
-            }}
-            QWidget#lesson, QWidget#requestGroup {{
-                background: {surface}; border: 1px solid {line}; border-radius: 12px;
-            }}
-            QWidget#requestGroup {{ border-color: {secondary}; }}
-            QFrame#divider {{ background: {line}; }}
-            QLineEdit, QComboBox, QPushButton, QCheckBox {{
-                min-height: 40px; min-width: 32px;
-                padding: 0 8px; color: {ink}; background: {surface};
-                border: 2px solid {secondary}; border-radius: 8px;
-            }}
-            QLineEdit {{
-                border-color: {surface}; padding: 0 6px; placeholder-text-color: {secondary};
-            }}
-            QPushButton#settings {{ border-color: {surface}; }}
-            QPushButton#settings, QPushButton#find {{ min-width: 40px; padding: 0; }}
-            QPushButton#find, QPushButton#stop:enabled {{
-                background: {green}; color: white; border-color: {green};
-            }}
-            QPushButton:hover:enabled, QComboBox:hover, QCheckBox:hover {{
-                background: {tint}; border-color: {green};
-            }}
-            QPushButton#settings:pressed {{ background: {tint}; border: 3px solid {green}; }}
-            QPushButton:pressed, QComboBox:on, QCheckBox:pressed {{
-                background: {tint}; border-color: {focus};
-            }}
-            QPushButton#find:hover, QPushButton#stop:hover:enabled {{ background: {hover}; }}
-            QPushButton#find:pressed, QPushButton#stop:pressed:enabled {{ background: {pressed}; }}
-            QPushButton:disabled {{ color: {secondary}; background: {paper}; border-color: {line}; }}
-            QLineEdit:focus, QComboBox:focus, QPushButton:focus, QCheckBox:focus {{
-                border: 2px solid {focus}; border-bottom-width: 4px;
-            }}
-            QPushButton#settings:focus {{ border: 2px solid {focus}; border-bottom-width: 4px; }}
-            QPushButton#find:focus, QPushButton#stop:focus:enabled {{
-                border: 2px solid white; border-bottom-width: 4px;
-            }}
-            QLineEdit {{ selection-background-color: {focus}; selection-color: white; }}
-            QPushButton#mic:disabled {{
-                background: {green}; border: 9px solid {tint}; border-radius: 46px; padding: 0;
-            }}
-        """)
-        self.brand_icon.setPixmap(icon_pixmap("brand", "#ffffff", 22))
-        self.shield_icon.setPixmap(icon_pixmap("shield", green, 19))
-        for button, name, color in (
-            (self.settings_button, "gear", green), (self.find_button, "arrow", "#ffffff"),
-        ):
-            button.setFixedSize(44, 44)
-            button.setIcon(QIcon(icon_pixmap(name, color, 22)))
-            button.setIconSize(QSize(22, 22))
+        colors = self._system_contrast or (contrast_colors() if self._high_contrast else HomeColors())
+        self.canvas.colors = colors
+        self.canvas.update()
+        self.mic_button.colors = colors
+        self.setStyleSheet(home_style(colors))
+        self.mic_button.setFixedSize(176, 176)
+        brand = brand_pixmap(colors.ink, colors.surface, colors.decorative)
+        self.brand_icon.setPixmap(brand)
+        self.setWindowIcon(QIcon(brand))
+        self._access_icons = {
+            False: icon_pixmap("access_off", colors.muted, 21),
+            True: icon_pixmap("shield", colors.brand, 21),
+        }
+        self.shield_icon.setPixmap(self._access_icons[self._window_access_active])
+        self.privacy_icon.setPixmap(icon_pixmap("shield", colors.teal, 23))
+        self.chat_icon.setPixmap(icon_pixmap("chat", colors.muted, 25))
+        self.settings_button.setIcon(QIcon(icon_pixmap("gear", colors.brand, 23)))
+        self.settings_button.setIconSize(QSize(23, 23))
+        self.find_button.setIcon(QIcon(icon_pixmap("arrow", colors.action_ink, 23)))
+        self.find_button.setIconSize(QSize(23, 23))
+        for combo in self.findChildren(HomeComboBox):
+            combo.set_colors(colors)
+        globe = QIcon(icon_pixmap("globe", colors.muted, 20))
+        self.language.setIconSize(QSize(20, 20))
+        for index in range(self.language.count()):
+            self.language.setItemIcon(index, globe)
         mic = QIcon()
-        glyph = icon_pixmap("mic", "#ffffff", 42)
-        mic.addPixmap(glyph, QIcon.Mode.Disabled)
-        self.mic_button.setFixedSize(92, 92)
+        mic.addPixmap(icon_pixmap("mic", colors.action_ink, 52), QIcon.Mode.Disabled)
         self.mic_button.setIcon(mic)
-        self.mic_button.setIconSize(QSize(42, 42))
+        self.mic_button.setIconSize(QSize(52, 52))
+        accents = {
+            "document": (colors.brand, "#d7f2fb"),
+            "text_size": (colors.teal, "#ddf4f3"),
+            "bluetooth": (colors.brand, "#deedfd"),
+        }
         for name, label in self._art.items():
-            label.setPixmap(icon_pixmap(name, green, 22))
+            ink, badge = accents[name]
+            label.setPixmap(icon_pixmap(name, ink, 60, badge=badge if colors.decorative else colors.surface))
+        for shadow in self._card_shadows:
+            shadow.setEnabled(colors.decorative)

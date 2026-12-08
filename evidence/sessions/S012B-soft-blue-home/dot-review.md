@@ -1,0 +1,7 @@
+# S012B independent Dot review
+
+Reviewed the native Home diff and actual maximized, enlarged and localized Windows client captures against the owner-approved S012B design direction. The build retains the approved blue wave canvas, blue/teal hierarchy, gradient orb and responsive cards. Capture PNGs are from the real source Qt window, not from the EXE; the exact EXE was independently smoke-tested. No redesign, additional Codex request or product-code change was made in this review. Codex Desktop independently reported the requested gpt-6.2-sol / high for the S012B implementation.
+
+Independent checks: five Windows Qt tests covering 24 layout combinations, seven geometry tests, source and exact installed EXE smoke, 22 recorded S012B hashes, evidence JSON/JSONL parsing and a bounded privacy/whitespace check passed. All 198 ZIP entries matched the inventory and installed candidate bytes. The first separate full offscreen run hit one ScopeLost exception in the owned disabled-window fixture. No source changes were made between runs. The isolated rerun passed 74 tests, including eight owned fixtures; the one Windows-font skip is covered by the Windows profile. The cause of the initial failure is unconfirmed.
+
+Owner visual approval is recorded. Physical keyboard, real Windows Narrator/contrast themes, and fluent English, Hindi and Marathi review are pending. Keep Ticket 006 partial and create no checkpoint until those results are recorded. No push or next ticket.

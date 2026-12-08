@@ -1,0 +1,85 @@
+S012B verification transcript
+Windows 11 build 26200, Python 3.11.9, Qt 6.10.2, PyInstaller 6.22.2.
+Repository root was the working directory unless otherwise specified.
+
+Focused Windows Qt Home
+$env:QT_QPA_PLATFORM='windows'
+.\.venv\Scripts\python.exe -m unittest discover -s tests -p test_home.py -v
+Ran 5 tests in 8.036s. OK.
+24 layout combinations across four logical clients (980 × 740, 667 × 653,
+496 × 620 and 340 × 350), three guide languages and two text scales.
+Checked wrapped label heights, grid placement, no horizontal overflow,
+orb geometry, keyboard traversal and scrolling to focused controls,
+Settings and focus return, translated accessible roles and names,
+local text submission, and active Pause and Stop. The injected system
+contrast palette test checked color precedence and disabled decoration.
+
+Actual Windows Qt client captures and source smoke
+$env:QT_QPA_PLATFORM='windows'
+.\.venv\Scripts\python.exe evidence/sessions/S012B-soft-blue-home/capture_home.py
+.\.venv\Scripts\python.exe -m guideme --smoke
+Capture and source smoke exited 0. Maximized client 1536 × 793 logical,
+1920 × 991 PNG pixels, DPR 1.25, 100% text and no vertical scroll.
+Normal clients 1080 × 740 logical, 1350 × 925 PNG pixels, DPR 1.25.
+English, Hindi and Marathi at 100% had three columns and zero scroll.
+English 200% had one column and scroll positions 0, 277 and 554 of 554.
+Reading dialog capture 350 × 236 logical, 438 × 295 PNG pixels.
+Baseline capture loaded the clean HEAD source via git archive and ran
+showMaximized and QWidget.grab. The final captures use the same technique.
+UI locale en_IN. No desktop content was captured.
+
+Offscreen product regressions and owned Win32 fixtures
+$env:QT_QPA_PLATFORM='offscreen'
+$env:GUIDEME_NATIVE_FIXTURES='1'
+.\.venv\Scripts\python.exe -m unittest discover -s tests -v
+Ran 75 tests in 38.690s. OK (skipped=1). All 8 owned Win32 fixtures passed.
+The skip is the Windows-font layout case covered in the focused profile.
+No intermittent fixture failure occurred in this S012B run. S012A history remains recorded.
+
+Geometry measurement regressions
+.\.venv\Scripts\python.exe -m unittest discover -s experiments/windows-feasibility -p test_measure.py -v
+Ran 7 tests in 0.002s. OK.
+
+Selected WCAG contrast pairs calculated from sRGB relative luminance
+#486581 vs #F2F9FD  5.72:1
+#486581 vs #D9EFFB  5.12:1
+#486581 vs #FFFFFF  6.08:1
+#10254B vs #EAF6FC  13.75:1
+#2563EB vs #F5FAFF  4.92:1
+#7995B3 vs #FFFFFF  3.11:1
+#FFFFFF vs #0B788E  5.13:1
+#FFFFFF vs #B42318  6.57:1
+
+Package build and smoke
+.\.venv\Scripts\python.exe -m PyInstaller --noconfirm packaging/GuideMe.spec
+Initial build constructed the frozen executable. A transient resource
+update warning recovered on retry. COLLECT exited 1 with WinError 5 while
+attempting to replace the previous dist/GuideMe/GuideMe.exe. The prior app
+was running from that path. All 198 previous files matched their S012A hashes.
+.\.venv\Scripts\python.exe -m PyInstaller --noconfirm --distpath out/s012b/staged-dist packaging/GuideMe.spec
+Staged COLLECT exited 0.
+$env:QT_QPA_PLATFORM='windows'
+.\.venv\Scripts\python.exe out/s012b/verify_bundle.py out/s012b/staged-dist/GuideMe
+All three frozen Home modules matched compiled final source. GuideMe.exe
+--smoke passed at the staged path and after extraction of the private ZIP.
+SHA-256 matched each of the 198 ZIP entries with its source file.
+95565734 bytes uncompressed. ZIP size 38493009 bytes.
+ad11c823d952a810d636737550254ddd78aed05698c85113153519d5ebcb7df0  out/s012b/staged-dist/GuideMe/GuideMe.exe
+97ba7252b3ed61c9b81efe9f837a4c284dd193abc880ff92503137ef1e151493  out/s012b/GuideMe-S012B-Windows.zip
+4a29e3463eddcff55a93f1647872b4e6c2ff36f1001a357785c060b468c1fbd0  out/s012b/GuideMe-S012B-files.sha256
+After the owner closed the prior window, PowerShell Copy-Item prepared the
+verified folder in dist and Move-Item archived the prior folder under
+out/s012b/prior-dist-GuideMe and installed the prepared folder at dist/GuideMe.
+Ran subprocess.run([dist_exe, "--smoke"], cwd=dist_exe.parent, timeout=30,
+check=True) with the Windows Qt platform. Exit 0.
+ad11c823d952a810d636737550254ddd78aed05698c85113153519d5ebcb7df0  dist/GuideMe/GuideMe.exe
+
+Evidence and Git
+Test-Json -Path evidence/manifest.json -SchemaFile evidence/schema.json
+Checked unique manifest IDs, file references, usage metadata, evidence
+and private artifact hashes, prior tracked S012A hashes, ZIP contents and
+the final dist inventory against the staged build.
+git status --short --branch
+git diff --check
+git diff --cached --check
+Reviewed untracked files directly. No staging, commits or pushes.

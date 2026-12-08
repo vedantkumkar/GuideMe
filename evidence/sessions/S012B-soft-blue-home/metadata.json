@@ -1,0 +1,343 @@
+{
+  "session_id": "S012B",
+  "local_date": "2026-12-08",
+  "ticket": "006",
+  "status": "COMPLETE",
+  "human_review": "approved",
+  "baseline": {
+    "branch": "feature/local-development-batch",
+    "commit": "85af2efcd667093ecc60e2f55d80f21620d8afd2",
+    "working_tree_clean": true
+  },
+  "configuration": {
+    "session_id": "S012B",
+    "requested": {
+      "model": "GPT-6.2 Sol",
+      "reasoning_effort": "High",
+      "source": "Owner S012B brief",
+      "mode": "Agent",
+      "active_agents": 1,
+      "parallel_subagents": false,
+      "computer_use": false
+    },
+    "observed": {
+      "model": "gpt-6.2-sol",
+      "reasoning_effort": "high",
+      "mode": null,
+      "active_agents": 1,
+      "subagents_spawned": 0,
+      "computer_use": false
+    },
+    "model_source": "Codex desktop chat metadata during S012B",
+    "rationale": "Native Qt painting, responsive layout, and accessible control rendering required visual and behavioral verification across different display states."
+  },
+  "reference": {
+    "title": "GuideMe Learning Assistant Interface.png",
+    "source": "Owner-provided attachment",
+    "sha256": "e38fea149fab6a811fca1480a86336bc143e00a51a9d2043bb01485ea6c60ae1",
+    "tracked": false
+  },
+  "visual_correction_cycles": 2,
+  "capture": {
+    "method": "QWidget.grab on actual Windows Qt source clients",
+    "before_viewport_logical_px": [
+      1536,
+      793
+    ],
+    "backend": "windows",
+    "qt": "6.10.2",
+    "locale": "en_IN",
+    "available_screen_logical_px": [
+      1536,
+      816
+    ],
+    "primary_screen_logical_px": [
+      1536,
+      864
+    ],
+    "captures": [
+      {
+        "file": "out/s012b/home-en-maximized.png",
+        "sha256": "71a3de9190b7df59bf1802afcd2161a9580abf488556a70eded931dbd2dcb791",
+        "language": "en",
+        "text_scale_percent": 100,
+        "client_logical_px": [
+          1536,
+          793
+        ],
+        "image_physical_px": [
+          1920,
+          991
+        ],
+        "dpr": 1.25,
+        "scroll_position_and_maximum": [
+          0,
+          0
+        ],
+        "columns": 3
+      },
+      {
+        "file": "out/s012b/home-en-normal.png",
+        "sha256": "650b7cab7f449f9edefca87657e2ae3fa1ff5b1b73f8f1096f7924dd010228e3",
+        "language": "en",
+        "text_scale_percent": 100,
+        "client_logical_px": [
+          1080,
+          740
+        ],
+        "image_physical_px": [
+          1350,
+          925
+        ],
+        "dpr": 1.25,
+        "scroll_position_and_maximum": [
+          0,
+          0
+        ],
+        "columns": 3
+      },
+      {
+        "file": "out/s012b/home-hi-normal.png",
+        "sha256": "7d2bb89701d9189498d670774323f76e016f93a33dc5b90318aa54d8f4bc6d41",
+        "language": "hi",
+        "text_scale_percent": 100,
+        "client_logical_px": [
+          1080,
+          740
+        ],
+        "image_physical_px": [
+          1350,
+          925
+        ],
+        "dpr": 1.25,
+        "scroll_position_and_maximum": [
+          0,
+          0
+        ],
+        "columns": 3
+      },
+      {
+        "file": "out/s012b/home-mr-normal.png",
+        "sha256": "983614a7335d5c91560bbb4eecfdf89515f69c75d734420e2fc25d5f5950cbff",
+        "language": "mr",
+        "text_scale_percent": 100,
+        "client_logical_px": [
+          1080,
+          740
+        ],
+        "image_physical_px": [
+          1350,
+          925
+        ],
+        "dpr": 1.25,
+        "scroll_position_and_maximum": [
+          0,
+          0
+        ],
+        "columns": 3
+      },
+      {
+        "file": "out/s012b/settings-en.png",
+        "sha256": "8261aaccd750e9cf1aa9c86eec3b44bf54157334cda300708b26520b91cb88f2",
+        "language": "en",
+        "text_scale_percent": 100,
+        "client_logical_px": [
+          350,
+          236
+        ],
+        "image_physical_px": [
+          438,
+          295
+        ],
+        "dpr": 1.25,
+        "scroll_position_and_maximum": [
+          0,
+          0
+        ],
+        "columns": 3
+      },
+      {
+        "file": "out/s012b/home-en-unavailable.png",
+        "sha256": "3ad4d3972935108e63cddd53d417a372944dd23475f52a706296d8a908a9712e",
+        "language": "en",
+        "text_scale_percent": 100,
+        "client_logical_px": [
+          1080,
+          740
+        ],
+        "image_physical_px": [
+          1350,
+          925
+        ],
+        "dpr": 1.25,
+        "scroll_position_and_maximum": [
+          0,
+          0
+        ],
+        "columns": 3
+      },
+      {
+        "file": "out/s012b/home-en-200-top.png",
+        "sha256": "e4dd1081ee7828e1c8d41c3a65a8c4f76132001017e4e94280cc1a3313bee873",
+        "language": "en",
+        "text_scale_percent": 200,
+        "client_logical_px": [
+          1080,
+          740
+        ],
+        "image_physical_px": [
+          1350,
+          925
+        ],
+        "dpr": 1.25,
+        "scroll_position_and_maximum": [
+          0,
+          554
+        ],
+        "columns": 1
+      },
+      {
+        "file": "out/s012b/home-en-200-middle.png",
+        "sha256": "b70b95d1086388de5285bf45c714f63db551d41b4e0635e91759433515998373",
+        "language": "en",
+        "text_scale_percent": 200,
+        "client_logical_px": [
+          1080,
+          740
+        ],
+        "image_physical_px": [
+          1350,
+          925
+        ],
+        "dpr": 1.25,
+        "scroll_position_and_maximum": [
+          277,
+          554
+        ],
+        "columns": 1
+      },
+      {
+        "file": "out/s012b/home-en-200-bottom.png",
+        "sha256": "2a4136809441703ca308562615482f24cefc3d350f586f4e069b121bd741cbfb",
+        "language": "en",
+        "text_scale_percent": 200,
+        "client_logical_px": [
+          1080,
+          740
+        ],
+        "image_physical_px": [
+          1350,
+          925
+        ],
+        "dpr": 1.25,
+        "scroll_position_and_maximum": [
+          554,
+          554
+        ],
+        "columns": 1
+      }
+    ]
+  },
+  "verification": {
+    "python": "3.11.9",
+    "qt": "6.10.2",
+    "pyinstaller": "6.22.2",
+    "windows_build": 26200,
+    "windows_qt_passed": 5,
+    "layout_combinations_passed": 24,
+    "layout_clients_logical_px": [
+      [
+        980,
+        740
+      ],
+      [
+        667,
+        653
+      ],
+      [
+        496,
+        620
+      ],
+      [
+        340,
+        350
+      ]
+    ],
+    "guide_languages": [
+      "en",
+      "hi",
+      "mr"
+    ],
+    "text_scale_percent": [
+      100,
+      200
+    ],
+    "offscreen_product_passed": 74,
+    "offscreen_product_skipped": 1,
+    "owned_win32_fixtures_passed": 8,
+    "intermittent_fixture_failures": 0,
+    "measurement_tests_passed": 7,
+    "source_smoke_exit": 0,
+    "initial_requested_path_build_exit": 1,
+    "staged_build_exit": 0,
+    "requested_path_result": "updated",
+    "final_packaged_executable": "dist/GuideMe/GuideMe.exe",
+    "owner_visual_approval": "approved",
+    "physical_keyboard": "operator_pass",
+    "windows_narrator": "operator_pass",
+    "system_contrast_theme_manual": "operator_pass",
+    "fluent_language_review": "operator_pass",
+    "transcript": "tests.txt",
+    "frozen_home_modules": [
+      "guideme.home",
+      "guideme.home_art",
+      "guideme.home_copy"
+    ],
+    "packaged_smoke_exit": 0,
+    "extracted_portable_smoke_exit": 0,
+    "portable_file_count": 198,
+    "uncompressed_bytes": 95565734,
+    "zip_bytes": 38493009,
+    "operator_text_scaling_200": "operator_pass"
+  },
+  "owner_visual_decision": "visual-approval.md",
+  "operator_checklist": "operator-checklist.md",
+  "independent_review": "dot-review.md",
+  "artifact_sha256": {
+    "evidence/sessions/S012B-soft-blue-home/capture_home.py": "7f76a81a34ce6269c5c827cdd269b1c1395626c4dab5df15ccbb3ea3953d7178",
+    "evidence/sessions/S012B-soft-blue-home/prompt.md": "ff4e97a6329b1c96cbc3d0ece64e01472be1ec9f6bff90e1e659b1fbdcceb5e8",
+    "evidence/sessions/S012B-soft-blue-home/session-report.md": "d05b8e718cfcde938fc9b29292ceda531a100b0ac5f8525bb2ff03fa1b130a1f",
+    "evidence/sessions/S012B-soft-blue-home/tests.txt": "4a6caebc17fdf7185382710cfbc28fdf410c37849b7dd8fa0725c36521e8c385",
+    "guideme/home.py": "aec84bc4680bd389e585b39d30c78f78a5b9b52533a0f43f243cd16a21f97820",
+    "guideme/home_art.py": "3c05d12109c039c80bbf68d29cb02c8aca0ae3a957a431db1a7380a696ea33a9",
+    "guideme/home_copy.py": "3692d011367b6fd8f6a3ae440d12563ab7baeb0916d69da28666c77fba28027c",
+    "tests/test_home.py": "ae79922bdbc9442e04886828ea370e3df1ed23d1cf77855d510e3e581cb0af35",
+    "evidence/sessions/S012B-soft-blue-home/operator-verification.md": "761007432ee3e640d9160141ac31da634186fa8350cbd50f897aac16958c05d4",
+    "evidence/sessions/S012B-soft-blue-home/dot-review.md": "3f29b3a270efeffd547414f4d03011884648d66bc3728405f3dbe7fee677f79d",
+    "evidence/sessions/S012B-soft-blue-home/operator-checklist.md": "bacbc87c830dd2199e262d5ddb02dd18e52b439702266b2993c39ae6955eaad3",
+    "evidence/sessions/S012B-soft-blue-home/visual-approval.md": "3df1db0d19f5217b257b8dea981eea6fdfc8e894e712866be17dde5bfd534fbc",
+    "docs/design/GUIDEME-DESIGN-SYSTEM.md": "d22a149a32eeda1feb564d3011452b092bd3c7c33f4c59a356aa42c50995cc2d"
+  },
+  "private_artifact_sha256": {
+    "out/s012b/home-en-maximized.png": "71a3de9190b7df59bf1802afcd2161a9580abf488556a70eded931dbd2dcb791",
+    "out/s012b/home-en-normal.png": "650b7cab7f449f9edefca87657e2ae3fa1ff5b1b73f8f1096f7924dd010228e3",
+    "out/s012b/home-hi-normal.png": "7d2bb89701d9189498d670774323f76e016f93a33dc5b90318aa54d8f4bc6d41",
+    "out/s012b/home-mr-normal.png": "983614a7335d5c91560bbb4eecfdf89515f69c75d734420e2fc25d5f5950cbff",
+    "out/s012b/settings-en.png": "8261aaccd750e9cf1aa9c86eec3b44bf54157334cda300708b26520b91cb88f2",
+    "out/s012b/home-en-unavailable.png": "3ad4d3972935108e63cddd53d417a372944dd23475f52a706296d8a908a9712e",
+    "out/s012b/home-en-200-top.png": "e4dd1081ee7828e1c8d41c3a65a8c4f76132001017e4e94280cc1a3313bee873",
+    "out/s012b/home-en-200-middle.png": "b70b95d1086388de5285bf45c714f63db551d41b4e0635e91759433515998373",
+    "out/s012b/home-en-200-bottom.png": "2a4136809441703ca308562615482f24cefc3d350f586f4e069b121bd741cbfb",
+    "out/s012b/before-maximized.png": "41b1233a1dd16452c0835f923a7cdb91505d34e0a307770088d0effd77e9b129",
+    "out/s012b/staged-dist/GuideMe/GuideMe.exe": "ad11c823d952a810d636737550254ddd78aed05698c85113153519d5ebcb7df0",
+    "out/s012b/GuideMe-S012B-Windows.zip": "97ba7252b3ed61c9b81efe9f837a4c284dd193abc880ff92503137ef1e151493",
+    "out/s012b/GuideMe-S012B-files.sha256": "4a29e3463eddcff55a93f1647872b4e6c2ff36f1001a357785c060b468c1fbd0",
+    "dist/GuideMe/GuideMe.exe": "ad11c823d952a810d636737550254ddd78aed05698c85113153519d5ebcb7df0"
+  },
+  "release_gates": [
+    "002",
+    "021"
+  ],
+  "proposed_next_ticket": "013",
+  "operator_verification": "operator-verification.md"
+}
