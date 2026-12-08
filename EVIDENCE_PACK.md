@@ -64,14 +64,24 @@ The operator visually confirmed local Documents and Text size outlines and clari
 
 The operator approved Ticket 004 to begin from the demonstrated core feasibility. Ticket 002 remains mandatory before release. This checkpoint retains sanitized summaries and keeps original private logs local. [Checkpoint record](evidence/sessions/S004G-checkpoint/session-report.md)
 
+## S005 — Product foundation · PASS
+
+Ticket 004 was implemented in S005. The shell opened and exited under a non-elevated Windows token, and the automated Qt test stopped an injected hung child. S004 native qualification remains PARTIAL. [Ticket status](docs/tickets/TICKET-004-PRODUCT-FOUNDATION.md)
+
+- [Prompt summary](evidence/sessions/S005-product-foundation/prompt.md), [acceptance and command results](evidence/sessions/S005-product-foundation/session-report.md), [test transcript](evidence/sessions/S005-product-foundation/tests.txt), and [metadata](evidence/sessions/S005-product-foundation/metadata.json)
+
+## S005A — Foundation checkpoint and publication review · PARTIAL
+
+Ticket 004 passed review and is complete. The local checkpoint is approved. Publication is blocked by machine-local paths in historical prompt snapshots and an unconfirmed commit email. [Checkpoint report](evidence/sessions/S005A-foundation-review/session-report.md) · [Metadata](evidence/sessions/S005A-foundation-review/metadata.json)
+
 ## Lifecycle evidence
 
 | Stage | Status | Evidence |
 |---|---|---|
 | Understand | Complete and subsequently reviewed | [Session report](evidence/sessions/S001-understand/session-report.md) |
 | Plan | Complete in S003A/S003B | Approved architecture, amended roadmap and S004 smoke ticket. |
-| Build | In progress | S004 experimental Windows harness compiled. |
-| Test | In progress | S004 fixture and deterministic checks executed. Physical smoke gate pending. |
+| Build | In progress | S004 experimental Windows harness compiled and S005 product foundation built. |
+| Test | In progress | S004 fixture checks and S005 foundation checks passed. The physical smoke gate remains open. |
 | Review | Pending | Independent implementation review has yet to occur. |
 | Document | Pending | Discovery documents support Understand. The dedicated product documentation stage remains pending. |
 | Ship | Pending | No published release or hosted product demo. |

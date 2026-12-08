@@ -34,7 +34,8 @@
           "S004C",
           "S004D",
           "S004E",
-          "S004F"
+          "S004F",
+          "S005"
         ]
       },
       {
@@ -47,13 +48,16 @@
           "S004C",
           "S004D",
           "S004E",
-          "S004F"
+          "S004F",
+          "S005"
         ]
       },
       {
         "name": "Review",
-        "status": "pending",
-        "evidence_sessions": []
+        "status": "in_progress",
+        "evidence_sessions": [
+          "S005A"
+        ]
       },
       {
         "name": "Document",
@@ -238,6 +242,34 @@
       "prompt": "evidence/sessions/S004G-checkpoint/prompt.md",
       "commit_range": {
         "start": null,
+        "end": null
+      }
+    },
+    {
+      "session_id": "S005",
+      "stage": "Build",
+      "prepares_stage": "Test",
+      "status": "PASS",
+      "human_review": "approved",
+      "metadata": "evidence/sessions/S005-product-foundation/metadata.json",
+      "report": "evidence/sessions/S005-product-foundation/session-report.md",
+      "prompt": "evidence/sessions/S005-product-foundation/prompt.md",
+      "commit_range": {
+        "start": "51175e4148d9daa299ee2c9691216f7971b54926",
+        "end": null
+      }
+    },
+    {
+      "session_id": "S005A",
+      "stage": "Review",
+      "prepares_stage": null,
+      "status": "PARTIAL",
+      "human_review": "approved",
+      "metadata": "evidence/sessions/S005A-foundation-review/metadata.json",
+      "report": "evidence/sessions/S005A-foundation-review/session-report.md",
+      "prompt": "evidence/sessions/S005A-foundation-review/prompt.md",
+      "commit_range": {
+        "start": "51175e4148d9daa299ee2c9691216f7971b54926",
         "end": null
       }
     }

@@ -1,0 +1,64 @@
+{
+  "session_id": "S005",
+  "local_date": "2026-12-07",
+  "ticket": "004",
+  "status": "PASS",
+  "human_review": "approved",
+  "baseline": {
+    "branch": "master",
+    "commit": "51175e4148d9daa299ee2c9691216f7971b54926",
+    "working_tree_clean": true
+  },
+  "configuration": {
+    "session_id": "S005",
+    "requested": {
+      "model": "GPT-6.2 Sol",
+      "reasoning_effort": "Medium",
+      "mode": "Agent",
+      "active_agents": 1,
+      "parallel_subagents": false,
+      "computer_use": false
+    },
+    "observed": {
+      "model": "gpt-6.2-sol",
+      "reasoning_effort": "medium",
+      "mode": null,
+      "active_agents": 1,
+      "subagents_spawned": 0,
+      "computer_use": false
+    },
+    "model_source": "Codex desktop chat metadata",
+    "rationale": "Medium fits the bounded foundation and deterministic process lifecycle tests."
+  },
+  "environment": {
+    "windows": "Windows 11 Home Single Language x64, build 26200",
+    "administrator_group_enabled": false,
+    "python": "3.11.9",
+    "pyside6_essentials": "6.10.2",
+    "pyinstaller": "6.22.2"
+  },
+  "automated_tests": {
+    "passed": 13,
+    "failed": 0,
+    "skipped": 0,
+    "transcript": "tests.txt"
+  },
+  "artifact_sha256": {
+    "prompt.md": "2456551ac0d8ee5c2a15a9d13f083c24d1753ba8f9823c1d9ba2b705bfaf0d44",
+    "tests.txt": "5f303ad6de66ae7cc13034ddb41f74b2b1feebdaf437d26abb6cb8ea95497d3f"
+  },
+  "local_build": {
+    "one_folder": true,
+    "source_smoke_exit": 0,
+    "packaged_smoke_exit": 0,
+    "packaged_worker_exit": 0,
+    "exe_sha256": "dd2fc71903aa4b75e9bef8ab5455ef584821b10f403a7b11771699b786b82ce2"
+  },
+  "native_qualification": {
+    "s004_status": "PARTIAL",
+    "real_app_trials": 0,
+    "ticket_002_release_gate": true,
+    "ticket_021_matrix_gate": true
+  },
+  "proposed_next_ticket": "005"
+}

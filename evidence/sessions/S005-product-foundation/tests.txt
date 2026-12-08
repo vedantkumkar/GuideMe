@@ -1,0 +1,18 @@
+test_close_cancels_worker_during_process_start (test_foundation.FoundationTests.test_close_cancels_worker_during_process_start) ... ok
+test_nonzero_child_exit_discards_child_output (test_foundation.FoundationTests.test_nonzero_child_exit_discards_child_output) ... ok
+test_shell_starts_off_and_default_worker_abstains (test_foundation.FoundationTests.test_shell_starts_off_and_default_worker_abstains) ... ok
+test_spawn_failure_is_redacted_and_pauses (test_foundation.FoundationTests.test_spawn_failure_is_redacted_and_pauses) ... ok
+test_stop_button_clears_active_status_and_kills_hung_worker (test_foundation.FoundationTests.test_stop_button_clears_active_status_and_kills_hung_worker) ... ok
+test_watchdog_times_out_hung_worker (test_foundation.FoundationTests.test_watchdog_times_out_hung_worker) ... ok
+test_close_revokes_work_and_disallows_restart (test_session.SessionTests.test_close_revokes_work_and_disallows_restart) ... ok
+test_current_result_is_single_use (test_session.SessionTests.test_current_result_is_single_use) ... ok
+test_deadline_wins_when_result_precedes_timer_delivery (test_session.SessionTests.test_deadline_wins_when_result_precedes_timer_delivery) ... ok
+test_missing_stale_and_revoked_scope_denies_worker_start (test_session.SessionTests.test_missing_stale_and_revoked_scope_denies_worker_start) ... ok
+test_modes_use_distinct_request_types (test_session.SessionTests.test_modes_use_distinct_request_types) ... ok
+test_stop_during_presentation_prevents_worker_launch (test_session.SessionTests.test_stop_during_presentation_prevents_worker_launch) ... ok
+test_stop_wins_and_stale_reply_cannot_pause_restarted_session (test_session.SessionTests.test_stop_wins_and_stale_reply_cannot_pause_restarted_session) ... ok
+
+----------------------------------------------------------------------
+Ran 13 tests in 3.093s
+
+OK

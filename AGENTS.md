@@ -23,7 +23,19 @@ GuideMe helps older adults and people with limited digital literacy or English p
 
 ## Verification and Git
 
-For the isolated S004 experiment run `.\experiments\windows-feasibility\build.ps1` followed by `.\out\s004\GuideMeSmoke.exe test` and `py -3.11 -m unittest discover -s experiments/windows-feasibility -p test_measure.py -v`. See the [operator guide](experiments/windows-feasibility/README.md) for consent and manual trials. Product setup, run, build, lint and test commands remain pending. Update this section when the commands have been verified in the repository. Use `git status --short --branch`, `git diff --check`, and `git diff --cached --check` as applicable, and inspect untracked files directly. Exercise relevant unit, integration, accessibility, privacy, failure, and user workflow checks as features arrive. Use the [feasibility proposal](docs/understanding/FEASIBILITY_PROPOSAL.md) for native scenarios, and record actual results, denominators, supported environments, and missed cases. Its thresholds are provisional.
+For the isolated S004 experiment run `.\experiments\windows-feasibility\build.ps1` followed by `.\out\s004\GuideMeSmoke.exe test` and `py -3.11 -m unittest discover -s experiments/windows-feasibility -p test_measure.py -v`. See the [operator guide](experiments/windows-feasibility/README.md) for consent and manual trials. Use `git status --short --branch`, `git diff --check`, and `git diff --cached --check` as applicable, and inspect untracked files directly. Exercise relevant unit, integration, accessibility, privacy, failure, and user workflow checks as features arrive. Use the [feasibility proposal](docs/understanding/FEASIBILITY_PROPOSAL.md) for native scenarios, and record actual results, denominators, supported environments, and missed cases. Its thresholds are provisional.
+
+Run these product foundation commands from the repository root in PowerShell:
+
+```powershell
+py -3.11 -m venv .venv
+.\.venv\Scripts\python.exe -m pip install -r requirements-build.txt
+.\.venv\Scripts\python.exe -m guideme --smoke
+.\.venv\Scripts\python.exe -m unittest discover -s tests -v
+.\.venv\Scripts\python.exe -m PyInstaller --noconfirm packaging/GuideMe.spec
+```
+
+Omit `--smoke` to keep the app open. The build produces a local one-folder artifact in `dist/GuideMe`. A product lint command remains pending.
 
 Use focused `type: summary` commits, such as `docs: record repository conventions`, and link tickets where available. Obtain approval before committing or pushing. PRs summarize scope, verification and limitations, with redacted visuals for visible changes.
 

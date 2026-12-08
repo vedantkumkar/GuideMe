@@ -1,0 +1,45 @@
+{
+  "session_id": "S005A",
+  "local_date": "2026-12-08",
+  "ticket": "004",
+  "status": "PARTIAL",
+  "human_review": "approved",
+  "ticket_status": "complete",
+  "configuration": {
+    "session_id": "S005A",
+    "requested": {
+      "active_agents": 1,
+      "parallel_subagents": false,
+      "computer_use": false
+    },
+    "observed": {
+      "model": "gpt-6.2-sol",
+      "reasoning_effort": "medium",
+      "mode": null,
+      "active_agents": 1,
+      "subagents_spawned": 0,
+      "computer_use": false
+    },
+    "model_source": "Codex desktop chat metadata",
+    "rationale": "Retained the existing chat configuration for the bounded foundation and publication review."
+  },
+  "verification": {
+    "tests_passed": 13,
+    "tests_failed": 0,
+    "source_smoke_exit": 0,
+    "packaged_smoke_exit": 0,
+    "packaged_worker_exit": 0,
+    "administrator_group_enabled": false
+  },
+  "publication": {
+    "url": "https://github.com/vedantkumkar/GuideMe.git",
+    "default_branch": "main",
+    "advertised_head_and_branch_refs": 0,
+    "advertised_tags": 0,
+    "status": "blocked",
+    "reasons": [
+      "exact local paths in four historical prompt snapshots",
+      "commit email has unconfirmed publication status"
+    ]
+  }
+}
