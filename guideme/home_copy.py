@@ -1,0 +1,113 @@
+"""Learner-facing Home copy in English, Hindi and Marathi."""
+
+from guideme.contracts import ObservationOutcome, SessionPhase
+
+LANGUAGES = ("English", "हिन्दी", "मराठी")
+
+COPY = {
+    "home": ("What would you like to do?", "आज आपको क्या करना है?", "आज तुम्हाला काय करायचे आहे?"),
+    "language": ("Guide language", "निर्देशों की भाषा", "सूचनांची भाषा"),
+    "settings": ("Settings", "सेटिंग्स", "सेटिंग्ज"),
+    "size": ("Text size", "अक्षरों का आकार", "अक्षरांचा आकार"),
+    "contrast": ("High contrast", "रंगों का अधिक अंतर", "रंगांमध्ये जास्त फरक"),
+    "done": ("Back to home", "मुख्य स्क्रीन पर लौटें", "मुख्य स्क्रीनवर परत जा"),
+    "voice": ("Use voice", "बोलकर बताएँ", "बोलून सांगा"),
+    "mic_off": (
+        "Voice unavailable. Microphone off.",
+        "बोलकर बताने की सुविधा उपलब्ध नहीं है। माइक्रोफ़ोन बंद है।",
+        "बोलून सांगण्याची सुविधा उपलब्ध नाही. मायक्रोफोन बंद आहे.",
+    ),
+    "ask": (
+        "What do you need help with?",
+        "आपको किस काम में मदद चाहिए?",
+        "तुम्हाला कोणत्या कामासाठी मदत हवी आहे?",
+    ),
+    "find": ("Find help", "मदद ढूँढें", "मदत शोधा"),
+    "help_off": (
+        "Help for typed requests is unavailable in this version.",
+        "इस संस्करण में लिखकर मदद माँगने की सुविधा उपलब्ध नहीं है।",
+        "या आवृत्तीत लिहून मदत मागण्याची सुविधा उपलब्ध नाही.",
+    ),
+    "practice": ("Practice a task", "किसी काम का अभ्यास करें", "एखाद्या कामाचा सराव करा"),
+    "document": ("Find a document", "दस्तावेज़ ढूँढें", "दस्तऐवज शोधा"),
+    "document_detail": (
+        "Find a saved file in File Explorer.",
+        "File Explorer में सहेजी गई फ़ाइल ढूँढें।",
+        "File Explorer मध्ये जतन केलेली फाइल शोधा.",
+    ),
+    "text_size": ("Make text bigger", "अक्षर बड़े करें", "अक्षरे मोठी करा"),
+    "text_size_detail": (
+        "Find the text size setting in Windows.",
+        "Windows में अक्षरों के आकार की सेटिंग ढूँढें।",
+        "Windows मध्ये अक्षरांचा आकार बदलण्याची सेटिंग शोधा.",
+    ),
+    "bluetooth": ("Find Bluetooth", "Bluetooth ढूँढें", "Bluetooth शोधा"),
+    "bluetooth_detail": (
+        "Find the Bluetooth settings in Windows.",
+        "Windows में Bluetooth की सेटिंग ढूँढें।",
+        "Windows मध्ये Bluetooth सेटिंग्ज शोधा.",
+    ),
+    "planned": (
+        "Planned lesson · unavailable",
+        "प्रस्तावित अभ्यास · उपलब्ध नहीं है",
+        "नियोजित सराव · उपलब्ध नाही",
+    ),
+    "access_off": ("Window access off", "विंडो देखना बंद है", "विंडो पाहणे बंद आहे"),
+    "access_on": (
+        "Window access on · selected window only",
+        "विंडो देखना चालू है · केवल चुनी हुई विंडो",
+        "विंडो पाहणे चालू आहे · फक्त निवडलेली विंडो",
+    ),
+    "no_instruction": ("No instruction yet.", "अभी कोई निर्देश नहीं है।", "अजून कोणतीही सूचना नाही."),
+    "repeat": ("Repeat", "दोहराएँ", "पुन्हा सांगा"),
+    "repeat_instruction": ("Repeat instruction", "निर्देश दोहराएँ", "सूचना पुन्हा सांगा"),
+    "pause": ("Pause", "ठहरें", "थांबा"),
+    "stop": ("Stop", "बंद करें", "बंद करा"),
+}
+
+SESSION_STATUS = {
+    SessionPhase.IDLE: (
+        "Desktop observation is off.", "डेस्कटॉप देखना बंद है।", "डेस्कटॉप पाहणे बंद आहे.",
+    ),
+    SessionPhase.OBSERVING: (
+        "Checking the selected window.", "चुनी हुई विंडो की जाँच हो रही है।", "निवडलेली विंडो तपासत आहोत.",
+    ),
+    SessionPhase.STOPPED: (
+        "Stopped. Desktop observation is off.",
+        "सत्र बंद है। डेस्कटॉप देखना बंद है।",
+        "सत्र बंद झाले. डेस्कटॉप पाहणे बंद आहे.",
+    ),
+}
+
+PAUSED_STATUS = {
+    None: (
+        "Paused. Desktop observation is off.",
+        "सत्र रुका है। डेस्कटॉप देखना बंद है।",
+        "सत्र थांबवले आहे. डेस्कटॉप पाहणे बंद आहे.",
+    ),
+    ObservationOutcome.DISCOVERED: (
+        "Window checked. Desktop observation is off.",
+        "विंडो की जाँच हो गई। डेस्कटॉप देखना बंद है।",
+        "विंडो तपासली. डेस्कटॉप पाहणे बंद आहे.",
+    ),
+    ObservationOutcome.AMBIGUOUS: (
+        "Multiple controls matched. Desktop observation is off.",
+        "एक से ज़्यादा विकल्प मिले। डेस्कटॉप देखना बंद है।",
+        "एकापेक्षा जास्त पर्याय जुळले. डेस्कटॉप पाहणे बंद आहे.",
+    ),
+    ObservationOutcome.UNAVAILABLE: (
+        "Desktop observation is unavailable.",
+        "डेस्कटॉप देखने की सुविधा उपलब्ध नहीं है।",
+        "डेस्कटॉप पाहण्याची सुविधा उपलब्ध नाही.",
+    ),
+    ObservationOutcome.FAILED: (
+        "GuideMe could not check the selected window.",
+        "GuideMe चुनी हुई विंडो की जाँच नहीं कर सका।",
+        "GuideMe ला निवडलेली विंडो तपासता आली नाही.",
+    ),
+    ObservationOutcome.TIMED_OUT: (
+        "The window check took too long and stopped.",
+        "विंडो की जाँच में बहुत समय लगा, इसलिए जाँच बंद हो गई।",
+        "विंडो तपासायला खूप वेळ लागला, त्यामुळे तपासणी बंद झाली.",
+    ),
+}

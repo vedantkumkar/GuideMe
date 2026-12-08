@@ -116,14 +116,20 @@ The operator approved the interaction and accessibility direction and requested 
 
 - [Offline v2 prototype](docs/design/ticket-034/guide-me-review-v2.html), [review decision and report](evidence/sessions/S011A-home-refinement/session-report.md), [checker](evidence/sessions/S011A-home-refinement/check-home-v2.cjs), [test transcript](evidence/sessions/S011A-home-refinement/tests.txt), [authorized scope](evidence/sessions/S011A-home-refinement/prompt.md), and [metadata](evidence/sessions/S011A-home-refinement/metadata.json)
 
+## S012 — Native Qt Home · PARTIAL
+
+The operator approved the V2 design for Ticket 006 implementation. The native Home presents three guide languages, reading settings, typed entry with unavailable feedback, planned lessons and the trusted Session controls. Four Windows Qt tests passed, including 18 layout combinations. The offscreen product suite passed 73 checks, with its single native-font-only case covered by the Windows Qt suite. All eight owned native fixtures and seven measurement tests passed. The supervisor independently reran the four Windows Qt tests, offscreen product regressions (73 passed, one native-font case covered by the separate Windows Qt profile), seven measurement tests, source and packaged smoke, and verified artifact hashes. Physical keyboard, Narrator and fluent-language review remain pending. Tickets 002 and 021 remain release gates.
+
+- [V2 approval](evidence/sessions/S012-desktop-ui/v2-approval.md), [session report](evidence/sessions/S012-desktop-ui/session-report.md), [operator checklist](evidence/sessions/S012-desktop-ui/operator-checklist.md), [test transcript](evidence/sessions/S012-desktop-ui/tests.txt), [authorized scope](evidence/sessions/S012-desktop-ui/prompt.md), and [metadata](evidence/sessions/S012-desktop-ui/metadata.json)
+
 ## Lifecycle evidence
 
 | Stage | Status | Evidence |
 |---|---|---|
 | Understand | Complete and subsequently reviewed | [Session report](evidence/sessions/S001-understand/session-report.md) |
 | Plan | Complete in S003A/S003B | Approved architecture, amended roadmap and S004 smoke ticket. |
-| Build | In progress | S004 experimental Windows harness, S005 product foundation, S006 privacy controls, S007 Windows observation adapter, S008 reviewed skill loader and reducer, S009 independent native postconditions, and S010 recovery. |
-| Test | In progress | S004 through S010 fixture and regression checks are recorded above. The S004 physical smoke gate remains open. |
+| Build | In progress | S004 experimental Windows harness, S005 product foundation, S006 privacy controls, S007 Windows observation adapter, S008 reviewed skill loader and reducer, S009 independent native postconditions, S010 recovery, and S012 native Home. |
+| Test | In progress | S004 through S010 fixture and regression checks and S012 Qt checks are recorded above. The physical smoke and human accessibility gates remain open. |
 | Review | Pending | Independent implementation review has yet to occur. |
 | Document | Pending | Discovery documents support Understand. The dedicated product documentation stage remains pending. |
 | Ship | Pending | No published release or hosted product demo. |

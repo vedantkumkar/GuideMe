@@ -1,0 +1,102 @@
+{
+  "session_id": "S012",
+  "local_date": "2026-12-08",
+  "ticket": "006",
+  "status": "PARTIAL",
+  "human_review": "pending",
+  "baseline": {
+    "branch": "feature/local-development-batch",
+    "commit": "d5568baab4c15bbcb71e6395aa6c278fb844fe68",
+    "working_tree_clean": true
+  },
+  "configuration": {
+    "session_id": "S012",
+    "requested": {
+      "model": "GPT-6.2 Sol",
+      "reasoning_effort": "Medium",
+      "source": "S012 delegation",
+      "mode": "Agent",
+      "active_agents": 1,
+      "parallel_subagents": false,
+      "computer_use": false
+    },
+    "observed": {
+      "model": "gpt-6.2-sol",
+      "reasoning_effort": "medium",
+      "mode": null,
+      "active_agents": 1,
+      "subagents_spawned": 0,
+      "computer_use": false
+    },
+    "model_source": "Codex desktop chat metadata during S012",
+    "rationale": "Bounded native Qt work with keyboard, accessibility and multilingual layout checks."
+  },
+  "operator_design_approval": "v2-approval.md",
+  "verification": {
+    "python": "3.11.9",
+    "qt": "6.10.2",
+    "pyinstaller": "6.22.2",
+    "windows_build": 26200,
+    "qt_system_locale": "en_IN",
+    "logical_display": [
+      1536,
+      864
+    ],
+    "screen_device_pixel_ratio": 1.25,
+    "window_sizes_logical_px": [
+      [
+        980,
+        740
+      ],
+      [
+        496,
+        620
+      ],
+      [
+        340,
+        350
+      ]
+    ],
+    "guide_languages": [
+      "en",
+      "hi",
+      "mr"
+    ],
+    "app_text_scale_percent": [
+      100,
+      200
+    ],
+    "windows_qt_passed": 4,
+    "windows_qt_layout_combinations_passed": 18,
+    "offscreen_product_passed": 73,
+    "offscreen_product_skipped": 1,
+    "owned_native_fixtures_passed": 8,
+    "measurement_tests_passed": 7,
+    "source_smoke_exit": 0,
+    "build_exit": 0,
+    "packaged_smoke_exit": 0,
+    "mixed_profile": "failed with one failure and five errors; Windows QApplication thread returned RPC_E_CHANGED_MODE attempting MTA initialization",
+    "physical_keyboard": "pending",
+    "windows_narrator": "pending",
+    "fluent_language_review": "pending",
+    "transcript": "tests.txt"
+  },
+  "artifact_sha256": {
+    "docs/design/ticket-034/guide-me-review-v2.html": "da197a9fa9d8bcfa209640de03e14d880e74db6d3d0f0a465f68729bacfd1c1c",
+    "evidence/sessions/S012-desktop-ui/operator-checklist.md": "eab98c76841432caf67b9cc3ca1e4d8232c56a716acb68020ceb41db1c9226ed",
+    "evidence/sessions/S012-desktop-ui/prompt.md": "428fbca8b8ba91675b3ff79b161f38c11150eb1b44faa18cee96b21d76fa32f8",
+    "evidence/sessions/S012-desktop-ui/session-report.md": "4083726bfc5868fac76749544d5926486d8b6227014588f52af1019771b67ee6",
+    "evidence/sessions/S012-desktop-ui/tests.txt": "6eee72e8a1155353fd44558e1bf676110ee286b310928e0cdff2ecbd5519e3c1",
+    "evidence/sessions/S012-desktop-ui/v2-approval.md": "967ca20e76829d92f8e6c394b942716bcfcaf95f728770cef1b2606483fce214",
+    "guideme/home.py": "03cec2a0ac9b4547df6f2d11554348518c11c61e2b9e6125f65de4be1ca21d42",
+    "guideme/home_copy.py": "b09fded912a2c5951c72d67d48edb8ad62717fa50ecfdfaff2fe796c5e078cca",
+    "guideme/window.py": "d93c4de21ef9058b7b3b6cbe02e16d0228915f2055cd88b7f3b72f46de644086",
+    "tests/test_foundation.py": "493197241089f9e2c017f885a29bea7f5198a6fb67fae7916b032c8bb889c096",
+    "tests/test_home.py": "6ab3c554f742ff52344c41a9463f8656d78f2fafe9dd58c78bca79692cddb38e"
+  },
+  "proposed_next_ticket": null,
+  "release_gates": [
+    "002",
+    "021"
+  ]
+}
