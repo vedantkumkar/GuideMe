@@ -11,6 +11,7 @@
 - S009 implemented Ticket 010 from clean `feature/local-development-batch` at `7be9755130a6f29228c53a7da0b0cdd60f4eefb9`. Controlled Settings-like before/after pairs passed through the native worker and reducer. All 63 product tests and source smoke passed after one targeted correction. Explorer classification used controlled doubles. Independent supervisor review passed: 63 product tests, seven measurement tests and both smoke checks. [S009 report](../evidence/sessions/S009-postcondition/session-report.md)
 - S010 implemented Ticket 011 from clean `feature/local-development-batch` at `6d92bfb5d96ba029a1637ef6cd7e0e4d348e455d`. A controlled Settings-like window exercised recovery through the native worker, Session and reducer. Explorer sibling classification used controlled doubles. The reducer caps recovery at two offers per step and requires a verified return and target reacquisition. [S010 report](../evidence/sessions/S010-recovery/session-report.md)
 - Current baseline is Windows 11 25H2 en-US, one 1920 × 1080 display at 125%. Synthetic practice and sibling folders were created in local Documents. Keep the generated manifest in out/s004 for reuse. Real-app locator preflight, independent frame labels, input, recovery and safe dismissal await the operator.
+- S011 prepared the Ticket 034 accessible Windows design review from clean `feature/local-development-batch` at `fab2cd5e2f2f3d74293a10c34c83ba98e1d6109a`. Headless checks passed for 13 simulated states, three languages, two text sizes and two viewports. Operator approval, Narrator and fluent-language review remain pending. [Prototype](../docs/design/ticket-034/guide-me-review.html) · [Spec](../docs/design/ticket-034/review-spec.md) · [S011 report](../evidence/sessions/S011-accessible-design/session-report.md)
 
 ## Product priorities
 
@@ -24,7 +25,7 @@ Windows first. Qualify native targeting and verification with Explorer and Setti
 
 ## Handoff
 
-S010 passed independent supervisor review. Ticket 034 design preparation is next in the authorized local batch; final operator design approval remains required before Ticket 006. Ticket 012 depends on Tickets 006 and 008–011. Ticket 006 awaits the Ticket 034 design prerequisite. Ticket 008 still depends on Ticket 002. S004 remains PARTIAL, and Tickets 002 and 021 remain release gates. [Roadmap](../docs/ROADMAP.md)
+S010 passed independent supervisor review. Ticket 034 is ready for operator design review. Proposed next ticket is 006 after the operator approves the design and authorizes implementation. Ticket 012 depends on Tickets 006 and 008–011. Ticket 008 still depends on Ticket 002. S004 remains PARTIAL, and Tickets 002 and 021 remain release gates. [Roadmap](../docs/ROADMAP.md)
 
 S004F records visual confirmation of both native outlines and preserves nine further attempts. Stability, independent geometry and verified workflows remain open. [S004F report](../evidence/sessions/S004F-consolidation/session-report.md)
 

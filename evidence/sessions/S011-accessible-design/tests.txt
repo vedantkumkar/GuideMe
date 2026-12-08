@@ -1,0 +1,6 @@
+Command: node evidence/sessions/S011-accessible-design/check-prototype.cjs
+
+Final run (exit 0, Node v24.12.0, installed headless Microsoft Edge):
+{"scenes":39,"layouts":78,"layoutControls":204,"orderChecks":3,"contrast":[{"theme":"normal","textPairs":8,"boundaryPairs":8,"minimumText":"6.37","minimumBoundary":"4.14"},{"theme":"high","textPairs":8,"boundaryPairs":8,"minimumText":"21.00","minimumBoundary":"10.67"}],"pathChecks":55,"viewport":[1414,807],"contentWidth":1399}
+{"scenes":39,"layouts":78,"layoutControls":204,"orderChecks":3,"contrast":[{"theme":"normal","textPairs":8,"boundaryPairs":8,"minimumText":"6.37","minimumBoundary":"4.14"},{"theme":"high","textPairs":8,"boundaryPairs":8,"minimumText":"21.00","minimumBoundary":"10.67"}],"pathChecks":55,"viewport":[496,807],"contentWidth":481}
+PASS: page links no resources, ships a restrictive CSP, and declares reduced motion.

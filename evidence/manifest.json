@@ -21,7 +21,8 @@
         "status": "complete",
         "evidence_sessions": [
           "S003A",
-          "S003B"
+          "S003B",
+          "S011"
         ]
       },
       {
@@ -350,6 +351,20 @@
       "prompt": "evidence/sessions/S010-recovery/prompt.md",
       "commit_range": {
         "start": "6d92bfb5d96ba029a1637ef6cd7e0e4d348e455d",
+        "end": null
+      }
+    },
+    {
+      "session_id": "S011",
+      "stage": "Plan",
+      "prepares_stage": "Build",
+      "status": "PARTIAL",
+      "human_review": "pending",
+      "metadata": "evidence/sessions/S011-accessible-design/metadata.json",
+      "report": "evidence/sessions/S011-accessible-design/session-report.md",
+      "prompt": "evidence/sessions/S011-accessible-design/prompt.md",
+      "commit_range": {
+        "start": "fab2cd5e2f2f3d74293a10c34c83ba98e1d6109a",
         "end": null
       }
     }

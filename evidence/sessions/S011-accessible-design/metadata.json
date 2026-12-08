@@ -1,0 +1,66 @@
+{
+  "session_id": "S011",
+  "local_date": "2026-12-08",
+  "ticket": "034",
+  "status": "PARTIAL",
+  "human_review": "pending",
+  "baseline": {
+    "branch": "feature/local-development-batch",
+    "commit": "fab2cd5e2f2f3d74293a10c34c83ba98e1d6109a",
+    "working_tree_clean": true
+  },
+  "configuration": {
+    "session_id": "S011",
+    "requested": {
+      "model": "GPT-6.2 Sol",
+      "reasoning_effort": "Medium",
+      "source": "Ticket 034 delegation and roadmap",
+      "mode": "Agent",
+      "active_agents": 1,
+      "parallel_subagents": false,
+      "computer_use": false
+    },
+    "observed": {
+      "model": "gpt-6.2-sol",
+      "reasoning_effort": "medium",
+      "mode": null,
+      "active_agents": 1,
+      "subagents_spawned": 0,
+      "computer_use": false
+    },
+    "model_source": "Codex desktop chat metadata for S011",
+    "rationale": "Bounded multilingual interaction design and deterministic prototype checks."
+  },
+  "verification": {
+    "node": "24.12.0",
+    "edge": "158.0.4370.61",
+    "browser_mode": "headless",
+    "viewport_css_px": [[1414, 807], [496, 807]],
+    "simulated_states": 13,
+    "languages": ["en", "hi", "mr"],
+    "text_scale_percent": [100, 200],
+    "layouts_passed": 156,
+    "controls_measured": 408,
+    "target_minimum_css_px": 48,
+    "state_focus_status_checks_passed": 110,
+    "minimum_text_contrast_normal": 6.37,
+    "minimum_boundary_contrast_normal": 4.14,
+    "minimum_text_contrast_high": 21.0,
+    "minimum_boundary_contrast_high": 10.67,
+    "exit_code": 0,
+    "transcript": "tests.txt"
+  },
+  "targeted_corrections": [
+    "Validate measured headless viewport instead of requiring it to exactly match the requested outer window size.",
+    "Constrain review-toolbar flex items and selector to prevent horizontal overflow in the narrow 200% text layout."
+  ],
+  "artifact_sha256": {
+    "docs/design/ticket-034/guide-me-review.html": "7e1e7f52cdea73270a481b1c6eb213b2a8b0750d4a3ea82a269265d7506f1771",
+    "docs/design/ticket-034/review-spec.md": "a693fced3251a37feefe01970138832fefc87f9d695d2dd6921b72b1d56eab8e",
+    "evidence/sessions/S011-accessible-design/prompt.md": "8e9ee893994597c9e63feb22a86546fbf41b3f090c66b30c99b8a2d4887d8576",
+    "evidence/sessions/S011-accessible-design/tests.txt": "d618e07d10a4f9d1fbf46d533d42bfd7c85d38b597e4a55cc0f18dba39e6aa1b",
+    "evidence/sessions/S011-accessible-design/check-prototype.cjs": "e05c25e34438f284a5c3b69f025bb3b6c371f192683c75f81ed4f59dc7f9de4a"
+  },
+  "proposed_next_ticket": "006",
+  "release_gates": ["002", "021"]
+}

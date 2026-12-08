@@ -104,6 +104,12 @@ Ticket 011 offers a single navigation instruction for either a recognized contro
 
 - [Authorized scope](evidence/sessions/S010-recovery/prompt.md), [acceptance report](evidence/sessions/S010-recovery/session-report.md), [test transcript](evidence/sessions/S010-recovery/tests.txt), and [metadata](evidence/sessions/S010-recovery/metadata.json)
 
+## S011 — Accessible Windows design review · PENDING OPERATOR APPROVAL
+
+Ticket 034 prepared an offline annotated prototype and spec for the Ticket 006 prerequisite. Headless Edge checked 156 state, language, size and viewport combinations. The standard palette measured minimum contrast of 6.37:1 for text and 4.14:1 for control boundaries and focus pairs. Operator review, real keyboard and Narrator checks, and fluent copy review remain pending.
+
+- [Offline prototype](docs/design/ticket-034/guide-me-review.html), [review spec and decision](docs/design/ticket-034/review-spec.md), [authorized scope](evidence/sessions/S011-accessible-design/prompt.md), [session report](evidence/sessions/S011-accessible-design/session-report.md), and [metadata](evidence/sessions/S011-accessible-design/metadata.json)
+
 ## Lifecycle evidence
 
 | Stage | Status | Evidence |
