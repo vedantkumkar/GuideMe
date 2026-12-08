@@ -1,0 +1,58 @@
+S013 verification record, 2026-12-08. Commands run in PowerShell at the repository root.
+Windows build 26200 AMD64, Python 3.11.9, PySide6 6.10.2, existing virtual environment.
+Counts below are test methods. Separate profiles overlap.
+
+Focused credential and accounting contracts
+.\.venv\Scripts\python.exe -m unittest discover -s tests -p 'test_provider*.py' -v
+Initial: 16 collected, 14 passed, 2 opt-in Windows vault tests skipped (0.048s).
+Review probe: reserving once on each of a one-call budget and its shallow copy returned
+two successful reservations. Disabled budget copying and added a regression test.
+Final: 17 collected, 15 passed, 2 opt-in Windows vault tests skipped (0.019s).
+
+Owned Windows Credential Manager trial, in a separate approved process
+$env:GUIDEME_VAULT_FIXTURE='1'
+.\.venv\Scripts\python.exe -m unittest discover -s tests -p test_provider_vault.py -k NativeVaultTests -v
+2 passed (0.047s). Each started with a fresh, absent UUID-named test slot.
+Replacement, read, repeated deletion and absence passed. The second case raised
+after a successful write, deleted in finally and verified absence before and after unwind.
+
+Windows Qt Home
+$env:QT_QPA_PLATFORM='windows'
+.\.venv\Scripts\python.exe -m unittest discover -s tests -p test_home.py -v
+5 passed (8.707s), including Windows font reflow, keyboard and local text submission.
+.\.venv\Scripts\python.exe -m guideme --smoke
+Exit 0.
+
+Offscreen product suite with owned Win32 windows, vault opt-in unset
+$env:QT_QPA_PLATFORM='offscreen'
+$env:GUIDEME_NATIVE_FIXTURES='1'
+.\.venv\Scripts\python.exe -m unittest discover -s tests -v
+Initial: 91 collected, 87 passed, 1 failed, 3 skipped (31.169s).
+test_native_postcondition_child_through_session_and_reducer received None while
+expecting DISCOVERED during after = observe() at tests/test_windows_native.py line 283.
+.\.venv\Scripts\python.exe -m unittest discover -s tests -p test_windows_native.py -k test_native_postcondition_child_through_session_and_reducer -v
+Isolated fixture: 1 passed (8.896s).
+Full rerun after budget copy correction: 92 collected, 88 passed, 1 failed, 3 skipped
+(21.809s). Same assertion during wrong_page = observe() at line 265.
+
+Consecutive comparison in separate processes with the same offscreen and Win32 flags
+git archive -o out/s013-compare/baseline.zip HEAD guideme tests
+Expand-Archive -LiteralPath out/s013-compare/baseline.zip -DestinationPath out/s013-compare/baseline
+Using the checkout's virtual environment from out/s013-compare/baseline, ran
+python -m unittest discover -s tests -v
+Clean baseline: 75 collected, 74 passed, 1 Windows-font skip (24.465s).
+From repository root: .\.venv\Scripts\python.exe -m unittest discover -s tests -v
+Final S013: 92 collected, 89 passed, 3 skipped (26.110s). All eight owned Win32
+fixture methods passed. Windows fonts and both vault trials passed separately.
+The cause of the two earlier fixture failures is unconfirmed.
+
+Evidence checks
+git status --short --branch
+git diff --check
+git diff --cached --check
+git show HEAD:evidence/manifest.json | Out-String | Test-Json -SchemaFile evidence/schema.json
+Test-Json -Path evidence/manifest.json -SchemaFile evidence/schema.json
+Both whole-manifest checks report the existing S012B status and operator_verification
+schema errors. The S013 entry validates against the session schema. Verified S013
+lifecycle references, session ID uniqueness, relative report links, usage record,
+artifact SHA-256 values and whitespace in the untracked deliverables separately.

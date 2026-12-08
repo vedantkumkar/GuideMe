@@ -1,0 +1,103 @@
+{
+  "session_id": "S013",
+  "local_date": "2026-12-08",
+  "ticket": "013",
+  "status": "PASS",
+  "human_review": "pending",
+  "baseline": {
+    "branch": "feature/local-development-batch",
+    "commit": "e145c88e532cb375786aea13282da4f61e667367",
+    "working_tree_clean": true
+  },
+  "configuration": {
+    "session_id": "S013",
+    "requested": {
+      "model": "GPT-6.2 Astra",
+      "reasoning_effort": "High",
+      "source": "Ticket 013 delegation and roadmap",
+      "mode": "Agent",
+      "active_agents": 1,
+      "parallel_subagents": false,
+      "computer_use": false
+    },
+    "observed": {
+      "model": "gpt-6.2-astra",
+      "reasoning_effort": "high",
+      "mode": null,
+      "active_agents": 1,
+      "subagents_spawned": 0,
+      "computer_use": false
+    },
+    "model_source": "Codex desktop chat metadata for S013, read without message history",
+    "rationale": "The native credential ownership boundary, secret handling and concurrent reservation accounting require careful review."
+  },
+  "environment": {
+    "windows_build": 26200,
+    "architecture": "AMD64",
+    "python": "3.11.9",
+    "pyside6": "6.10.2"
+  },
+  "automated_tests": {
+    "focused_final": {
+      "passed": 15,
+      "failed": 0,
+      "skipped": 2
+    },
+    "owned_windows_vault": {
+      "passed": 2,
+      "cleanup_after_failure": true
+    },
+    "windows_qt": {
+      "passed": 5
+    },
+    "offscreen_attempts": [
+      {
+        "passed": 87,
+        "failed": 1,
+        "skipped": 3
+      },
+      {
+        "passed": 88,
+        "failed": 1,
+        "skipped": 3
+      },
+      {
+        "passed": 89,
+        "failed": 0,
+        "skipped": 3
+      }
+    ],
+    "isolated_native_postcondition_retry": {
+      "passed": 1
+    },
+    "baseline_offscreen": {
+      "passed": 74,
+      "failed": 0,
+      "skipped": 1
+    },
+    "source_smoke_exit": 0,
+    "record": "tests.txt"
+  },
+  "targeted_corrections": [
+    "Prevent copying a live session budget from duplicating its call and monetary allowance."
+  ],
+  "production_vault_accesses": 0,
+  "provider_requests": 0,
+  "provider_spend_usd": 0,
+  "release_gates": [
+    "002",
+    "021"
+  ],
+  "proposed_next_provider_ticket": "003 (requires key, terms and budget approval)",
+  "artifact_sha256": {
+    "guideme/credentials.py": "163a239ef66a0ce722505df2d3c2f0ce3135c0356480a047908a8fb9ab29bef7",
+    "guideme/provider_settings.py": "0ed9978e486b8e40fc824711bef89f258f178c3b63c65ca037c1d6c0613ba66c",
+    "tests/test_provider_vault.py": "28d288b5ba9c9cfaaa2be41748fd75ab137a1f977ebdd674af408bdd7d41a421",
+    "tests/test_provider_settings.py": "9994202cccd5dc37d80eb1d12c88aaad60760527edfd117d292bcba6b235af84",
+    "evidence/sessions/S013-provider-settings/tests.txt": "bbb3b95854bb9224e24fe95379b30d5bf388b72f2a06781b632175b8c3c3d617",
+    "evidence/sessions/S013-provider-settings/session-report.md": "3309e50d8a4eaa17ca9a78f9abe1c36f910dfc968fc648741b75c9b3c27257a7",
+    "evidence/sessions/S013-provider-settings/prompt.md": "5fcb535bb200c5479da986b6ecfc179ae374dd3b12e73467eb08fd83ddeffda4",
+    "evidence/sessions/S013-provider-settings/dot-review.md": "7418c11246012b66330cd5eadc8809ae6219cfe44f1de0d1d5e3c2dd72842d42"
+  },
+  "independent_review": "dot-review.md"
+}

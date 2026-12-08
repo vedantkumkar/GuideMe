@@ -1,0 +1,20 @@
+# S013 — Local Gemini settings and Windows credentials
+
+Ticket 013 passed its scoped acceptance checks on Windows build 26200 AMD64. Dot's independent review and commit are pending. The clean starting commit was `e145c88e532cb375786aea13282da4f61e667367` on `feature/local-development-batch`. The roadmap calls for synthetic credential and limit checks, so the implementation exposes a local Python API. The frozen application UI has no new setup or Adaptive entry point. [Delegation](prompt.md) · [Roadmap](../../../docs/ROADMAP.md) · [Architecture](../../../docs/ARCHITECTURE.md)
+
+| Acceptance criterion | Result |
+|---|---|
+| One user-local Windows credential | The adapter binds typed Win32 operations for a single generic entry, `GuideMe/Gemini`. The blob contains only the key. Writes clear the native staging buffer. Successful reads release the Windows allocation with `CredFree`, including rejected records. The target name scopes lookup within the current user's vault. |
+| Fail-closed setup and deletion | A readable missing slot permits setup. Denied access, a missing backend or an invalid record disables setup. Deletion also succeeds when the entry is already absent. The adapter bounds key input and native blob length at 2,560 bytes. |
+| Secret handling | The key wrapper hides its contents on display and rejects serialization. Synthetic exception and canary tests covered backend errors, stdout, stderr, logging, JSON and pickle. Python can retain plaintext bytes in memory. There is no guarantee of secure erasure or crash-dump protection. |
+| Validated settings and limits | The caller supplies the model ID. Deadline is 1–10 seconds and retry ceiling is 0–1, defaulting to zero retries. The settings and budget live in memory. No endpoint, model capability or price was selected. |
+| Reserve before use | A fresh budget permits zero calls and zero USD. Explicit integer ceilings, a separate positive permission decision and a positive worst-case cost in millionths of a US dollar are required. A reservation atomically consumes one call and its full worst-case cost. Finishing reopens one in-flight slot. A failure, cancellation or uncertain charge keeps the reservation consumed. Each future retry needs a fresh reservation. |
+| Startup and privacy | All five native Qt Home tests and source startup passed. Existing observation, capture, microphone and network policies still govern their operations. Provider calls and spend were zero. |
+
+Both opt-in Windows vault tests passed. They used generated synthetic values and fresh UUID-named targets under a separate test namespace. Each test checked absence before writing and after cleanup. One deliberately raised an exception after writing. The tests never opened the production vault entry. [Vault adapter](../../../guideme/credentials.py) · [Vault tests](../../../tests/test_provider_vault.py)
+
+One targeted correction closed an allowance duplication found during review. A shallow copy of a live budget could reserve against the same original limit independently. The corrected budget rejects copying and serialization. Concurrent, stale-token, malformed, disallowed and exhausted reservations passed. [Budget implementation](../../../guideme/provider_settings.py) · [Settings tests](../../../tests/test_provider_settings.py)
+
+The final offscreen suite passed 89 of 92 collected tests with three profile-specific skips covered separately. Two earlier runs failed in the existing native postcondition fixture. Its isolated retry, the clean baseline comparison and the final full run passed. The cause remains open. Both baseline and final whole-manifest validation also report the same two S012B schema errors. The S013 manifest entry and artifact hashes validate separately. [Commands and results](tests.txt) · [Configuration and hashes](metadata.json)
+
+Proposed next provider ticket is 003 once the operator approves the key, terms and budget. Ticket 014 requires the remaining roadmap prerequisites. Tickets 002 and 021 are still release gates. S013 has no live provider, billing, packaging or release qualification.

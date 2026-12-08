@@ -45,7 +45,8 @@
           "S010",
           "S012",
           "S012A",
-          "S012B"
+          "S012B",
+          "S013"
         ]
       },
       {
@@ -67,7 +68,8 @@
           "S010",
           "S012",
           "S012A",
-          "S012B"
+          "S012B",
+          "S013"
         ]
       },
       {
@@ -422,7 +424,7 @@
       "session_id": "S012B",
       "stage": "Build",
       "prepares_stage": "Test",
-      "status": "COMPLETE",
+      "status": "PASS",
       "human_review": "approved",
       "metadata": "evidence/sessions/S012B-soft-blue-home/metadata.json",
       "report": "evidence/sessions/S012B-soft-blue-home/session-report.md",
@@ -430,8 +432,21 @@
       "commit_range": {
         "start": "85af2efcd667093ecc60e2f55d80f21620d8afd2",
         "end": "79988ec99d6d71b230c4100c0d4d8cdface32c4b"
-      },
-      "operator_verification": "evidence/sessions/S012B-soft-blue-home/operator-verification.md"
+      }
+    },
+    {
+      "session_id": "S013",
+      "stage": "Build",
+      "prepares_stage": "Test",
+      "status": "PASS",
+      "human_review": "pending",
+      "metadata": "evidence/sessions/S013-provider-settings/metadata.json",
+      "report": "evidence/sessions/S013-provider-settings/session-report.md",
+      "prompt": "evidence/sessions/S013-provider-settings/prompt.md",
+      "commit_range": {
+        "start": "e145c88e532cb375786aea13282da4f61e667367",
+        "end": null
+      }
     }
   ]
 }

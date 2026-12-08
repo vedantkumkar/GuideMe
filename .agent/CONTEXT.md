@@ -38,7 +38,9 @@ Windows first. Qualify native targeting and verification with Explorer and Setti
 
 ## Handoff
 
-The owner approved the S012B visual direction and reported all manual accessibility checks passed. Ticket 006 is complete. [Operator verification](../evidence/sessions/S012B-soft-blue-home/operator-verification.md) and [independent review](../evidence/sessions/S012B-soft-blue-home/dot-review.md) remain distinct. No further visual redesign. Ticket 002 blocks 008; Ticket 012 still needs 008. Start Ticket 013, the credential configuration prerequisite for Adaptive AI. Tickets 002 and 021 remain release gates; publication remains on hold. [Roadmap](../docs/ROADMAP.md)
+The owner approved the S012B visual direction and reported all manual accessibility checks passed. Ticket 006 is complete. [Operator verification](../evidence/sessions/S012B-soft-blue-home/operator-verification.md) and [independent review](../evidence/sessions/S012B-soft-blue-home/dot-review.md) remain distinct. No further visual redesign. Ticket 002 blocks 008 and Ticket 012 still needs 008. Tickets 002 and 021 remain release gates. Publication remains on hold. [Roadmap](../docs/ROADMAP.md)
+
+S013 implemented the Ticket 013 local Gemini credential and budget boundaries at clean baseline `e145c88`. The owned Windows vault trials passed. The final offscreen suite passed after two earlier failures in an existing native fixture. Independent review passed and Ticket 013 is complete. The next critical gate is physical Ticket 002. Next provider ticket is 003, subject to explicit key, terms and budget approval. Ticket 014 also needs the remaining native prerequisites. [S013 report](../evidence/sessions/S013-provider-settings/session-report.md)
 
 S004F records visual confirmation of both native outlines and preserves nine further attempts. Stability, independent geometry and verified workflows remain open. [S004F report](../evidence/sessions/S004F-consolidation/session-report.md)
 

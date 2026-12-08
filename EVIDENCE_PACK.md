@@ -134,6 +134,12 @@ The owner’s supplied reference governs the updated native Home. It has a paint
 
 - [Authorized scope](evidence/sessions/S012B-soft-blue-home/prompt.md), [session report](evidence/sessions/S012B-soft-blue-home/session-report.md), [capture harness](evidence/sessions/S012B-soft-blue-home/capture_home.py), [test transcript](evidence/sessions/S012B-soft-blue-home/tests.txt), and [metadata](evidence/sessions/S012B-soft-blue-home/metadata.json)
 
+## S013 — Local Gemini configuration and Windows credentials
+
+Ticket 013 passed its local acceptance checks. Two isolated Windows Credential Manager trials verified replacement and deletion, including cleanup after an injected failure. The final offscreen suite passed after two earlier failures in an existing native fixture. Dot's independent review is pending. [Delegation](evidence/sessions/S013-provider-settings/prompt.md) · [Report](evidence/sessions/S013-provider-settings/session-report.md) · [Verification record](evidence/sessions/S013-provider-settings/tests.txt) · [Metadata and hashes](evidence/sessions/S013-provider-settings/metadata.json)
+
+[S013 independent acceptance](evidence/sessions/S013-provider-settings/dot-review.md) confirms the isolated synthetic vault and spending limits. No Gemini request or spend.
+
 ## Lifecycle evidence
 
 | Stage | Status | Evidence |
