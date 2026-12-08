@@ -429,7 +429,7 @@
       "prompt": "evidence/sessions/S012B-soft-blue-home/prompt.md",
       "commit_range": {
         "start": "85af2efcd667093ecc60e2f55d80f21620d8afd2",
-        "end": null
+        "end": "79988ec99d6d71b230c4100c0d4d8cdface32c4b"
       },
       "operator_verification": "evidence/sessions/S012B-soft-blue-home/operator-verification.md"
     }

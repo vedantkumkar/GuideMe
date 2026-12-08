@@ -313,10 +313,10 @@
     "guideme/home_copy.py": "3692d011367b6fd8f6a3ae440d12563ab7baeb0916d69da28666c77fba28027c",
     "tests/test_home.py": "ae79922bdbc9442e04886828ea370e3df1ed23d1cf77855d510e3e581cb0af35",
     "evidence/sessions/S012B-soft-blue-home/operator-verification.md": "761007432ee3e640d9160141ac31da634186fa8350cbd50f897aac16958c05d4",
-    "evidence/sessions/S012B-soft-blue-home/dot-review.md": "3f29b3a270efeffd547414f4d03011884648d66bc3728405f3dbe7fee677f79d",
-    "evidence/sessions/S012B-soft-blue-home/operator-checklist.md": "bacbc87c830dd2199e262d5ddb02dd18e52b439702266b2993c39ae6955eaad3",
-    "evidence/sessions/S012B-soft-blue-home/visual-approval.md": "3df1db0d19f5217b257b8dea981eea6fdfc8e894e712866be17dde5bfd534fbc",
-    "docs/design/GUIDEME-DESIGN-SYSTEM.md": "d22a149a32eeda1feb564d3011452b092bd3c7c33f4c59a356aa42c50995cc2d"
+    "evidence/sessions/S012B-soft-blue-home/dot-review.md": "4cc0d77d6ebc92ea2bf577af89ae3d23cbe5c63de69706929187ede55786725f",
+    "evidence/sessions/S012B-soft-blue-home/operator-checklist.md": "23b1567b1e1d64a392246797a33a03ca94c370a1b942c76109234f5f18fe906b",
+    "evidence/sessions/S012B-soft-blue-home/visual-approval.md": "a5e79e985191ea370e6443be54ee592c99f28df2e6e9de7056c3d38666782700",
+    "docs/design/GUIDEME-DESIGN-SYSTEM.md": "9bf0318aaa6f2b3d9dc58ba10a1b070165aadeb717b4af3a26bcf45b2aa7a5a5"
   },
   "private_artifact_sha256": {
     "out/s012b/home-en-maximized.png": "71a3de9190b7df59bf1802afcd2161a9580abf488556a70eded931dbd2dcb791",
