@@ -8,13 +8,17 @@ from ctypes import wintypes as w
 from pathlib import Path
 from queue import Queue, Empty
 from threading import Thread
-from time import monotonic, sleep
+from time import perf_counter, sleep
 from unittest import TestCase, skipUnless
+from uuid import uuid4
 
-from guideme.contracts import ControlRole, SemanticTarget
-from guideme.windows_observation import Lease, child_main, decode_reply, observe_request
-from guideme.windows_scope import NativeScope, ScopeLost, Surface, WindowEvents, Windows, api
+from guideme.contracts import ControlRole, GuidanceMode, ObservationOutcome, SemanticTarget, WindowState
+from guideme.session import Session
+from guideme.skill_state import PostconditionObserved, SkillPhase, SkillRun, StepReady, reduce_skill
+from guideme.windows_observation import Lease, child_main, decode_reply, decode_state, observe_request
+from guideme.windows_scope import NativeScope, ScopeLost, Surface, WindowEvents, WindowSelection, Windows, api
 from guideme.windows_uia import Ambiguous, discover
+from test_postcondition import native_definition
 
 
 def fixture_window(mode):
@@ -32,15 +36,32 @@ def fixture_window(mode):
                        260, 27, main, index + 1, None, None)
         if not child:
             raise RuntimeError("Fixture control creation failed.")
+        return child
 
-    if mode != "unknown":
-        add("Button", "Visual effects", 0)
-    add("Button", "Text size", 1, 0x08000000 if mode == "disabled" else 0)
-    if mode == "duplicate":
-        add("Button", "Text size", 2)
-    elif mode == "protected":
-        add("Edit", "synthetic-native-canary", 2, 0x20)  # ES_PASSWORD
-    add("Button", "synthetic-unrelated-control", 3)
+    if mode == "postcondition":
+        c.WinDLL("comctl32").InitCommonControls()
+        send = api(user, "SendMessageW", w.LPARAM, w.HWND, w.UINT, w.WPARAM, w.LPARAM)
+        navigation = add("ListBox", "", 0, 0x00010001)  # WS_TABSTOP | LBS_NOTIFY
+        labels = (c.create_unicode_buffer("Accessibility"), c.create_unicode_buffer("Home"))
+        for label in labels:
+            send(navigation, 0x0180, 0, c.addressof(label))  # LB_ADDSTRING
+        send(navigation, 0x0186, 0, 0)  # LB_SETCURSEL, direct fixture state mutation
+        overview = add("Button", "Visual effects", 1)
+        target = add("Button", "Text size", 2)
+        heading = add("Static", "Text size", 3)
+        slider = add("msctls_trackbar32", "Text size", 4, 0x00010000)
+        duplicate = add("Static", "Text size", 5)
+        for node in (heading, slider, duplicate):
+            show(node, 0)
+    else:
+        if mode != "unknown":
+            add("Button", "Visual effects", 0)
+        add("Button", "Text size", 1, 0x08000000 if mode == "disabled" else 0)
+        if mode == "duplicate":
+            add("Button", "Text size", 2)
+        elif mode == "protected":
+            add("Edit", "synthetic-native-canary", 2, 0x20)  # ES_PASSWORD
+        add("Button", "synthetic-unrelated-control", 3)
     show(main, 4)  # SW_SHOWNOACTIVATE
     print(f"{main} {os.getpid()}", flush=True)
     msg = w.MSG()
@@ -50,6 +71,13 @@ def fixture_window(mode):
         if msg.hWnd == main and msg.message == 0x8000:  # private fixture command
             show(main, 0)
             show(main, 4)
+        elif msg.hWnd == main and msg.message == 0x8001 and mode == "postcondition":
+            page = msg.wParam
+            send(navigation, 0x0186, int(page == 4), 0)
+            for node, visible in ((overview, page == 0), (target, page == 0), (heading, page in (1, 2, 3)),
+                                  (slider, page in (2, 3)), (duplicate, page == 3)):
+                show(node, 4 if visible else 0)
+            print("ready", flush=True)
         else:
             dispatch(c.byref(msg))
 
@@ -78,7 +106,7 @@ def fixture_child(hwnd, pid):
 @skipUnless(os.name == "nt" and os.environ.get("GUIDEME_NATIVE_FIXTURES") == "1",
             "Set GUIDEME_NATIVE_FIXTURES=1 to exercise owned Win32 test windows")
 class Win32FixtureTests(TestCase):
-    def launch(self, mode):
+    def launch(self, mode, *, return_process=False):
         project = Path(__file__).resolve().parent.parent
         command = [sys._base_executable, "-c",
                    "from test_windows_native import fixture_window; import sys; fixture_window(sys.argv[1])", mode]
@@ -95,7 +123,7 @@ class Win32FixtureTests(TestCase):
         windows = FixtureWindows(window, pid)
         scope = windows.resolve(window)
         self.assertIsNotNone(scope)
-        return windows, scope
+        return (windows, scope, process) if return_process else (windows, scope)
 
     def close_fixture(self, process):
         if process.poll() is None:
@@ -135,8 +163,8 @@ class Win32FixtureTests(TestCase):
             events.bind(scope)
             events.require(scope, 0)
             self.assertTrue(post(scope.frame.hwnd, 0x8000, 0, 0))
-            deadline = monotonic() + 1
-            while not events.pump() and monotonic() < deadline:
+            deadline = perf_counter() + 1
+            while not events.pump() and perf_counter() < deadline:
                 sleep(0.01)
             self.assertEqual(windows.resolve(scope.frame.hwnd), scope)
             with self.assertRaises(ScopeLost):
@@ -144,7 +172,7 @@ class Win32FixtureTests(TestCase):
 
     def test_kernel_lease_revocation_blocks_acquisition_and_discards_completed_result(self):
         windows, scope = self.launch("single")
-        first = Lease(scope, monotonic() + 3, windows)
+        first = Lease(scope, perf_counter() + 3, windows)
         self.addCleanup(first.close)
         actual = observe_request(first.payload, windows_factory=lambda: windows)
         self.assertEqual(decode_reply(actual, scope.surface)[1][0].target, SemanticTarget.TEXT_SIZE)
@@ -154,7 +182,7 @@ class Win32FixtureTests(TestCase):
         actual = observe_request(request, windows_factory=lambda: windows, discover_window=lambda *args: calls.append(args))
         self.assertEqual(actual, b"")
         self.assertEqual(calls, [])
-        second = Lease(scope, monotonic() + 3, windows)
+        second = Lease(scope, perf_counter() + 3, windows)
         self.addCleanup(second.close)
 
         def revoke_after_discovery(native, guard):
@@ -167,7 +195,7 @@ class Win32FixtureTests(TestCase):
 
     def test_child_pipe_returns_real_candidate_for_owned_fixture(self):
         windows, scope = self.launch("single")
-        lease = Lease(scope, monotonic() + 5, windows)
+        lease = Lease(scope, perf_counter() + 5, windows)
         self.addCleanup(lease.close)
         script = "from test_windows_native import fixture_child; import sys; sys.exit(fixture_child(*map(int, sys.argv[1:])))"
         env = {**os.environ, "PYTHONPATH": str(Path(__file__).resolve().parent)}
@@ -176,3 +204,78 @@ class Win32FixtureTests(TestCase):
         self.assertEqual(result.returncode, 0)
         self.assertEqual(result.stderr, b"")
         self.assertEqual(decode_reply(result.stdout, scope.surface)[1][0].target, SemanticTarget.TEXT_SIZE)
+
+    def change_page(self, process, hwnd, page):
+        post = api(c.WinDLL("user32"), "PostMessageW", w.BOOL, w.HWND, w.UINT, w.WPARAM, w.LPARAM)
+        self.assertTrue(post(hwnd, 0x8001, page, 0))
+        reply = Queue(1)
+        Thread(target=lambda: reply.put(process.stdout.readline()), daemon=True).start()
+        self.assertEqual(reply.get(timeout=3).strip(), "ready")
+
+    def test_native_postcondition_child_through_session_and_reducer(self):
+        from PySide6.QtTest import QTest
+        from PySide6.QtWidgets import QApplication
+
+        from guideme.native_worker import NativeWorker
+
+        app = QApplication.instance() or QApplication([])
+        windows, native, process = self.launch("postcondition", return_process=True)
+        selection = WindowSelection(windows)
+        self.addCleanup(selection.clear)
+        command = [sys._base_executable, "-c", "import sys; sys.path.insert(0, 'tests'); "
+                   "from test_windows_native import fixture_child; sys.exit(fixture_child(*map(int, sys.argv[1:])))",
+                   str(windows.hwnd), str(windows.pid)]
+        worker = NativeWorker(command, selection=selection)
+        session = Session(worker, lambda state: None, timeout_seconds=5, window_context=selection.current)
+        self.addCleanup(session.close)
+        worker.authorize = session.observation_deadline
+        worker.replied.connect(session.accept_reply)
+        context = selection.select()
+        self.assertIsNotNone(context)
+
+        def observe():
+            samples = []
+            grant = session.grant_window_observation(context.window_token)
+            self.assertIsNotNone(grant)
+            self.assertTrue(session.observe_state(GuidanceMode.VERIFIED_SKILL, grant, samples.append))
+            deadline = perf_counter() + 6
+            while worker.busy and perf_counter() < deadline:
+                QTest.qWait(10)
+            self.assertFalse(worker.busy)
+            self.assertFalse(session.observe_state(GuidanceMode.VERIFIED_SKILL, grant, samples.append))
+            self.assertEqual(session.state.outcome, ObservationOutcome.DISCOVERED)
+            sample, = samples
+            return sample
+
+        run = SkillRun(native_definition(), uuid4())
+        before = observe()
+        self.assertIs(before.state, WindowState.SETTINGS_ACCESSIBILITY)
+        now = perf_counter()
+        run = reduce_skill(run, StepReady(run.check_key, before.revision, run.current_step.target,
+                                         run.current_step.before, before, now + 10), now=now)
+        self.assertIs(run.phase, SkillPhase.WAITING)
+        unchanged = observe()
+        run = reduce_skill(run, PostconditionObserved(run.check_key, unchanged), now=perf_counter())
+        self.assertIs(run.phase, SkillPhase.WAITING)
+        self.assertEqual(run.last_revision, unchanged.revision)
+        self.change_page(process, native.frame.hwnd, 2)
+        after = observe()
+        self.assertIs(after.state, WindowState.SETTINGS_TEXT_SIZE)
+        run = reduce_skill(run, PostconditionObserved(run.check_key, after), now=perf_counter())
+        self.assertIs(run.phase, SkillPhase.COMPLETE)
+
+    def test_native_state_abstains_on_heading_only_duplicate_and_revoked_lease(self):
+        windows, scope, process = self.launch("postcondition", return_process=True)
+        for page, expected in ((1, ObservationOutcome.UNAVAILABLE), (3, ObservationOutcome.AMBIGUOUS)):
+            with self.subTest(page=page):
+                self.change_page(process, scope.frame.hwnd, page)
+                lease = Lease(scope, perf_counter() + 5, windows, read_state=True)
+                self.addCleanup(lease.close)
+                raw = observe_request(lease.payload, windows_factory=lambda: windows)
+                self.assertEqual(decode_state(raw, scope.surface), (expected, None))
+                lease.close()
+        lease = Lease(scope, perf_counter() + 5, windows, read_state=True)
+        request = lease.payload
+        lease.close()
+        actual = observe_request(request, windows_factory=lambda: windows, state_reader=lambda *_: self.fail("revoked"))
+        self.assertEqual(actual, b"")

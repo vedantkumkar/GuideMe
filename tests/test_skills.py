@@ -97,7 +97,8 @@ class SkillLoaderTests(TestCase):
                 self.assert_rejected_bytes(json.dumps(data).encode(), reason)
         for field, value in (
             ("before", {"op": "eval"}), ("after", "unknown"), ("action", "execute"),
-            ("target", "screen_coordinates"), ("instruction_key", "https://example.invalid"),
+            ("before", "settings_home"), ("target", "screen_coordinates"), ("target", "accessibility"),
+            ("instruction_key", "https://example.invalid"),
             ("extra", True),
         ):
             with self.subTest(step_field=field):

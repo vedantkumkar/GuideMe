@@ -92,14 +92,20 @@ Ticket 009 added a versioned, integrity-checked loader for reviewed skill defini
 
 - [Authorized scope](evidence/sessions/S008-skill-loader/prompt.md), [acceptance report](evidence/sessions/S008-skill-loader/session-report.md), [test transcript](evidence/sessions/S008-skill-loader/tests.txt), and [metadata](evidence/sessions/S008-skill-loader/metadata.json)
 
+## S009 — Independent native postconditions
+
+Ticket 010 pairs fresh state reads from a continuously selected window. An owned Win32 Settings-like fixture stayed on the same step after a no-op and completed after an independently observed page transition. A heading without its slider and a duplicate heading both withheld evidence. All 63 product tests and offscreen source smoke passed. Actual Explorer and Settings qualification, including compact Settings, remains open. Independent supervisor review passed: 63 product tests, seven measurement tests, both smoke checks and matching evidence hashes. This is not a separate human sign-off.
+
+- [Authorized scope](evidence/sessions/S009-postcondition/prompt.md), [acceptance report](evidence/sessions/S009-postcondition/session-report.md), [test transcript](evidence/sessions/S009-postcondition/tests.txt), and [metadata](evidence/sessions/S009-postcondition/metadata.json)
+
 ## Lifecycle evidence
 
 | Stage | Status | Evidence |
 |---|---|---|
 | Understand | Complete and subsequently reviewed | [Session report](evidence/sessions/S001-understand/session-report.md) |
 | Plan | Complete in S003A/S003B | Approved architecture, amended roadmap and S004 smoke ticket. |
-| Build | In progress | S004 experimental Windows harness, S005 product foundation, S006 privacy controls, S007 Windows observation adapter, and S008 reviewed skill loader and reducer. |
-| Test | In progress | S004 fixture checks, S005 foundation checks, S006 synthetic privacy checks, S007 native fixture and synthetic checks, and S008 skill and regression checks passed. The S004 physical smoke gate remains open. |
+| Build | In progress | S004 experimental Windows harness, S005 product foundation, S006 privacy controls, S007 Windows observation adapter, S008 reviewed skill loader and reducer, and S009 independent native postconditions. |
+| Test | In progress | S004 through S009 fixture and regression checks are recorded above. The S004 physical smoke gate remains open. |
 | Review | Pending | Independent implementation review has yet to occur. |
 | Document | Pending | Discovery documents support Understand. The dedicated product documentation stage remains pending. |
 | Ship | Pending | No published release or hosted product demo. |

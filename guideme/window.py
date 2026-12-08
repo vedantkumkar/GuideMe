@@ -2,7 +2,7 @@
 
 import os
 from collections.abc import Callable
-from time import monotonic
+from time import perf_counter
 
 from PySide6.QtCore import QTimer, Qt
 from PySide6.QtGui import QCloseEvent, QShortcut
@@ -21,7 +21,7 @@ class GuideMeWindow(QWidget):
         timeout_seconds: float = 1.0,
         *,
         window_context: Callable[[], WindowContext | None] | None = None,
-        now: Callable[[], float] = monotonic,
+        now: Callable[[], float] = perf_counter,
     ) -> None:
         super().__init__()
         self.setWindowTitle("GuideMe")

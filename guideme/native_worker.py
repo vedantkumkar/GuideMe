@@ -6,7 +6,7 @@ from collections.abc import Callable, Sequence
 from PySide6.QtCore import QObject, QProcess, Signal
 
 from guideme.contracts import ObservationOutcome, ObservationReply, ObservationScope
-from guideme.windows_observation import Lease, MAX_REPLY, decode_reply
+from guideme.windows_observation import Lease, MAX_REPLY, decode_reply, decode_state
 from guideme.windows_scope import Surface, WindowSelection, Windows
 
 
@@ -40,15 +40,23 @@ class NativeWorker(QObject):
         self._reply = bytearray()
         self._overflow = False
         self._cancelled = False
+        self._read_state = False
 
     @property
     def busy(self) -> bool:
         return self._scope is not None
 
     def start(self, scope: ObservationScope) -> None:
+        self._start(scope, read_state=False)
+
+    def start_state(self, scope: ObservationScope) -> None:
+        self._start(scope, read_state=True)
+
+    def _start(self, scope: ObservationScope, *, read_state: bool) -> None:
         if self.busy:
             raise RuntimeError("The previous observation worker is still active.")
         self._scope = scope
+        self._read_state = read_state
         self._cancelled = False
         self._reply.clear()
         self._overflow = False
@@ -73,7 +81,7 @@ class NativeWorker(QObject):
                 native = self._selection.acquire(scope.window_token) if deadline is not None else None
                 if native is not None:
                     self._surface = native.surface
-                    self._lease = Lease(native, deadline, Windows())
+                    self._lease = Lease(native, deadline, Windows(), read_state=self._read_state)
                     payload = self._lease.payload
                     if self._process.write(payload) != len(payload):
                         self._process.kill()
@@ -86,7 +94,7 @@ class NativeWorker(QObject):
         if self._overflow:
             return
         self._reply.extend(bytes(self._process.read(MAX_REPLY + 1 - len(self._reply))))
-        if len(self._reply) > MAX_REPLY:
+        if len(self._reply) > (2 if self._read_state else MAX_REPLY):
             self._overflow = True
             self._reply.clear()
             self._process.kill()
@@ -94,6 +102,7 @@ class NativeWorker(QObject):
     def _finished(self, code: int, status: QProcess.ExitStatus) -> None:
         outcome = ObservationOutcome.FAILED
         candidates = ()
+        state = None
         if status is QProcess.ExitStatus.NormalExit and code == 0:
             outcome = ObservationOutcome.UNAVAILABLE
             if self._selection is not None:
@@ -103,10 +112,13 @@ class NativeWorker(QObject):
                         outcome = ObservationOutcome.FAILED
                     elif (self._surface is not None and self._scope is not None and self.authorize
                           and self.authorize(self._scope) is not None):
-                        outcome, candidates = decode_reply(self._reply, self._surface)
+                        if self._read_state:
+                            outcome, state = decode_state(self._reply, self._surface)
+                        else:
+                            outcome, candidates = decode_reply(self._reply, self._surface)
                 except Exception:
                     outcome = ObservationOutcome.FAILED
-        self._complete(outcome, candidates)
+        self._complete(outcome, candidates, state)
 
     def _error(self, error: QProcess.ProcessError) -> None:
         if error is QProcess.ProcessError.FailedToStart:
@@ -119,7 +131,7 @@ class NativeWorker(QObject):
         self._surface = None
         self._reply.clear()
 
-    def _complete(self, outcome: ObservationOutcome, candidates=()) -> None:
+    def _complete(self, outcome: ObservationOutcome, candidates=(), state=None) -> None:
         scope = self._scope
         if scope is None:
             return
@@ -127,6 +139,6 @@ class NativeWorker(QObject):
         self._scope = None
         self._release()
         if not cancelled:
-            self.replied.emit(ObservationReply(scope.generation, outcome, candidates))
+            self.replied.emit(ObservationReply(scope.generation, outcome, candidates, state))
         if not self.busy:
             self.drained.emit()

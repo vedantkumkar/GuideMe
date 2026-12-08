@@ -38,7 +38,8 @@
           "S005",
           "S006",
           "S007",
-          "S008"
+          "S008",
+          "S009"
         ]
       },
       {
@@ -55,7 +56,8 @@
           "S005",
           "S006",
           "S007",
-          "S008"
+          "S008",
+          "S009"
         ]
       },
       {
@@ -318,6 +320,20 @@
       "prompt": "evidence/sessions/S008-skill-loader/prompt.md",
       "commit_range": {
         "start": "1632fed92507ce0a5a4035a7a821c3288513c457",
+        "end": null
+      }
+    },
+    {
+      "session_id": "S009",
+      "stage": "Build",
+      "prepares_stage": "Test",
+      "status": "PASS",
+      "human_review": "pending",
+      "metadata": "evidence/sessions/S009-postcondition/metadata.json",
+      "report": "evidence/sessions/S009-postcondition/session-report.md",
+      "prompt": "evidence/sessions/S009-postcondition/prompt.md",
+      "commit_range": {
+        "start": "7be9755130a6f29228c53a7da0b0cdd60f4eefb9",
         "end": null
       }
     }

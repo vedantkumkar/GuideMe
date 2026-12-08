@@ -66,12 +66,35 @@ class SemanticTarget(IntEnum):
     TEXT_SIZE = 3
 
 
+class WindowState(IntEnum):
+    EXPLORER_THIS_PC = 1
+    EXPLORER_LOCAL_DOCUMENTS = 2
+    SETTINGS_HOME = 3
+    SETTINGS_SYSTEM = 4
+    SETTINGS_ACCESSIBILITY = 5
+    SETTINGS_TEXT_SIZE = 6
+
+
+@dataclass(frozen=True, slots=True)
+class StateSample:
+    """A local result from one authorized read of the continuously selected window."""
+
+    window_token: UUID
+    revision: int
+    state: WindowState
+    started_at: float
+    received_at: float
+    expires_at: float
+
+
 class ControlRole(IntEnum):
     # Stable Windows UIA control type identifiers.
     BUTTON = 50000
     HYPERLINK = 50005
     LIST_ITEM = 50007
+    SLIDER = 50015
     TAB_ITEM = 50019
+    TEXT = 50020
     TOOL_BAR = 50021
     TREE = 50023
     TREE_ITEM = 50024
@@ -92,6 +115,7 @@ class ObservationReply:
     generation: UUID
     outcome: ObservationOutcome
     candidates: tuple[SemanticCandidate, ...] = ()
+    window_state: WindowState | None = None
 
 
 class ObservationWorker(Protocol):
@@ -99,6 +123,8 @@ class ObservationWorker(Protocol):
     def busy(self) -> bool: ...
 
     def start(self, scope: ObservationScope) -> None: ...
+
+    def start_state(self, scope: ObservationScope) -> None: ...
 
     def cancel(self) -> None: ...
 

@@ -6,19 +6,20 @@ from contextlib import ExitStack
 from ctypes import wintypes as w
 from math import isfinite
 from struct import Struct
-from time import monotonic
+from time import perf_counter
 from uuid import UUID, uuid4
 
-from guideme.contracts import ControlRole, ObservationOutcome, SemanticCandidate, SemanticTarget
+from guideme.contracts import ControlRole, ObservationOutcome, SemanticCandidate, SemanticTarget, WindowState
 from guideme.windows_scope import NativeScope, ScopeLost, Surface, WindowEvents, WindowIdentity, Windows, api
+from guideme.windows_state import SURFACE_STATES, read_window_state
 from guideme.windows_uia import Ambiguous, SURFACE_TARGETS, TARGET_ROLES, discover
 
 
-# The child accepts one versioned request and returns only enumerated targets and bounds.
-REQUEST = Struct("<BBQIIQQIIQ16sIQd")
+# One request yields either a discovery candidate or an independent state enum.
+REQUEST = Struct("<BBBQIIQQIIQ16sIQd")
 CANDIDATE = Struct("<BHiiii")
 MAX_REPLY = 1 + CANDIDATE.size
-PROTOCOL = 1
+PROTOCOL = 2
 RESULT_AMBIGUOUS = b"\x00"
 
 
@@ -27,7 +28,7 @@ def lease_name(key):
 
 
 class Lease:
-    def __init__(self, scope, deadline, windows):
+    def __init__(self, scope, deadline, windows, *, read_state=False):
         kernel = c.WinDLL("kernel32", use_last_error=True)
         create = api(kernel, "CreateEventW", w.HANDLE, c.c_void_p, w.BOOL, w.BOOL, w.LPCWSTR)
         self._set = api(kernel, "SetEvent", w.BOOL, w.HANDLE)
@@ -37,7 +38,7 @@ class Lease:
         if created is None:
             raise ScopeLost
         key = uuid4()
-        payload = REQUEST.pack(PROTOCOL, scope.surface, scope.frame.hwnd, scope.frame.pid, scope.frame.thread,
+        payload = REQUEST.pack(PROTOCOL, read_state, scope.surface, scope.frame.hwnd, scope.frame.pid, scope.frame.thread,
                                scope.frame.process_created, scope.subject.hwnd, scope.subject.pid,
                                scope.subject.thread, scope.subject.process_created, key.bytes,
                                os.getpid(), created, deadline)
@@ -71,12 +72,26 @@ def decode_reply(data, surface):
     return ObservationOutcome.DISCOVERED, (SemanticCandidate(target, role, (left, top, right, bottom)),)
 
 
-def observe_request(data, *, windows_factory=Windows, discover_window=discover):
+def decode_state(data, surface):
+    if data == RESULT_AMBIGUOUS:
+        return ObservationOutcome.AMBIGUOUS, None
+    if not data:
+        return ObservationOutcome.UNAVAILABLE, None
+    if len(data) != 2 or data[0] != 2:
+        raise ValueError
+    state = WindowState(data[1])
+    if state not in SURFACE_STATES[surface]:
+        raise ValueError
+    return ObservationOutcome.DISCOVERED, state
+
+
+def observe_request(data, *, windows_factory=Windows, discover_window=discover, state_reader=read_window_state):
     """Acquire only while the original parent lease and foreground identity hold."""
     if len(data) != REQUEST.size:
         return b""
-    version, surface, *fields, key, parent_pid, parent_created, deadline = REQUEST.unpack(data)
-    if version != PROTOCOL or not isfinite(deadline) or monotonic() >= deadline:
+    version, read_state, surface, *fields, key, parent_pid, parent_created, deadline = REQUEST.unpack(data)
+    # Match Session's high-resolution clock, which is shared across Windows processes.
+    if version != PROTOCOL or read_state not in (0, 1) or not isfinite(deadline) or perf_counter() >= deadline:
         return b""
     try:
         scope = NativeScope(Surface(surface), WindowIdentity(*fields[:4]), WindowIdentity(*fields[4:]))
@@ -100,7 +115,7 @@ def observe_request(data, *, windows_factory=Windows, discover_window=discover):
             stack.enter_context(events)
             # A foreground or lifecycle event during registration also invalidates the read.
             def require_lease():
-                if monotonic() >= deadline or wait(parent, 0) != 258 or wait(lease, 0) != 258:  # WAIT_TIMEOUT
+                if perf_counter() >= deadline or wait(parent, 0) != 258 or wait(lease, 0) != 258:  # WAIT_TIMEOUT
                     raise ScopeLost
 
             def guard():
@@ -110,11 +125,16 @@ def observe_request(data, *, windows_factory=Windows, discover_window=discover):
 
             guard()
             try:
-                candidates = discover_window(scope, guard)
                 reply = b""
-                if candidates:
-                    candidate, = candidates
-                    reply = b"\x01" + CANDIDATE.pack(candidate.target, candidate.role, *candidate.bounds)
+                if read_state:
+                    state = state_reader(scope, guard)
+                    if state is not None:
+                        reply = bytes((2, state))
+                else:
+                    candidates = discover_window(scope, guard)
+                    if candidates:
+                        candidate, = candidates
+                        reply = b"\x01" + CANDIDATE.pack(candidate.target, candidate.role, *candidate.bounds)
             except Ambiguous:
                 reply = RESULT_AMBIGUOUS
             guard()

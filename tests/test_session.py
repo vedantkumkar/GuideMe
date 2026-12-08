@@ -11,6 +11,7 @@ from guideme.contracts import (
     VerifiedSkillRequest,
     WindowCategory,
     WindowContext,
+    WindowState,
 )
 from guideme.privacy import Decision, DiagnosticCode, Operation, check_policy
 from guideme.session import Session
@@ -25,6 +26,8 @@ class FakeWorker:
 
     def start(self, scope):
         self.started.append(scope)
+
+    start_state = start
 
     def cancel(self):
         self.cancels += 1
@@ -86,6 +89,46 @@ class SessionTests(TestCase):
         self.assertEqual(self.session.state.phase, SessionPhase.PAUSED)
         self.assertFalse(self.session.observe_verified(self.verified, scope))
         self.assertEqual(self.worker.cancels, 1)
+
+    def test_state_reads_use_fresh_grants_and_deliver_minimized_samples(self):
+        samples = []
+        for mode in GuidanceMode:
+            scope = self.scope()
+            self.assertTrue(self.session.observe_state(mode, scope, samples.append))
+            self.session.accept_reply(ObservationReply(scope.generation, ObservationOutcome.DISCOVERED,
+                                                       window_state=WindowState.SETTINGS_TEXT_SIZE))
+            self.assertFalse(self.session.observe_state(mode, scope, samples.append))
+        self.assertEqual([sample.revision for sample in samples], [1, 2])
+        self.assertTrue(all(sample.window_token == self.token for sample in samples))
+        self.assertEqual(self.session.state.candidates, ())
+        self.assertEqual(self.worker.cancels, 0)
+        self.session.pause()
+        self.assertEqual(self.worker.cancels, 1)
+
+    def test_state_reads_discard_ambiguity_timeout_and_revocation_during_presentation(self):
+        for case in ("ambiguity", "timeout", "scope_loss", "stop_during_presentation"):
+            with self.subTest(case=case):
+                samples = []
+                self.now = 0.0
+                self.context = WindowContext(self.token, WindowCategory.SUPPORTED)
+
+                def present(state):
+                    if state.outcome is ObservationOutcome.DISCOVERED and case == "stop_during_presentation":
+                        session.stop()
+
+                session = Session(self.worker, present, now=lambda: self.now, window_context=lambda: self.context)
+                scope = session.grant_window_observation(self.token)
+                self.assertTrue(session.observe_state(GuidanceMode.VERIFIED_SKILL, scope, samples.append))
+                outcome, state = ObservationOutcome.DISCOVERED, WindowState.SETTINGS_TEXT_SIZE
+                if case == "ambiguity":
+                    outcome, state = ObservationOutcome.AMBIGUOUS, None
+                elif case == "timeout":
+                    self.now = 1.0
+                elif case == "scope_loss":
+                    self.context = WindowContext(uuid4(), WindowCategory.SUPPORTED)
+                session.accept_reply(ObservationReply(scope.generation, outcome, window_state=state))
+                self.assertEqual(samples, [])
+                self.assertNotEqual(session.state.phase, SessionPhase.OBSERVING)
 
     def test_current_result_is_single_use(self):
         scope = self.scope()

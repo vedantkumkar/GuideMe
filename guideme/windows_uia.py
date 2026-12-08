@@ -201,6 +201,9 @@ class Discovery:
     def explorer(self, stack):
         if not self.this_pc(stack):
             return None
+        return self.local_documents(stack)
+
+    def local_documents(self, stack):
         tree = self.sole(self.matches(stack, self.root, ((30011, "100"), (30005, "Navigation Pane")),
                                       (ControlRole.TREE,)))
         if not tree or self.flag(tree, CURRENT_OFFSCREEN):
@@ -234,16 +237,7 @@ class Discovery:
     def candidate(self, stack, target, node, expected_name):
         if not node:
             return None
-        # Confirm the control-view ancestry stays inside the chosen provider root.
-        ancestor = node
-        for _ in range(24):
-            if self.uia.same(ancestor, self.root):
-                break
-            if self.integer(ancestor, CURRENT_PID) != self.subject.pid or self.flag(ancestor, CURRENT_PASSWORD):
-                raise ScopeLost
-            ancestor = self.uia.object(stack, self.walker, GET_PARENT, ancestor)
-        else:
-            raise ScopeLost
+        self.require_ancestry(stack, node)
         role = self.integer(node, CURRENT_ROLE)
         if (role not in TARGET_ROLES[target] or not self.uia.named(node, expected_name)
                 or not self.flag(node, CURRENT_ENABLED) or self.flag(node, CURRENT_OFFSCREEN)):
@@ -252,6 +246,17 @@ class Discovery:
         if rect.left >= rect.right or rect.top >= rect.bottom:
             return None
         return SemanticCandidate(target, ControlRole(role), (rect.left, rect.top, rect.right, rect.bottom))
+
+    def require_ancestry(self, stack, node):
+        # Confirm the control-view ancestry stays inside the chosen provider root.
+        ancestor = node
+        for _ in range(24):
+            if self.uia.same(ancestor, self.root):
+                return
+            if self.integer(ancestor, CURRENT_PID) != self.subject.pid or self.flag(ancestor, CURRENT_PASSWORD):
+                raise ScopeLost
+            ancestor = self.uia.object(stack, self.walker, GET_PARENT, ancestor)
+        raise ScopeLost
 
     def scan(self, stack, surface):
         self.require_safe()

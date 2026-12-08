@@ -8,6 +8,7 @@
 - S006 implemented Ticket 005 from clean master `dbb14b41bddb2025578b1189b709401e8f75a503`. Consent, denial, revocation and redaction checks passed with synthetic inputs. The production shell starts with desktop observation off. Independent supervisor checks passed; the operator approved S006. Native qualification remains open. [S006 report](../evidence/sessions/S006-privacy-controls/session-report.md)
 - S007 implemented Ticket 007 from clean master `3cba19b0f3472e47cf91088fd670767e7644e0af`. The cancellable worker resolves a consented Explorer or Settings identity and returns only a typed candidate or abstention. Owned Win32 fixture and synthetic regressions passed. Independent supervisor review passed: 41 tests, including six owned native fixtures, and both smoke checks. [S007 report](../evidence/sessions/S007-native-discovery/session-report.md)
 - S008 implemented Ticket 009 from clean `feature/local-development-batch` at `1632fed92507ce0a5a4035a7a821c3288513c457`. The digest-pinned skill loader and pure reducer passed 12 focused tests, all 53 product tests, and source smoke. The fixture exercises the reducer without a live lesson or native predicate binding. Independent supervisor review passed with 53 tests, source smoke and evidence hashes. [S008 report](../evidence/sessions/S008-skill-loader/session-report.md)
+- S009 implemented Ticket 010 from clean `feature/local-development-batch` at `7be9755130a6f29228c53a7da0b0cdd60f4eefb9`. Controlled Settings-like before/after pairs passed through the native worker and reducer. All 63 product tests and source smoke passed after one targeted correction. Explorer classification used controlled doubles. Independent supervisor review passed: 63 product tests, seven measurement tests and both smoke checks. [S009 report](../evidence/sessions/S009-postcondition/session-report.md)
 - Current baseline is Windows 11 25H2 en-US, one 1920 × 1080 display at 125%. Synthetic practice and sibling folders were created in local Documents. Keep the generated manifest in out/s004 for reuse. Real-app locator preflight, independent frame labels, input, recovery and safe dismissal await the operator.
 
 ## Product priorities
@@ -22,7 +23,7 @@ Windows first. Qualify native targeting and verification with Explorer and Setti
 
 ## Handoff
 
-S008 passed independent supervisor review. Ticket 010 is next in the authorized local-only batch. Its native postcondition verifier will need to supply independent before/after results. Ticket 006 awaits the Ticket 034 design prerequisite. Ticket 008 still depends on Ticket 002. S004 remains PARTIAL, and Tickets 002 and 021 remain release gates. [Roadmap](../docs/ROADMAP.md)
+S009 passed independent supervisor review and closes the authorized local-only batch. Ticket 011 is the proposed next dependency for recovery and awaits a separate assignment. Ticket 006 awaits the Ticket 034 design prerequisite. Ticket 008 still depends on Ticket 002. S004 remains PARTIAL, and Tickets 002 and 021 remain release gates. [Roadmap](../docs/ROADMAP.md)
 
 S004F records visual confirmation of both native outlines and preserves nine further attempts. Stability, independent geometry and verified workflows remain open. [S004F report](../evidence/sessions/S004F-consolidation/session-report.md)
 

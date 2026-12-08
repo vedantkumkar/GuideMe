@@ -2,7 +2,7 @@
 
 from collections.abc import Callable
 from math import isfinite
-from time import monotonic
+from time import perf_counter
 from uuid import UUID, uuid4
 
 from guideme.contracts import (
@@ -15,8 +15,10 @@ from guideme.contracts import (
     ObservationWorker,
     SemanticCandidate,
     SessionPhase,
+    StateSample,
     VerifiedSkillRequest,
     WindowContext,
+    WindowState,
     apply_observation_reply,
 )
 from guideme.privacy import Decision, DiagnosticCode, Diagnostics, Operation, check_policy, check_window
@@ -28,7 +30,7 @@ class Session:
         worker: ObservationWorker,
         present: Callable[[GuidanceState], None],
         timeout_seconds: float = 1.0,
-        now: Callable[[], float] = monotonic,
+        now: Callable[[], float] = perf_counter,
         *,
         window_context: Callable[[], WindowContext | None] | None = None,
     ) -> None:
@@ -40,9 +42,13 @@ class Session:
         self._now = now
         self._window_context = window_context
         self._deadline = 0.0
+        self._started_at = 0.0
         self._closed = False
         self._state = GuidanceState(uuid4())
         self._grant: ObservationScope | None = None
+        self._receive_state: Callable[[StateSample], None] | None = None
+        self._state_window: UUID | None = None
+        self._revision = 0
         self._diagnostics = Diagnostics()
 
     @property
@@ -99,7 +105,16 @@ class Session:
             return False
         return self._observe(GuidanceMode.ADAPTIVE_AI, scope)
 
-    def _observe(self, mode: GuidanceMode, scope: ObservationScope | None) -> bool:
+    def observe_state(
+        self, mode: GuidanceMode, scope: ObservationScope | None, receive: Callable[[StateSample], None],
+    ) -> bool:
+        """Deliver a minimized state sample to the local run owner under a one-read grant."""
+        return self._observe(mode, scope, receive) if type(mode) is GuidanceMode and callable(receive) else False
+
+    def _observe(
+        self, mode: GuidanceMode, scope: ObservationScope | None,
+        receive: Callable[[StateSample], None] | None = None,
+    ) -> bool:
         if (
             self._closed
             or self._state.phase is SessionPhase.OBSERVING
@@ -107,14 +122,17 @@ class Session:
             or not self._allowed(scope)
         ):
             return False
-        self._deadline = self._now() + self._timeout_seconds
+        self._started_at = self._now()
+        self._deadline = self._started_at + self._timeout_seconds
+        self._receive_state = receive
         try:
             self._publish(GuidanceState(self._state.generation, SessionPhase.OBSERVING, mode))
             # Presentation may synchronously revoke consent or change the window.
             if scope is not self._grant or self.expire():
                 return False
             self._diagnostics.record(DiagnosticCode.OBSERVATION_ALLOWED)
-            self._worker.start(scope)
+            start = self._worker.start_state if receive is not None else self._worker.start
+            start(scope)
         except Exception:
             self._end(SessionPhase.PAUSED, ObservationOutcome.FAILED)
             return False
@@ -130,8 +148,39 @@ class Session:
             outcome = state.outcome
             if not isinstance(outcome, ObservationOutcome):
                 outcome = ObservationOutcome.FAILED
+            if self._receive_state is not None:
+                self._accept_state(reply, outcome)
+                return
+            if reply.window_state is not None:
+                outcome = ObservationOutcome.FAILED
             candidates = state.candidates if outcome is ObservationOutcome.DISCOVERED else ()
             self._end(state.phase, outcome, candidates)
+
+    def _accept_state(self, reply: ObservationReply, outcome: ObservationOutcome) -> None:
+        receive, scope = self._receive_state, self._grant
+        if (outcome is not ObservationOutcome.DISCOVERED and reply.window_state is None
+                and reply.candidates == ()):
+            self._end(SessionPhase.PAUSED, outcome)
+            return
+        if (outcome is not ObservationOutcome.DISCOVERED or type(reply.window_state) is not WindowState
+                or reply.candidates != () or self._worker.busy or scope is None):
+            self._end(SessionPhase.PAUSED, ObservationOutcome.FAILED)
+            return
+
+        self._revision += 1
+        revision = self._revision
+        started, deadline = self._started_at, self._deadline
+        ended = self._end(SessionPhase.PAUSED, outcome, keep_window=scope.window_token)
+        # The success display can synchronously stop, pause, or replace the selection.
+        if self._state is ended and self._grant is None:
+            current = self._current_window()
+            received = self._now()
+            if (received < deadline and check_window(scope.window_token, current)
+                    is DiagnosticCode.OBSERVATION_ALLOWED):
+                receive(StateSample(scope.window_token, revision, reply.window_state,
+                                    started, received, deadline))
+            else:
+                self._end(SessionPhase.PAUSED)
 
     def expire(self) -> bool:
         if self._state.phase is not SessionPhase.OBSERVING:
@@ -150,7 +199,7 @@ class Session:
         return self._deadline if decision is Decision.ALLOW else None
 
     def pause(self) -> None:
-        if self._state.phase is SessionPhase.OBSERVING or self._grant is not None:
+        if self._state.phase is SessionPhase.OBSERVING or self._grant is not None or self._state_window is not None:
             self._diagnostics.record(DiagnosticCode.PAUSED)
             self._end(SessionPhase.PAUSED)
 
@@ -166,16 +215,21 @@ class Session:
     def _end(
         self, phase: SessionPhase, outcome: ObservationOutcome | None = None,
         candidates: tuple[SemanticCandidate, ...] = (),
-    ) -> None:
+        *, keep_window: UUID | None = None,
+    ) -> GuidanceState:
         self._grant = None
+        self._receive_state = None
+        self._state_window = keep_window
         mode = self._state.mode if phase is SessionPhase.PAUSED else None
-        self._state = GuidanceState(uuid4(), phase, mode, outcome, candidates)
+        state = self._state = GuidanceState(uuid4(), phase, mode, outcome, candidates)
         if outcome is not None:
             self._diagnostics.record(DiagnosticCode[outcome.name])
         try:
-            self._worker.cancel()
+            if keep_window is None:
+                self._worker.cancel()
         finally:
             self._present(self._state)
+        return state
 
     def _publish(self, state: GuidanceState) -> None:
         self._state = state

@@ -13,10 +13,10 @@ os.environ.setdefault("QT_QPA_PLATFORM", "offscreen")
 from PySide6.QtTest import QTest
 from PySide6.QtWidgets import QApplication
 
-from guideme.contracts import ControlRole, ObservationOutcome, SemanticTarget, SessionPhase, VerifiedSkillRequest
+from guideme.contracts import ControlRole, ObservationOutcome, SemanticTarget, SessionPhase, VerifiedSkillRequest, WindowState
 from guideme.native_worker import NativeWorker
 from guideme.session import Session
-from guideme.windows_observation import CANDIDATE, RESULT_AMBIGUOUS, decode_reply
+from guideme.windows_observation import CANDIDATE, RESULT_AMBIGUOUS, decode_reply, decode_state
 from guideme.windows_scope import NativeScope, Surface, WindowIdentity, WindowSelection, Windows
 
 
@@ -149,6 +149,18 @@ class WindowsObservationTests(TestCase):
                                  (b"\x01" + CANDIDATE.pack(3, 50000, 1, 0, 1, 1), Surface.SETTINGS)):
             with self.subTest(surface=surface), self.assertRaises(ValueError):
                 decode_reply(payload, surface)
+
+    def test_state_protocol_rejects_discovery_other_surfaces_and_unknown_codes(self):
+        state = bytes((2, WindowState.SETTINGS_TEXT_SIZE))
+        self.assertEqual(decode_state(state, Surface.SETTINGS),
+                         (ObservationOutcome.DISCOVERED, WindowState.SETTINGS_TEXT_SIZE))
+        self.assertEqual(decode_state(RESULT_AMBIGUOUS, Surface.SETTINGS), (ObservationOutcome.AMBIGUOUS, None))
+        for payload, surface in ((state, Surface.EXPLORER), (RESULT, Surface.SETTINGS),
+                                 (b"\x02\xff", Surface.SETTINGS), (state + b"extra", Surface.SETTINGS)):
+            with self.subTest(surface=surface), self.assertRaises(ValueError):
+                decode_state(payload, surface)
+        with self.assertRaises(ValueError):
+            decode_reply(state, Surface.SETTINGS)
 
     def worker_session(self, command, *, switch_at=None):
         windows = FakeEvents()
