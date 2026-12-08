@@ -25,7 +25,7 @@ Windows first. Qualify native targeting and verification with Explorer and Setti
 
 ## Handoff
 
-S010 passed independent supervisor review. Ticket 034 is ready for operator design review. Proposed next ticket is 006 after the operator approves the design and authorizes implementation. Ticket 012 depends on Tickets 006 and 008–011. Ticket 008 still depends on Ticket 002. S004 remains PARTIAL, and Tickets 002 and 021 remain release gates. [Roadmap](../docs/ROADMAP.md)
+S010 passed independent supervisor review. The operator approved Ticket 034's interaction and accessibility principles and requested a Home visual refinement. S011A prepared [v2](../docs/design/ticket-034/guide-me-review-v2.html) and passed regression checks on both prototypes. Supervisor and operator review of v2 remains pending. Proposed next ticket is 006 after the operator approves the visual refinement and authorizes implementation. Ticket 012 depends on Tickets 006 and 008–011. Ticket 008 still depends on Ticket 002. S004 remains PARTIAL, and Tickets 002 and 021 remain release gates. [S011A report](../evidence/sessions/S011A-home-refinement/session-report.md) · [Roadmap](../docs/ROADMAP.md)
 
 S004F records visual confirmation of both native outlines and preserves nine further attempts. Stability, independent geometry and verified workflows remain open. [S004F report](../evidence/sessions/S004F-consolidation/session-report.md)
 

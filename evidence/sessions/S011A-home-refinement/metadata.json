@@ -1,0 +1,59 @@
+{
+  "session_id": "S011A",
+  "local_date": "2026-12-08",
+  "ticket": "034",
+  "status": "PARTIAL",
+  "human_review": "pending",
+  "baseline": {
+    "branch": "feature/local-development-batch",
+    "commit": "63933ce4d3f5a52ea3a2de9d36578ccd596ec64c",
+    "working_tree_clean": true
+  },
+  "configuration": {
+    "session_id": "S011A",
+    "requested": {
+      "model": "GPT-6.2 Sol",
+      "reasoning_effort": "Medium",
+      "source": "S011A delegation",
+      "mode": "Agent",
+      "active_agents": 1,
+      "parallel_subagents": false,
+      "computer_use": false
+    },
+    "observed": {
+      "model": "gpt-6.2-sol",
+      "reasoning_effort": "medium",
+      "mode": null,
+      "active_agents": 1,
+      "subagents_spawned": 0,
+      "computer_use": false
+    },
+    "model_source": "Codex desktop chat metadata during S011A",
+    "rationale": "Bounded desktop layout refinement with multilingual and behavioral regressions."
+  },
+  "verification": {
+    "node": "24.12.0",
+    "edge": "158.0.4370.61",
+    "browser_mode": "headless",
+    "viewport_css_px": [[1414, 807], [496, 807]],
+    "text_scale_percent": [100, 200],
+    "v1_layouts_passed": 156,
+    "v2_layouts_passed": 156,
+    "state_focus_status_checks_per_version": 110,
+    "home_combinations_passed": 12,
+    "standard_desktop_compactness_checks_passed": 3,
+    "lowest_card_edge_css_px": 786,
+    "home_minimum_checked_text_contrast": 6.3,
+    "mic_glyph_contrast": 9.4,
+    "exit_code": 0,
+    "transcript": "tests.txt"
+  },
+  "artifact_sha256": {
+    "docs/design/ticket-034/guide-me-review-v2.html": "da197a9fa9d8bcfa209640de03e14d880e74db6d3d0f0a465f68729bacfd1c1c",
+    "evidence/sessions/S011A-home-refinement/check-home-v2.cjs": "d54533f4b0326f5e122a6428c90c4697bf674f09e38564fec2fdab04d811b993",
+    "evidence/sessions/S011A-home-refinement/prompt.md": "3b3919ba1a40a115ab530c9369be09d9429ff27eb7aed9596c12bec50b356928",
+    "evidence/sessions/S011A-home-refinement/tests.txt": "47debe63ec193e50ef4c01babb24585cd4db425e5b7925def11b75c7167b667a"
+  },
+  "proposed_next_ticket": "006",
+  "release_gates": ["002", "021"]
+}

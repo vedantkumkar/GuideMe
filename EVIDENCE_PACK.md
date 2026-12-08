@@ -110,6 +110,12 @@ Ticket 034 prepared an offline annotated prototype and spec for the Ticket 006 p
 
 - [Offline prototype](docs/design/ticket-034/guide-me-review.html), [review spec and decision](docs/design/ticket-034/review-spec.md), [authorized scope](evidence/sessions/S011-accessible-design/prompt.md), [session report](evidence/sessions/S011-accessible-design/session-report.md), and [metadata](evidence/sessions/S011-accessible-design/metadata.json)
 
+## S011A — Home visual refinement · PENDING OPERATOR APPROVAL
+
+The operator approved the interaction and accessibility direction and requested a more polished desktop Home. The v2 prototype centers voice and text input and presents three clearly labeled planned lessons. Headless Edge passed both prototypes' regressions, and the v2 cards fit in one row within the standard desktop viewport in all three languages. Visual, physical keyboard, Narrator and fluent-language review remain pending.
+
+- [Offline v2 prototype](docs/design/ticket-034/guide-me-review-v2.html), [review decision and report](evidence/sessions/S011A-home-refinement/session-report.md), [checker](evidence/sessions/S011A-home-refinement/check-home-v2.cjs), [test transcript](evidence/sessions/S011A-home-refinement/tests.txt), [authorized scope](evidence/sessions/S011A-home-refinement/prompt.md), and [metadata](evidence/sessions/S011A-home-refinement/metadata.json)
+
 ## Lifecycle evidence
 
 | Stage | Status | Evidence |

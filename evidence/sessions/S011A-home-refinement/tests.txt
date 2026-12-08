@@ -1,0 +1,11 @@
+Command: node evidence/sessions/S011A-home-refinement/check-home-v2.cjs
+Exit: 0
+
+v1 regression
+{"scenes":39,"layouts":78,"layoutControls":204,"orderChecks":3,"contrast":[{"theme":"normal","textPairs":8,"boundaryPairs":8,"minimumText":"6.37","minimumBoundary":"4.14"},{"theme":"high","textPairs":8,"boundaryPairs":8,"minimumText":"21.00","minimumBoundary":"10.67"}],"pathChecks":55,"viewport":[1414,807],"contentWidth":1399}
+{"scenes":39,"layouts":78,"layoutControls":204,"orderChecks":3,"contrast":[{"theme":"normal","textPairs":8,"boundaryPairs":8,"minimumText":"6.37","minimumBoundary":"4.14"},{"theme":"high","textPairs":8,"boundaryPairs":8,"minimumText":"21.00","minimumBoundary":"10.67"}],"pathChecks":55,"viewport":[496,807],"contentWidth":481}
+PASS: page links no resources, ships a restrictive CSP, and declares reduced motion.
+v2 regression and Home
+{"scenes":39,"layouts":78,"layoutControls":204,"orderChecks":3,"contrast":[{"theme":"normal","textPairs":8,"boundaryPairs":8,"minimumText":"6.37","minimumBoundary":"4.14"},{"theme":"high","textPairs":8,"boundaryPairs":8,"minimumText":"21.00","minimumBoundary":"10.67"}],"pathChecks":55,"homeChecks":6,"homeMinimumText":6.3,"micContrast":9.4,"compactChecks":3,"lowestCardEdge":786,"viewport":[1414,807],"contentWidth":1399}
+{"scenes":39,"layouts":78,"layoutControls":204,"orderChecks":3,"contrast":[{"theme":"normal","textPairs":8,"boundaryPairs":8,"minimumText":"6.37","minimumBoundary":"4.14"},{"theme":"high","textPairs":8,"boundaryPairs":8,"minimumText":"21.00","minimumBoundary":"10.67"}],"pathChecks":55,"homeChecks":6,"homeMinimumText":6.3,"micContrast":9.4,"viewport":[496,807],"contentWidth":481}
+PASS: v2 keeps the offline restrictions and reduced-motion rule.

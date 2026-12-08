@@ -1,0 +1,572 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+<title>GuideMe · Home design review v2</title>
+<style>
+:root {
+  --paper: #f4f1e8;
+  --surface: #ffffff;
+  --ink: #162a26;
+  --muted: #465c54;
+  --line: #63786f;
+  --primary: #164f43;
+  --tint: #e9f2ed;
+  --alert: #66421b;
+  --alert-bg: #fbefdc;
+  --focus: #164a9c;
+  font: 112.5%/1.55 "Segoe UI", "Nirmala UI", Mangal, system-ui, sans-serif;
+}
+html[data-size="large"] { font-size: 225%; }
+html[data-contrast="high"] {
+  --paper: #ffffff; --surface: #ffffff; --ink: #000000; --muted: #000000;
+  --line: #000000; --primary: #000000; --tint: #ffffff; --alert: #000000;
+  --alert-bg: #ffffff; --focus: #003890;
+}
+:lang(hi), :lang(mr) { font-family: "Nirmala UI", Mangal, "Segoe UI", sans-serif; }
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--paper); color: var(--ink); overflow-wrap: anywhere; }
+[hidden] { display: none !important; }
+.wrap { width: min(100%, 64rem); margin-inline: auto; padding-inline: clamp(.8rem, 4vw, 2rem); }
+.review { padding-block: .8rem; border-bottom: 1px solid var(--line); }
+.review-inner, .brand, .actions { display: flex; flex-wrap: wrap; gap: .65rem 1rem; align-items: center; }
+.review-inner, .brand { justify-content: space-between; }
+.review-inner > * { min-inline-size: 0; max-inline-size: 100%; }
+.review select { inline-size: 100%; }
+.review-status { display: block; color: var(--muted); font-size: .89rem; }
+.review label { display: block; font-size: .89rem; }
+.brand { padding-block: 1rem; }
+.wordmark { font-size: 1.4rem; font-weight: 750; letter-spacing: -.045em; }
+.product-status { padding: .35rem .75rem; border: 1px solid var(--line); border-radius: .45rem; background: var(--tint); font-weight: 650; }
+main { padding-block: .25rem 1.25rem; }
+.card { background: var(--surface); border: 1px solid var(--line); border-top: .35rem solid var(--primary); border-radius: .85rem; padding: clamp(.85rem, 4vw, 2.1rem); }
+h1, h2, p { margin-block: 0 .75rem; }
+h1 { font-size: 2.1rem; line-height: 1.24; max-inline-size: 25ch; }
+h2 { font-size: 1.16rem; line-height: 1.4; }
+p { max-inline-size: 59ch; }
+.kicker { color: var(--primary); font-weight: 700; margin-block-end: .45rem; }
+.intro { color: var(--muted); }
+.instruction { padding: .85rem 1rem; background: var(--tint); border-inline-start: .25rem solid var(--primary); margin-block: .85rem; }
+.instruction h2 { font-size: 1.35rem; margin-block-end: .4rem; }
+.alert { background: var(--alert-bg); color: var(--alert); border-inline-start: .25rem solid var(--alert); padding: .75rem; }
+.actions { margin-block: .85rem; }
+.actions button { flex: 0 1 auto; }
+.divider { border-top: 1px solid var(--line); padding-top: .85rem; margin-top: 1rem; }
+.field { margin-block: .65rem; max-inline-size: 33rem; }
+.field label { display: block; font-weight: 650; margin-bottom: .25rem; }
+.field select, .field input { width: 100%; }
+button, select, input, .skip {
+  min-block-size: max(48px, 2.7rem);
+  min-inline-size: 48px;
+  max-inline-size: 100%;
+  padding: .38rem .8rem;
+  border: 2px solid var(--line);
+  border-radius: .45rem;
+  background: var(--surface);
+  color: var(--ink);
+  font: inherit;
+}
+button { cursor: pointer; font-weight: 670; white-space: normal; }
+button.primary { border-color: var(--primary); background: var(--primary); color: var(--surface); }
+button.danger { border-color: var(--alert); color: var(--alert); }
+button:hover { text-decoration: underline; }
+:focus-visible, #title:focus { outline: 3px solid var(--focus); outline-offset: 3px; }
+.skip { position: absolute; inset-inline-start: .75rem; inset-block-start: .5rem; transform: translateY(-200%); }
+.skip:focus { transform: none; }
+.note { border-top: 1px solid var(--line); color: var(--muted); }
+.note h2 { margin-top: .9rem; color: var(--ink); }
+.inline-status:empty { margin: 0; }
+.review { padding-block: .4rem; }
+.review-choice { display: flex; flex-wrap: wrap; gap: .2rem .6rem; align-items: center; }
+.review-choice select { inline-size: auto; }
+.prototype { width: min(100%, 70rem); }
+.product-shell { padding-block: 0 1.25rem; }
+.brand {
+  background: var(--tint);
+  border: 1px solid var(--line);
+  border-radius: .75rem;
+  padding: .5rem .85rem;
+  margin-block: .65rem;
+}
+.brand > *, .learner-tools > * { min-inline-size: 0; max-inline-size: 100%; }
+.wordmark { color: var(--primary); font-size: 1.55rem; }
+.learner-tools { display: flex; flex-wrap: wrap; gap: .5rem .75rem; align-items: center; }
+.learner-tools .field {
+  display: flex; flex-wrap: wrap; gap: .2rem .55rem; align-items: center; margin: 0;
+}
+.learner-tools .field label { margin: 0; }
+.learner-tools .field select { inline-size: auto; }
+.product-status { background: var(--surface); font-size: .9rem; }
+.surface[data-scene="home"] { background: transparent; border: 0; padding: 0; }
+[data-scene="home"] #title {
+  max-inline-size: 31ch;
+  margin: .8rem auto .3rem;
+  text-align: center;
+  font-size: 2.35rem;
+}
+[data-scene="home"] #context { display: none; }
+.home-ask { text-align: center; margin: 0 auto .85rem; }
+.home-ask > p { margin: 0 auto .45rem; }
+.voice-entry {
+  display: grid;
+  justify-items: center;
+  gap: .25rem;
+  margin: .45rem auto .25rem;
+  border: 0;
+  background: transparent;
+}
+.mic-disc {
+  display: grid; place-items: center;
+  inline-size: 4.2rem; block-size: 4.2rem;
+  border: 2px solid var(--primary);
+  border-radius: 50%;
+  background: var(--primary);
+  color: var(--surface);
+}
+.mic-glyph {
+  position: relative;
+  inline-size: .68rem; block-size: 1.14rem;
+  border: .1rem solid currentColor;
+  border-radius: .5rem;
+  margin-block-end: .38rem;
+}
+.mic-glyph::before {
+  content: ""; position: absolute; inset: .31rem -.29rem -.34rem;
+  border: .1rem solid currentColor; border-top: 0; border-radius: 0 0 .62rem .62rem;
+}
+.mic-glyph::after {
+  content: ""; position: absolute; inset-inline-start: calc(50% - .05rem); inset-block-end: -.56rem;
+  inline-size: .1rem; block-size: .3rem; background: currentColor;
+}
+.demo-note, .lesson-state { font-size: .89rem; color: var(--muted); }
+.request-panel { width: min(100%, 35rem); margin: .3rem auto 0; text-align: start; }
+.request-row { display: flex; flex-wrap: wrap; gap: .45rem; align-items: end; }
+.request-row .field { flex: 3 1 12rem; min-inline-size: 0; margin: 0; max-inline-size: none; }
+.request-panel > p { margin: .3rem 0 0; }
+.lesson-board { margin-top: .85rem; }
+.lesson-board > h2 { margin: 0 0 .45rem; }
+.lessons { display: flex; flex-wrap: wrap; gap: .75rem; }
+.lesson {
+  flex: 1 1 14rem;
+  min-inline-size: 0;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: .75rem;
+  padding: .75rem .9rem;
+}
+.lesson[data-demo] { border-color: var(--primary); background: var(--tint); }
+.lesson h3 { font-size: 1.22rem; line-height: 1.3; margin: 0 0 .25rem; }
+.lesson p { margin: 0 0 .35rem; }
+.lesson-state { font-weight: 650; }
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation: none !important; transition: none !important; scroll-behavior: auto !important; }
+}
+@media (forced-colors: active) {
+  :focus-visible, #title:focus { outline-color: Highlight; }
+  .mic-disc { border-color: ButtonText; }
+}
+</style>
+</head>
+<body>
+<a class="skip" href="#title">Skip to learner preview</a>
+<header class="review" aria-label="Design review controls">
+  <div class="wrap review-inner">
+    <div><strong>Home design review v2</strong><span class="review-status">Approval pending · Simulation uses no device access</span></div>
+    <div class="review-choice"><label for="scenes">Sample state</label><select id="scenes"></select></div>
+  </div>
+</header>
+<div class="wrap prototype">
+  <main id="learner" class="product-shell" aria-labelledby="title">
+    <header class="brand">
+      <span class="wordmark">GuideMe</span>
+      <div class="learner-tools">
+        <span id="status" class="product-status"></span>
+        <div id="header-tools" class="learner-tools"></div>
+      </div>
+    </header>
+    <article class="card surface" id="surface">
+      <p class="kicker" id="context"></p>
+      <h1 id="title" tabindex="-1" aria-describedby="status context">What would you like to do?</h1>
+      <div id="content"></div>
+      <p id="announcement" class="inline-status" aria-live="polite" aria-atomic="true"></p>
+      <noscript>Enable JavaScript in your local browser to use the review prototype.</noscript>
+    </article>
+  </main>
+  <aside class="note" aria-labelledby="note-title">
+    <h2 id="note-title">Design note</h2>
+    <p id="note"></p>
+    <p><strong>Review decision.</strong> Approve the v2 Home layout with its voice and text entry points and three clearly labeled planned lessons, or request changes.</p>
+  </aside>
+</div>
+<script>
+"use strict";
+
+// Strings stay in one table so changes to a control can be reviewed across all languages.
+const copy = {
+  home: ["What would you like to do?", "आज आपको क्या करना है?", "आज तुम्हाला काय करायचे आहे?"],
+  welcome: ["Ask for help, then follow one step at a time.", "मदद माँगें और एक बार में एक निर्देश का पालन करें।", "मदत मागा आणि एका वेळी एक सूचना पाळा."],
+  ask: ["What do you need help with?", "आपको किस काम में मदद चाहिए?", "तुम्हाला कोणत्या कामासाठी मदत हवी आहे?"],
+  tryText: ["Try “make text bigger”.", "“अक्षर बड़े करें” लिखकर देखें।", "“अक्षरे मोठी करा” असे लिहून पाहा."],
+  find: ["Find help", "मदद ढूँढें", "मदत शोधा"],
+  task: ["Make text bigger", "अक्षर बड़े करें", "अक्षरे मोठी करा"],
+  voice: ["Use voice", "बोलकर बताएँ", "बोलून सांगा"],
+  voiceDemo: ["Voice demo uses a sample transcript.", "बोलने के डेमो में नमूने के शब्द दिखते हैं।", "बोलण्याच्या डेमोमध्ये नमुन्याचे शब्द दिसतात."],
+  practice: ["Practice a task", "किसी काम का अभ्यास करें", "एखाद्या कामाचा सराव करा"],
+  document: ["Find a document", "दस्तावेज़ ढूँढें", "दस्तऐवज शोधा"],
+  documentDetail: ["Find a saved file in File Explorer.", "File Explorer में सहेजी गई फ़ाइल ढूँढें।", "File Explorer मध्ये जतन केलेली फाइल शोधा."],
+  sizeDetail: ["Find the text size setting in Windows.", "Windows में अक्षरों के आकार की सेटिंग ढूँढें।", "Windows मध्ये अक्षरांचा आकार बदलण्याची सेटिंग शोधा."],
+  bluetooth: ["Find Bluetooth", "Bluetooth ढूँढें", "Bluetooth शोधा"],
+  bluetoothDetail: ["Find the Bluetooth settings in Windows.", "Windows में Bluetooth की सेटिंग ढूँढें।", "Windows मध्ये Bluetooth सेटिंग्ज शोधा."],
+  planned: ["Planned lesson · unavailable in this preview", "प्रस्तावित अभ्यास · इस प्रीव्यू में उपलब्ध नहीं है", "नियोजित सराव · या प्रीव्ह्यूमध्ये उपलब्ध नाही"],
+  sample: ["Planned lesson · simulated preview", "प्रस्तावित अभ्यास · सिर्फ़ डेमो", "नियोजित सराव · फक्त डेमो"],
+  openSample: ["Open simulated preview", "डेमो खोलें", "डेमो उघडा"],
+  preferences: ["Settings", "सेटिंग्स", "सेटिंग्ज"],
+  language: ["Guide language", "निर्देशों की भाषा", "सूचनांची भाषा"],
+  off: ["Window access off", "विंडो देखने की अनुमति बंद है", "विंडो पाहण्याची परवानगी बंद आहे"],
+  on: ["Window access on · Settings only", "विंडो देखने की अनुमति चालू है · सिर्फ़ Settings", "विंडो पाहण्याची परवानगी चालू आहे · फक्त Settings"],
+  micOff: ["Microphone off", "माइक्रोफ़ोन बंद है", "मायक्रोफोन बंद आहे"],
+  micOn: ["Microphone allowed for this request", "इस अनुरोध के लिए माइक्रोफ़ोन की अनुमति है", "या विनंतीसाठी मायक्रोफोनची परवानगी आहे"],
+  offline: ["Offline practice", "इंटरनेट के बिना अभ्यास", "इंटरनेटशिवाय सराव"],
+  mic: ["Use the microphone once?", "माइक्रोफ़ोन एक बार इस्तेमाल करें?", "मायक्रोफोन एकदा वापरायचा का?"],
+  micBody: ["GuideMe would use your microphone for this request only. Audio stays on this device. You can type instead.", "GuideMe सिर्फ़ इस अनुरोध के लिए माइक्रोफ़ोन इस्तेमाल करेगा। आपकी आवाज़ इसी डिवाइस पर रहेगी। आप लिखकर भी बता सकते हैं।", "GuideMe फक्त या विनंतीसाठी मायक्रोफोन वापरेल. तुमचा आवाज याच उपकरणावर राहील. तुम्ही लिहूनही सांगू शकता."],
+  micAllow: ["Allow for one request", "सिर्फ़ एक अनुरोध की अनुमति दें", "फक्त एका विनंतीसाठी परवानगी द्या"],
+  type: ["Type instead", "लिखकर बताएँ", "लिहून सांगा"],
+  capture: ["Ready for your question", "आपका सवाल सुनने के लिए तैयार हैं", "तुमचा प्रश्न ऐकण्यासाठी तयार आहे"],
+  voiceBody: ["Press Speak now. Review and edit the words before you continue.", "‘अभी बोलें’ दबाएँ। आगे बढ़ने से पहले लिखे गए शब्द देखें और ज़रूरत हो तो ठीक करें।", "‘आता बोला’ दाबा. पुढे जाण्यापूर्वी लिहिलेले शब्द पाहा आणि गरज असल्यास दुरुस्त करा."],
+  speak: ["Speak now", "अभी बोलें", "आता बोला"],
+  transcript: ["Check what GuideMe heard", "देखें कि GuideMe ने क्या सुना", "GuideMe ने काय ऐकले ते पाहा"],
+  unclear: ["Those words were unclear. Try again or type your request.", "शब्द साफ़ सुनाई नहीं दिए। फिर से बोलें या लिखकर बताएँ।", "शब्द स्पष्ट ऐकू आले नाहीत. पुन्हा बोला किंवा लिहून सांगा."],
+  missing: ["Try asking to make text bigger, or choose the practice task below.", "अक्षर बड़े करने के लिए कहें या नीचे दिया गया अभ्यास चुनें।", "अक्षरे मोठी करण्यास सांगा किंवा खाली दिलेला सराव निवडा."],
+  window: ["Allow access to the Settings window?", "Settings विंडो देखने की अनुमति दें?", "Settings विंडो पाहण्याची परवानगी द्यायची का?"],
+  windowBody: ["GuideMe would use Windows accessibility information from this Settings window for this lesson. Screenshots and audio sharing stay off. Pause or Stop turns window access off.", "इस अभ्यास के लिए GuideMe सिर्फ़ इस Settings विंडो की सुलभता जानकारी का इस्तेमाल करेगा। स्क्रीनशॉट और ऑडियो साझा करना बंद रहेगा। ‘रोकें’ या ‘समाप्त करें’ दबाने से विंडो देखने की अनुमति बंद होगी।", "या सरावासाठी GuideMe फक्त या Settings विंडोची प्रवेशयोग्यता माहिती वापरेल. स्क्रीनशॉट घेणे आणि ऑडिओ शेअर करणे बंद राहील. ‘थांबा’ किंवा ‘सराव संपवा’ दाबल्यावर विंडो पाहण्याची परवानगी बंद होईल."],
+  allow: ["Allow this Settings window", "सिर्फ़ इस Settings विंडो की अनुमति दें", "फक्त या Settings विंडोला परवानगी द्या"],
+  deny: ["Keep access off", "अनुमति बंद रखें", "परवानगी बंद ठेवा"],
+  denied: ["Window access is off. You can choose a task again whenever you’re ready.", "विंडो देखने की अनुमति बंद है। तैयार होने पर आप फिर से काम चुन सकते हैं।", "विंडो पाहण्याची परवानगी बंद आहे. तयार झाल्यावर तुम्ही पुन्हा काम निवडू शकता."],
+  step: ["Open Text size", "Text size खोलें", "Text size उघडा"],
+  instruction: ["In Settings, choose Text size on the Accessibility page.", "Settings में Accessibility पेज पर Text size चुनें।", "Settings मधील Accessibility पानावर Text size निवडा."],
+  waiting: ["Waiting for the Text size page to open.", "Text size पेज खुलने का इंतज़ार है।", "Text size पान उघडण्याची वाट पाहत आहे."],
+  repeat: ["Repeat instruction", "निर्देश फिर से सुनें", "सूचना पुन्हा ऐका"],
+  pause: ["Pause", "कुछ देर रोकें", "थोडा वेळ थांबा"],
+  stop: ["Stop lesson", "अभ्यास समाप्त करें", "सराव संपवा"],
+  paused: ["Lesson paused", "अभ्यास रुका है", "सराव थांबला आहे"],
+  pausedBody: ["Window access is off. When you’re ready, allow the Settings window again to check your place.", "विंडो देखने की अनुमति बंद है। तैयार होने पर Settings विंडो की फिर से अनुमति दें, ताकि सही पेज की जाँच हो सके।", "विंडो पाहण्याची परवानगी बंद आहे. तयार झाल्यावर योग्य पान तपासण्यासाठी Settings विंडोची परवानगी पुन्हा द्या."],
+  resume: ["Resume lesson", "अभ्यास जारी रखें", "सराव पुन्हा सुरू करा"],
+  wrong: ["Return to Accessibility", "Accessibility पर लौटें", "Accessibility वर परत जा"],
+  wrongBody: ["Settings is on the System page. Choose Accessibility in the Settings navigation.", "Settings में System पेज खुला है। Settings के नेविगेशन में Accessibility चुनें।", "Settings मध्ये System पान उघडे आहे. Settings च्या पर्यायांमधून Accessibility निवडा."],
+  wrongWait: ["Waiting to confirm the Accessibility page.", "Accessibility पेज की पुष्टि का इंतज़ार है।", "Accessibility पानाची खात्री होण्याची वाट पाहत आहे."],
+  blocked: ["GuideMe needs to pause", "GuideMe को कुछ देर रुकना होगा", "GuideMe ला थोडा वेळ थांबावे लागेल"],
+  blockedBody: ["GuideMe couldn’t confirm the current page. Window access is off. You can try again or end the lesson.", "GuideMe खुले हुए पेज की पुष्टि नहीं कर पाया। विंडो देखने की अनुमति बंद है। आप फिर से कोशिश कर सकते हैं या अभ्यास समाप्त कर सकते हैं।", "सध्या कोणते पान उघडे आहे याची GuideMe ला खात्री करता आली नाही. विंडो पाहण्याची परवानगी बंद आहे. तुम्ही पुन्हा प्रयत्न करू शकता किंवा सराव संपवू शकता."],
+  retry: ["Try again", "फिर कोशिश करें", "पुन्हा प्रयत्न करा"],
+  done: ["Text size is open", "Text size पेज खुल गया है", "Text size पान उघडले आहे"],
+  doneBody: ["GuideMe confirmed the page. You finished this practice step.", "GuideMe ने पेज की पुष्टि कर ली है। आपने अभ्यास का यह चरण पूरा किया।", "GuideMe ने पानाची खात्री केली. तुम्ही सरावाचा हा टप्पा पूर्ण केला."],
+  stopped: ["Lesson ended", "अभ्यास समाप्त हुआ", "सराव संपला"],
+  stoppedBody: ["Window access and microphone are off.", "विंडो देखने की अनुमति और माइक्रोफ़ोन, दोनों बंद हैं।", "विंडो पाहण्याची परवानगी आणि मायक्रोफोन दोन्ही बंद आहेत."],
+  backHome: ["Back to home", "मुख्य पेज पर लौटें", "मुख्य पानावर परत जा"],
+  backSettings: ["Back to settings", "सेटिंग्स पर लौटें", "सेटिंग्जवर परत जा"],
+  size: ["Text size", "अक्षरों का आकार", "अक्षरांचा आकार"],
+  normal: ["Standard", "सामान्य", "नेहमीचा"],
+  large: ["200% text", "200% अक्षर आकार", "200% अक्षर आकार"],
+  contrast: ["Contrast", "रंगों का अंतर", "रंगांमधील फरक"],
+  high: ["High contrast", "रंगों का अधिक अंतर", "रंगांमध्ये जास्त फरक"],
+  pace: ["Speaking pace", "बोलने की गति", "बोलण्याचा वेग"],
+  slower: ["Slower", "धीमी", "हळू"],
+  family: ["Family setup", "परिवार के लिए सेटअप", "कुटुंबासाठी सेटअप"],
+  familyBody: ["Open this page together with someone you trust. This is where optional online help would be configured. Online help and audio sharing are off.", "यह पेज किसी भरोसेमंद व्यक्ति के साथ खोलें। यहाँ वैकल्पिक ऑनलाइन मदद की सेटिंग होगी। ऑनलाइन मदद और ऑडियो साझा करना बंद है।", "हे पान विश्वासू व्यक्तीसोबत उघडा. ऐच्छिक ऑनलाइन मदतीची सेटिंग येथे करता येईल. ऑनलाइन मदत आणि ऑडिओ शेअर करणे बंद आहे."],
+  privacy: ["Microphone, screenshots and cloud audio sharing are off by default.", "माइक्रोफ़ोन, स्क्रीनशॉट और क्लाउड पर ऑडियो साझा करना शुरू में बंद रहता है।", "मायक्रोफोन, स्क्रीनशॉट आणि क्लाउडवर ऑडिओ शेअर करणे सुरुवातीला बंद असते."],
+  motion: ["This design uses no animation.", "इस डिज़ाइन में कोई ऐनिमेशन नहीं है।", "या डिझाइनमध्ये अ‍ॅनिमेशन नाही."]
+};
+
+const notes = {
+  home: "Speak or type from the center of Home. The three cards show planned verified lessons. Text size opens a simulation. The other two cards are informational.",
+  mic: "An explicit one-request grant precedes the voice control. Denial returns to the text field. Cloud audio needs its own choice in any future flow.",
+  capture: "The fixture supplies a practice transcript. Real local recognition, cancellation and microphone denial still need qualification.",
+  transcript: "Focus reaches the editable transcript before submission. The mock turns microphone access off before review.",
+  window: "Name the window and purpose before asking. Keep access off returns to the task picker. Pause or scope loss cancels observation and hides any outline.",
+  step: "The same plain instruction is always readable and would be spoken on request. The native outline would be supplemental, click-through and based on a unique current target. A fresh postcondition, never the learner’s click, advances the step.",
+  paused: "Resume returns to window permission and would recheck the window and target before showing guidance.",
+  wrong: "Offer one verified way back from the recognized System page. Require a confirmed return and reacquire Text size. The reducer allows at most two recovery offers per step.",
+  blocked: "Unknown or exhausted recovery pauses, clears any highlight and gives the learner a clear exit. Retry requires fresh consent and verification.",
+  done: "This sample represents a fresh confirmed result. The firm visual boundary remains in GuideMe and never covers Windows controls.",
+  stopped: "Stop ends the session immediately and clears its permissions. The learner gets a plain confirmation and a route home.",
+  preferences: "Large text reflows, and high contrast changes the palette immediately. Pace is a preview preference. All preferences are held only for this page view.",
+  family: "A deliberate second step keeps optional setup away from lessons. Opening it grants no access and exposes no credential fields."
+};
+
+const languages = ["en", "hi", "mr"];
+const scenes = {
+  home: "Home", mic: "Microphone permission", capture: "Voice ready", transcript: "Transcript review",
+  window: "Window permission", step: "One-step guidance", paused: "Paused", wrong: "Known wrong turn",
+  blocked: "Unconfirmed page", done: "Verified result", stopped: "Stopped",
+  preferences: "Learner settings", family: "Family setup"
+};
+
+const learner = document.querySelector("#learner");
+const title = document.querySelector("#title");
+const content = document.querySelector("#content");
+const status = document.querySelector("#status");
+const announcement = document.querySelector("#announcement");
+const scenePicker = document.querySelector("#scenes");
+const headerTools = document.querySelector("#header-tools");
+let language = "en";
+let scene = "home";
+let pace = "normal";
+let requestedText = "";
+let feedback = "";
+
+function t(key) {
+  return copy[key][languages.indexOf(language)];
+}
+
+function writeText(element, text) {
+  element.textContent = text;
+  if (language === "en") return;
+  // English labels match the synthetic Windows en-US surface.
+  const names = /^(Settings|Accessibility|Text size|System|File Explorer|Bluetooth|Windows)$/;
+  const parts = text.split(/(Settings|Accessibility|Text size|System|File Explorer|Bluetooth|Windows)/);
+  if (parts.length === 1) return;
+  element.replaceChildren(...parts.map(part => {
+    if (!names.test(part)) return part;
+    const label = document.createElement("span");
+    label.lang = "en";
+    label.textContent = part;
+    return label;
+  }));
+}
+
+function add(tag, text, parent = content, className = "") {
+  const element = document.createElement(tag);
+  writeText(element, text);
+  if (className) element.className = className;
+  parent.append(element);
+  return element;
+}
+
+function group(parent = content, className = "actions") {
+  return add("div", "", parent, className);
+}
+
+function button(key, action, parent, className = "") {
+  const control = add("button", t(key), parent, className);
+  control.type = "button";
+  control.addEventListener("click", action);
+  return control;
+}
+
+function option(select, value, label, lang) {
+  const item = add("option", label, select);
+  item.value = value;
+  item.lang = lang || select.lang || language;
+}
+
+function labelField(key, field, parent = content) {
+  const container = group(parent, "field");
+  const label = add("label", t(key), container);
+  field.id = key;
+  label.htmlFor = key;
+  container.append(field);
+}
+
+function choose(key, items, value, change, parent = content) {
+  const select = document.createElement("select");
+  labelField(key, select, parent);
+  items.forEach(([id, label, lang]) => option(select, id, label, lang));
+  select.value = value;
+  select.addEventListener("change", () => change(select.value));
+}
+
+function go(next, focusId = "title", message = "") {
+  scene = next;
+  feedback = message;
+  render();
+  document.getElementById(focusId).focus();
+}
+
+function focusText(message = "") {
+  go("home", "ask", message);
+}
+
+function requestEntry(key, value, error, parent = content) {
+  const input = document.createElement("input");
+  input.type = "text";
+  input.autocomplete = "off";
+  input.value = value;
+  const isHome = scene === "home";
+  const row = isHome ? group(parent, "request-row") : parent;
+  labelField(key, input, row);
+  const hint = add("p", t(error || "tryText"), parent, error ? "alert" : "intro");
+  hint.id = "request-hint";
+  input.setAttribute("aria-describedby", hint.id);
+  if (error === "missing") input.setAttribute("aria-invalid", "true");
+  function submit() {
+    requestedText = input.value;
+    const sample = requestedText.trim().toLocaleLowerCase(language).replace(/[.!?।]+$/u, "");
+    const matches = copy.task.some(task => task.toLocaleLowerCase(language) === sample);
+    if (matches) go("window");
+    else go(scene, key, "missing");
+  }
+  input.addEventListener("keydown", event => {
+    if (event.key === "Enter" && !event.isComposing) submit();
+  });
+  button("find", submit, isHome ? row : group(), "primary");
+}
+
+function guidance(recovery) {
+  const instruction = recovery ? "wrongBody" : "instruction";
+  const callout = group(content, "instruction");
+  add("h2", t(instruction), callout);
+  add("p", t(recovery ? "wrongWait" : "waiting"), callout);
+  const actions = group();
+  let repeats = 0;
+  button("repeat", () => {
+    // Replace the live-region node so identical repeat requests still change its contents.
+    const repeated = document.createElement("span");
+    writeText(repeated, t(instruction));
+    repeated.dataset.repeat = String(++repeats);
+    announcement.replaceChildren(repeated);
+  }, actions, "primary");
+  button("pause", () => go("paused"), actions);
+  button("stop", () => go("stopped"), actions, "danger");
+}
+
+const views = {
+  home() {
+    choose("language", [
+      ["en", "English", "en"], ["hi", "हिन्दी", "hi"], ["mr", "मराठी", "mr"]
+    ], language, value => { language = value; go("home", "language"); }, headerTools);
+    button("preferences", () => go("preferences"), headerTools).id = "open-settings";
+    const ask = group(content, "home-ask");
+    add("p", t("welcome"), ask, "intro");
+    const voice = button("voice", () => go("mic"), ask, "voice-entry");
+    const mic = document.createElement("span");
+    mic.className = "mic-disc";
+    mic.setAttribute("aria-hidden", "true");
+    add("span", "", mic, "mic-glyph");
+    voice.prepend(mic);
+    const voiceNote = add("p", t("voiceDemo"), ask, "demo-note");
+    voiceNote.id = "voice-demo-note";
+    voice.setAttribute("aria-describedby", voiceNote.id);
+    const request = group(ask, "request-panel");
+    if (feedback === "denied") add("p", t("denied"), request, "alert");
+    requestEntry("ask", requestedText, feedback === "missing" ? feedback : "", request);
+    const practice = add("section", "", content, "lesson-board");
+    add("h2", t("practice"), practice).id = "practice-heading";
+    practice.setAttribute("aria-labelledby", "practice-heading");
+    const cards = group(practice, "lessons");
+    for (const [key, detail, demo] of [
+      ["document", "documentDetail", false],
+      ["task", "sizeDetail", true],
+      ["bluetooth", "bluetoothDetail", false]
+    ]) {
+      const card = add("article", "", cards, "lesson");
+      const heading = add("h3", t(key), card);
+      heading.id = key + "-lesson";
+      card.setAttribute("aria-labelledby", heading.id);
+      add("p", t(detail), card);
+      const availability = add("p", t(demo ? "sample" : "planned"), card, "lesson-state");
+      if (demo) {
+        card.dataset.demo = "";
+        availability.id = "lesson-demo-note";
+        button("openSample", () => go("window"), card, "primary")
+          .setAttribute("aria-describedby", heading.id + " " + availability.id);
+      }
+    }
+  },
+  mic() {
+    add("p", t("micBody"), content);
+    const actions = group();
+    button("micAllow", () => go("capture"), actions);
+    button("type", () => focusText(), actions, "primary");
+  },
+  capture() {
+    add("p", t("voiceBody"), content);
+    const actions = group();
+    button("speak", () => { requestedText = t("task"); go("transcript", "transcript"); }, actions, "primary");
+    button("type", () => focusText(), actions);
+  },
+  transcript() {
+    requestEntry("transcript", requestedText, feedback || (requestedText ? "" : "unclear"));
+    const actions = group();
+    button("voice", () => go("mic"), actions);
+    button("type", () => focusText(), actions);
+  },
+  window() {
+    add("p", t("windowBody"), content);
+    const actions = group();
+    button("allow", () => go("step"), actions);
+    button("deny", () => focusText("denied"), actions, "primary");
+  },
+  step() { guidance(false); },
+  paused() {
+    add("p", t("pausedBody"), content);
+    const actions = group();
+    button("resume", () => go("window"), actions, "primary");
+    button("stop", () => go("stopped"), actions, "danger");
+  },
+  wrong() { guidance(true); },
+  blocked() {
+    add("p", t("blockedBody"), content, "alert");
+    const actions = group();
+    button("retry", () => go("window"), actions);
+    button("stop", () => go("stopped"), actions, "danger");
+  },
+  done() {
+    add("p", t("doneBody"), content);
+    button("backHome", () => go("home"), group(), "primary");
+  },
+  stopped() {
+    requestedText = "";
+    add("p", t("stoppedBody"), content);
+    button("backHome", () => go("home"), group(), "primary");
+  },
+  preferences() {
+    const root = document.documentElement;
+    choose("size", [["normal", t("normal")], ["large", t("large")]], root.dataset.size || "normal",
+      value => { root.dataset.size = value; });
+    choose("contrast", [["normal", t("normal")], ["high", t("high")]], root.dataset.contrast || "normal",
+      value => { root.dataset.contrast = value; });
+    choose("pace", [["normal", t("normal")], ["slower", t("slower")]], pace, value => { pace = value; });
+    add("p", t("motion"), content, "intro");
+    add("p", t("privacy"), content, "intro");
+    const actions = group();
+    button("backHome", () => go("home", "open-settings"), actions, "primary");
+    button("family", () => go("family"), actions).id = "open-family";
+  },
+  family() {
+    add("p", t("familyBody"), content);
+    button("backSettings", () => go("preferences", "open-family"), group(), "primary");
+  }
+};
+
+function render() {
+  learner.lang = language;
+  document.querySelector("#surface").dataset.scene = scene;
+  status.lang = language;
+  writeText(status, scene === "step" || scene === "wrong" ? t("on") : t("off"));
+  document.querySelector("#context").textContent = scene === "capture" ? t("micOn")
+    : scene === "mic" || scene === "transcript" ? t("micOff") : t("offline");
+  writeText(title, t(scene));
+  content.replaceChildren();
+  headerTools.replaceChildren();
+  announcement.replaceChildren();
+  views[scene]();
+  document.querySelector("#note").textContent = notes[scene];
+  scenePicker.value = scene;
+}
+
+Object.entries(scenes).forEach(([id, label]) => option(scenePicker, id, label, "en"));
+scenePicker.addEventListener("change", () => {
+  requestedText = "";
+  go(scenePicker.value);
+});
+learner.addEventListener("keydown", event => {
+  if (event.key !== "Escape" || event.isComposing || event.target.tagName === "SELECT") return;
+  if (scene === "mic" || scene === "capture" || scene === "transcript") focusText();
+  if (scene === "window") focusText("denied");
+  if (scene === "step" || scene === "wrong") go("paused");
+});
+render();
+</script>
+</body>
+</html>
