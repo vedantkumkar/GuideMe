@@ -5,6 +5,7 @@
 - The operator confirmed S001 and S002 review and approved S003A with amendments. S003B persists the [approved plan](plans/S003-MASTER-PLAN.md). Build and Test began in S004. Later stages remain pending.
 - S004 remains PARTIAL at the approved local checkpoint `51175e4148d9daa299ee2c9691216f7971b54926`. The [S004 report](../evidence/sessions/S004-windows-feasibility/session-report.md) records a compiled experimental harness, native fixture results and an unpassed physical gate.
 - S005 implemented Ticket 004 from that clean baseline. Ticket 004 is complete after S005A review. The observation child abstains until a production adapter is available. [Acceptance results](../evidence/sessions/S005-product-foundation/session-report.md) · [Checkpoint review](../evidence/sessions/S005A-foundation-review/session-report.md)
+- S006 implemented Ticket 005 from clean master `dbb14b41bddb2025578b1189b709401e8f75a503`. Consent, denial, revocation and redaction checks passed with synthetic inputs. The production shell starts with desktop observation off. Independent supervisor checks passed; the operator approved S006. Native qualification remains open. [S006 report](../evidence/sessions/S006-privacy-controls/session-report.md)
 - Current baseline is Windows 11 25H2 en-US, one 1920 × 1080 display at 125%. Synthetic practice and sibling folders were created in local Documents. Keep the generated manifest in out/s004 for reuse. Real-app locator preflight, independent frame labels, input, recovery and safe dismissal await the operator.
 
 ## Product priorities
@@ -19,7 +20,7 @@ Windows first. Qualify native targeting and verification with Explorer and Setti
 
 ## Handoff
 
-The proposed next implementation is Ticket 005 for consent, policy, and redacted diagnostics. S004 remains PARTIAL. Tickets 002 and 021 remain release gates. [Checkpoint](../evidence/sessions/S004G-checkpoint/session-report.md)
+Ticket 005 passed independent review and was approved for a local checkpoint. Ticket 006 is the proposed next product UI implementation once its Ticket 034 design prerequisite is approved. Ticket 007 owns the production window adapter and native scope qualification. S004 remains PARTIAL. Tickets 002 and 021 remain release gates. [Roadmap](../docs/ROADMAP.md)
 
 S004F records visual confirmation of both native outlines and preserves nine further attempts. Stability, independent geometry and verified workflows remain open. [S004F report](../evidence/sessions/S004F-consolidation/session-report.md)
 

@@ -74,14 +74,20 @@ Ticket 004 was implemented in S005. The shell opened and exited under a non-elev
 
 Ticket 004 passed review and is complete. The local checkpoint is approved. Publication is blocked by machine-local paths in historical prompt snapshots and an unconfirmed commit email. [Checkpoint report](evidence/sessions/S005A-foundation-review/session-report.md) · [Metadata](evidence/sessions/S005A-foundation-review/metadata.json)
 
+## S006 — Consent and privacy controls
+
+Ticket 005 added window-scoped observation consent, cancellation on pause and scope loss, and bounded reason-code diagnostics. The synthetic denial and revocation matrix, diagnostic canary review, and product regression suite passed. The supervisor independently confirmed the regression and source smoke results and verified the packaged smoke. The operator approved S006 after the independent supervisor review. This does not qualify live native observation.
+
+- [Authorized scope](evidence/sessions/S006-privacy-controls/prompt.md), [acceptance report](evidence/sessions/S006-privacy-controls/session-report.md), [test transcript](evidence/sessions/S006-privacy-controls/tests.txt), and [metadata](evidence/sessions/S006-privacy-controls/metadata.json)
+
 ## Lifecycle evidence
 
 | Stage | Status | Evidence |
 |---|---|---|
 | Understand | Complete and subsequently reviewed | [Session report](evidence/sessions/S001-understand/session-report.md) |
 | Plan | Complete in S003A/S003B | Approved architecture, amended roadmap and S004 smoke ticket. |
-| Build | In progress | S004 experimental Windows harness compiled and S005 product foundation built. |
-| Test | In progress | S004 fixture checks and S005 foundation checks passed. The physical smoke gate remains open. |
+| Build | In progress | S004 experimental Windows harness, S005 product foundation and S006 privacy controls. |
+| Test | In progress | S004 fixture checks, S005 foundation checks and S006 synthetic privacy checks passed. The S004 physical smoke gate remains open. |
 | Review | Pending | Independent implementation review has yet to occur. |
 | Document | Pending | Discovery documents support Understand. The dedicated product documentation stage remains pending. |
 | Ship | Pending | No published release or hosted product demo. |

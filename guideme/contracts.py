@@ -38,10 +38,24 @@ class ObservationOutcome(Enum):
 
 @dataclass(frozen=True, slots=True)
 class ObservationScope:
-    """Session-local grant issued by the window consent flow."""
+    """Opaque, single-check grant issued by the local consent flow."""
 
     generation: UUID
     window_token: UUID
+
+
+class WindowCategory(Enum):
+    SUPPORTED = auto()
+    SENSITIVE = auto()
+    UNKNOWN = auto()
+
+
+@dataclass(frozen=True, slots=True)
+class WindowContext:
+    """Trusted platform classification for the current window."""
+
+    window_token: UUID
+    category: WindowCategory
 
 
 @dataclass(frozen=True, slots=True)

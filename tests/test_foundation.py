@@ -12,7 +12,13 @@ from PySide6.QtCore import Qt
 from PySide6.QtTest import QTest
 from PySide6.QtWidgets import QApplication
 
-from guideme.contracts import ObservationOutcome, ObservationScope, SessionPhase, VerifiedSkillRequest
+from guideme.contracts import (
+    ObservationOutcome,
+    SessionPhase,
+    VerifiedSkillRequest,
+    WindowCategory,
+    WindowContext,
+)
 from guideme.native_worker import NativeWorker
 from guideme.window import GuideMeWindow
 
@@ -22,8 +28,10 @@ class FoundationTests(TestCase):
     def setUpClass(cls):
         cls.app = QApplication.instance() or QApplication([])
 
-    def make_window(self, worker=None, timeout_seconds=10):
-        window = GuideMeWindow(worker, timeout_seconds)
+    def make_window(self, worker=None, timeout_seconds=10, *, now=monotonic):
+        self.token = uuid4()
+        self.context = WindowContext(self.token, WindowCategory.SUPPORTED)
+        window = GuideMeWindow(worker, timeout_seconds, window_context=lambda: self.context, now=now)
         window.show()
         self.addCleanup(self.close_window, window)
         return window
@@ -40,7 +48,8 @@ class FoundationTests(TestCase):
 
     def start(self, window):
         session = window.session
-        scope = ObservationScope(session.state.generation, uuid4())
+        scope = session.grant_window_observation(self.token)
+        self.assertIsNotNone(scope)
         self.assertTrue(session.observe_verified(VerifiedSkillRequest("fixture", "1"), scope))
 
     def hung_worker(self):
@@ -54,10 +63,19 @@ class FoundationTests(TestCase):
     def test_shell_starts_off_and_default_worker_abstains(self):
         window = self.make_window()
         self.assertIn("observation is off", window.status.text())
+        self.assertFalse(window.pause_button.isEnabled())
         self.assertFalse(window.stop_button.isEnabled())
         self.start(window)
         self.wait_for(lambda: window.session.state.phase is SessionPhase.PAUSED)
         self.assertEqual(window.session.state.outcome, ObservationOutcome.UNAVAILABLE)
+
+    def test_unbound_shell_denies_window_checks(self):
+        window = GuideMeWindow()
+        self.addCleanup(self.close_window, window)
+        self.assertIsNone(window.session.grant_window_observation(uuid4()))
+        self.assertFalse(window.session.observe_verified(VerifiedSkillRequest("fixture", "1"), None))
+        self.assertFalse(window._worker.busy)
+        self.assertIn("observation is off", window.status.text())
 
     def test_stop_button_clears_active_status_and_kills_hung_worker(self):
         worker, ready = self.hung_worker()
@@ -81,12 +99,46 @@ class FoundationTests(TestCase):
 
     def test_watchdog_times_out_hung_worker(self):
         worker, ready = self.hung_worker()
-        window = self.make_window(worker, timeout_seconds=1)
+        now = 0.0
+        window = self.make_window(worker, timeout_seconds=1, now=lambda: now)
         self.start(window)
         self.wait_for(ready.exists)
+        now = 1.0
         self.wait_for(lambda: not worker.busy)
         self.assertEqual(window.session.state.outcome, ObservationOutcome.TIMED_OUT)
-        self.assertFalse(window.stop_button.isEnabled())
+        self.assertFalse(window.pause_button.isEnabled())
+        self.assertTrue(window.stop_button.isEnabled())
+
+    def test_pause_button_revokes_and_kills_hung_worker(self):
+        worker, ready = self.hung_worker()
+        replies = []
+        worker.replied.connect(replies.append)
+        window = self.make_window(worker)
+        self.start(window)
+        self.wait_for(ready.exists)
+        QTest.mouseClick(window.pause_button, Qt.MouseButton.LeftButton)
+        self.assertEqual(window.session.state.phase, SessionPhase.PAUSED)
+        self.assertIn("observation is off", window.status.text())
+        self.assertFalse(window.pause_button.isEnabled())
+        self.wait_for(lambda: not worker.busy)
+        self.assertEqual(replies, [])
+        QTest.mouseClick(window.stop_button, Qt.MouseButton.LeftButton)
+        self.assertEqual(window.session.state.phase, SessionPhase.STOPPED)
+        self.assertIsNone(window.session.state.mode)
+
+    def test_watchdog_revokes_active_window_scope(self):
+        worker, ready = self.hung_worker()
+        replies = []
+        worker.replied.connect(replies.append)
+        window = self.make_window(worker)
+        self.start(window)
+        self.wait_for(ready.exists)
+        self.context = WindowContext(uuid4(), WindowCategory.SUPPORTED)
+        self.wait_for(lambda: not worker.busy)
+        self.assertEqual(window.session.state.phase, SessionPhase.PAUSED)
+        self.assertIn("observation is off", window.status.text())
+        self.assertIn("WINDOW_CHANGED", window.session.diagnostic_codes())
+        self.assertEqual(replies, [])
 
     def test_close_cancels_worker_during_process_start(self):
         worker, _ = self.hung_worker()
@@ -106,7 +158,10 @@ class FoundationTests(TestCase):
         self.assertEqual(window.status.text(), "GuideMe could not check the selected window.")
 
     def test_nonzero_child_exit_discards_child_output(self):
-        child = "import sys; sys.stderr.write('synthetic-private-marker'); sys.exit(3)"
+        child = (
+            "import sys; print('synthetic-private-marker'); "
+            "sys.stderr.write('synthetic-private-marker'); sys.exit(3)"
+        )
         worker = NativeWorker([sys.executable, "-c", child])
         window = self.make_window(worker)
         self.start(window)

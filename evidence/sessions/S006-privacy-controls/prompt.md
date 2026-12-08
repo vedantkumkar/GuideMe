@@ -1,0 +1,5 @@
+# S006 authorized prompt
+
+The operator selected “Start Ticket 005” after the read-only feasibility check. The handoff authorized one local Codex implementation in the existing checkout, with no subagents or graphical Computer Use. It specified a clean master baseline at `dbb14b41bddb2025578b1189b709401e8f75a503` and limited implementation to consent, pause and stop, policy checks, scoped authorization, privacy-preserving diagnostics and fail-safe behavior. The typed contracts and cancellable worker were to be preserved.
+
+The handoff called for a denial and revocation matrix, synthetic log canary inspection, relevant regressions, source smoke, Git whitespace and evidence validation. It asked for real results in the Evidence Pack and current context, requested and observed Codex settings, and at most two targeted corrections. It excluded reopening S004, unexpected dependency installs, paid services, permission and remote changes, worktree creation, commits, pushes and starting the next ticket. S006 ends at independent review.

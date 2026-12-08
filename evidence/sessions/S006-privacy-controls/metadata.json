@@ -1,0 +1,88 @@
+{
+  "session_id": "S006",
+  "local_date": "2026-12-08",
+  "ticket": "005",
+  "status": "PASS",
+  "human_review": "approved",
+  "baseline": {
+    "branch": "master",
+    "commit": "dbb14b41bddb2025578b1189b709401e8f75a503",
+    "working_tree_clean": true
+  },
+  "configuration": {
+    "session_id": "S006",
+    "requested": {
+      "model": "GPT-6.2 Sol",
+      "reasoning_effort": "Medium",
+      "source": "Owner approved the displayed settings with Start Ticket 005, and the supervisor supplied them at chat creation.",
+      "mode": "Agent",
+      "active_agents": 1,
+      "parallel_subagents": false,
+      "computer_use": false
+    },
+    "roadmap_recommendation": {
+      "model": "GPT-6.2 Astra",
+      "reasoning_effort": "High",
+      "source": "docs/ROADMAP.md, Ticket 005"
+    },
+    "observed": {
+      "model": "gpt-6.2-sol",
+      "reasoning_effort": "medium",
+      "mode": null,
+      "active_agents": 1,
+      "subagents_spawned": 0,
+      "computer_use": false
+    },
+    "model_source": "Codex desktop chat metadata",
+    "rationale": "The owner selected Sol Medium for the bounded local Ticket 005 pilot."
+  },
+  "environment": {
+    "windows_build": 26200,
+    "python": "3.11.9",
+    "pyside6_essentials": "6.10.2",
+    "pyinstaller": "6.22.2",
+    "qt_platform": "offscreen"
+  },
+  "automated_tests": {
+    "baseline_passed": 13,
+    "first_run_passed": 25,
+    "first_run_failed": 1,
+    "passed": 26,
+    "failed": 0,
+    "skipped": 0,
+    "transcript": "tests.txt"
+  },
+  "targeted_corrections": [
+    "Injected a monotonic clock into the hung-worker timeout test.",
+    "Corrected the requested configuration and recorded supervisor verification."
+  ],
+  "source_smoke_exit": 0,
+  "placeholder_worker_exit": 0,
+  "local_build": {
+    "exit": 0,
+    "one_folder": true,
+    "exe_sha256": "ba49cde8b427219141b13fd35fa6d6efc150cbdd3a5a6e2a27498cabe8c1378b"
+  },
+  "supervisor_verification": {
+    "source": "Supervisor report of independent checks",
+    "tests_passed": 26,
+    "source_smoke_exit": 0,
+    "git_diff_check_exit": 0,
+    "artifact_hashes_verified": ["prompt.md", "tests.txt"],
+    "packaged_smoke": {
+      "executable": "out/s006/dist/GuideMe/GuideMe.exe",
+      "arguments": ["--smoke"],
+      "qt_platform": "offscreen",
+      "exit": 0
+    }
+  },
+  "canary_markers_checked": 2,
+  "canary_matches_in_transcript": 0,
+  "live_target_windows_exercised": 0,
+  "artifact_sha256": {
+    "prompt.md": "13a6c406893bec222a45dabc6f6b48392ea00d6b69b90971f2ba61d3f7f6502a",
+    "tests.txt": "a134e3e4d36a86093e473e236cbc40772319e72bebfc0841b4843302bb2b3179"
+  },
+  "proposed_next_ticket": "006",
+  "next_ticket_prerequisite": "034"
+}

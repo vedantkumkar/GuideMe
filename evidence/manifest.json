@@ -35,7 +35,8 @@
           "S004D",
           "S004E",
           "S004F",
-          "S005"
+          "S005",
+          "S006"
         ]
       },
       {
@@ -49,7 +50,8 @@
           "S004D",
           "S004E",
           "S004F",
-          "S005"
+          "S005",
+          "S006"
         ]
       },
       {
@@ -270,6 +272,20 @@
       "prompt": "evidence/sessions/S005A-foundation-review/prompt.md",
       "commit_range": {
         "start": "51175e4148d9daa299ee2c9691216f7971b54926",
+        "end": null
+      }
+    },
+    {
+      "session_id": "S006",
+      "stage": "Build",
+      "prepares_stage": "Test",
+      "status": "PASS",
+      "human_review": "approved",
+      "metadata": "evidence/sessions/S006-privacy-controls/metadata.json",
+      "report": "evidence/sessions/S006-privacy-controls/session-report.md",
+      "prompt": "evidence/sessions/S006-privacy-controls/prompt.md",
+      "commit_range": {
+        "start": "dbb14b41bddb2025578b1189b709401e8f75a503",
         "end": null
       }
     }
