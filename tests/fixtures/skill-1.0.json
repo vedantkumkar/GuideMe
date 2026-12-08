@@ -1,0 +1,30 @@
+{
+  "schema_version": "1.0",
+  "skill_id": "controlled_fixture",
+  "version": "1.0",
+  "environment": {"platform": "windows", "build": 26200, "locale": "en-US"},
+  "intent_id": "practice_fixture",
+  "safety": "read_only",
+  "entry_step": "first",
+  "terminal_predicate": "at_finish",
+  "steps": [
+    {
+      "id": "second",
+      "before": "at_intermediate",
+      "after": "at_finish",
+      "action": "activate",
+      "target": "second_control",
+      "instruction_key": "fixture_second",
+      "next_step": null
+    },
+    {
+      "id": "first",
+      "before": "at_start",
+      "after": "at_intermediate",
+      "action": "activate",
+      "target": "first_control",
+      "instruction_key": "fixture_first",
+      "next_step": "second"
+    }
+  ]
+}

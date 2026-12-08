@@ -1,0 +1,58 @@
+{
+  "session_id": "S008",
+  "local_date": "2026-12-08",
+  "ticket": "009",
+  "status": "PASS",
+  "human_review": "pending",
+  "baseline": {
+    "branch": "feature/local-development-batch",
+    "commit": "1632fed92507ce0a5a4035a7a821c3288513c457",
+    "working_tree_clean": true
+  },
+  "configuration": {
+    "session_id": "S008",
+    "requested": {
+      "model": "GPT-6.2 Sol",
+      "reasoning_effort": "Medium",
+      "source": "Ticket 009 delegation and roadmap",
+      "mode": "Agent",
+      "active_agents": 1,
+      "parallel_subagents": false,
+      "computer_use": false
+    },
+    "observed": {
+      "model": "gpt-6.2-sol",
+      "reasoning_effort": "medium",
+      "mode": null,
+      "active_agents": 1,
+      "subagents_spawned": 0,
+      "computer_use": false
+    },
+    "model_source": "Codex desktop chat metadata",
+    "rationale": "Ticket 009 uses bounded schema validation and deterministic state transitions with synthetic fixtures."
+  },
+  "environment": {
+    "windows_build": 26200,
+    "architecture": "AMD64",
+    "python": "3.11.9",
+    "pyside6_essentials": "6.10.2",
+    "qt_platform": "offscreen"
+  },
+  "automated_tests": {
+    "focused": {"passed": 12, "failed": 0, "skipped": 0},
+    "full": {"passed": 53, "failed": 0, "skipped": 0},
+    "owned_win32_fixture_test_methods": 6,
+    "transcript": "tests.txt"
+  },
+  "fixture_matches_schema": true,
+  "source_smoke_exit": 0,
+  "targeted_corrections": [],
+  "registered_production_skills": 0,
+  "live_explorer_and_settings_windows_exercised": 0,
+  "artifact_sha256": {
+    "prompt.md": "d1d91148617b4f15f45a1345b9410ab3f03e1f02f37762749ba167be2899a06e",
+    "tests.txt": "516b3da0ee4b6512f5743b5b78eb97daf34f4cb301775fcc7373a926a2b6d33b"
+  },
+  "proposed_next_ticket": "010",
+  "release_gates": ["002", "021"]
+}

@@ -86,14 +86,20 @@ Ticket 007 added read-only, consent-bound discovery for a qualifying foreground 
 
 - [Authorized scope](evidence/sessions/S007-native-discovery/prompt.md), [acceptance report](evidence/sessions/S007-native-discovery/session-report.md), [test transcript](evidence/sessions/S007-native-discovery/tests.txt), and [metadata](evidence/sessions/S007-native-discovery/metadata.json)
 
+## S008 — Declarative skill loader and deterministic state machine
+
+Ticket 009 added a versioned, integrity-checked loader for reviewed skill definitions and a reducer that advances only on a matching fresh verification result. The synthetic golden transition, malformed data, invalid graph, stale reply, and cancellation checks passed. All 53 product tests and source smoke passed. The production catalog is empty pending reviewed lesson packaging. Independent supervisor review passed: all 53 tests, source smoke, evidence hashes, whitespace and a bounded privacy scan of changed files.
+
+- [Authorized scope](evidence/sessions/S008-skill-loader/prompt.md), [acceptance report](evidence/sessions/S008-skill-loader/session-report.md), [test transcript](evidence/sessions/S008-skill-loader/tests.txt), and [metadata](evidence/sessions/S008-skill-loader/metadata.json)
+
 ## Lifecycle evidence
 
 | Stage | Status | Evidence |
 |---|---|---|
 | Understand | Complete and subsequently reviewed | [Session report](evidence/sessions/S001-understand/session-report.md) |
 | Plan | Complete in S003A/S003B | Approved architecture, amended roadmap and S004 smoke ticket. |
-| Build | In progress | S004 experimental Windows harness, S005 product foundation, S006 privacy controls and S007 Windows observation adapter. |
-| Test | In progress | S004 fixture checks, S005 foundation checks, S006 synthetic privacy checks and S007 native fixture and synthetic checks passed. The S004 physical smoke gate remains open. |
+| Build | In progress | S004 experimental Windows harness, S005 product foundation, S006 privacy controls, S007 Windows observation adapter, and S008 reviewed skill loader and reducer. |
+| Test | In progress | S004 fixture checks, S005 foundation checks, S006 synthetic privacy checks, S007 native fixture and synthetic checks, and S008 skill and regression checks passed. The S004 physical smoke gate remains open. |
 | Review | Pending | Independent implementation review has yet to occur. |
 | Document | Pending | Discovery documents support Understand. The dedicated product documentation stage remains pending. |
 | Ship | Pending | No published release or hosted product demo. |
